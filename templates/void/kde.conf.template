@@ -8,68 +8,75 @@
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
-# 1. ĐỊNH DANH BẮT BUỘC (MANDATORY METADATA)
+# 1. BẮT BUỘC (MANDATORY METADATA)
 # ------------------------------------------------------------------------------
-# Tên gói: luôn giữ tiền tố meta- hoặc pnix- để dễ cô lập khi query
+# Tên gói: luôn giữ tiền tố pnix- để phân biệt khi query
 NAME="meta-kde"
 
 # Phiên bản theo chuẩn XBPS: <version>_<revision>
 VERSION="1.0_1"
 
-# Kiến trúc: Các gói mồi không chứa binary nên LUÔN đặt là "noarch"
-ARCH="noarch"
-
 # Mô tả ngắn (tối đa 80 ký tự, hiển thị khi chạy xbps-query -Rs)
-DESC="Metapackage dependencies for kde"
+DESC="KDE Plasma desktop with SDDM / Môi trường KDE Plasma kèm SDDM"
 
-# ------------------------------------------------------------------------------
-# 2. KHAI BÁO PHỤ THUỘC (DEPENDENCIES)
-# ------------------------------------------------------------------------------
-# Danh sách package gốc cần kéo về hệ thống (phân cách bằng dấu cách hoặc xuống dòng).
+# Danh sách packages thực tế cần cài hệ thống (phân cách bằng dấu cách hoặc xuống dòng).
 # Cú pháp: <pkgname>[<operator><version>] (e.g: 'foo>=1.0_1', 'bar>=0')
 DEPS="
   kde-plasma
   sddm
 "
-
-# Khai báo repo ngoài VUR
+# Khai báo repos unofficial (VUR). Các repos không được chứa khoảng trắng và cách nhau bằng khoảng trắng hoặc xuống dòng
 # REPOS="https://repo.osowoso.org/x86_64"
 
 # ------------------------------------------------------------------------------
-# 3. NHÃN NHẬN DIỆN & TRUY VẾT (IDENTIFICATION & QUERY TAGS)
+# 2. TAGS NHẬN DIỆN (IDENTIFICATION & QUERY TAGS)
 # ------------------------------------------------------------------------------
-# Classification tags, queryable via `xbps-query -p tags <pkg>`.
+# Classification tags, queryable via `xbps-query -p tags <tag>`.
 # Always keep 'pnix' and 'metapackage'.
-# Nhãn phân loại, truy vấn bằng `xbps-query -p tags <pkg>`.
+# Nhãn phân loại, truy vấn bằng `xbps-query -p tags <tag>`.
 # Luôn giữ 'pnix' và 'metapackage'.
 # Ex: "pnix metapackage desktop audio"
 TAGS="pnix metapackage"
 
-# Người bảo trì/sở hữu profile
-# MAINTAINER="Dgl <ex@local>"
+# Kiến trúc: Không chứa binary nên LUÔN đặt là "noarch"
+ARCH="noarch"
+MAINTAINER="pnix <pnix@localhost>"
+HOMEPAGE="https://github.com/Dringaling/pnix"
+LICENSE="GPLv3"
+BUILT_WITH="pnix-0.1"
 
-# Trang thông tin, repo cá nhân lưu trữ config, hoặc issue tracker
-# HOMEPAGE="https://github.com/Dringaling/pnix"
+#(none, gzip, bzip2, lz4, xz, zstd)
+COMPRESSION="zstd"
 
-# Giấy phép
-# LICENSE="GPLv3"
+# ------------------------------------------------------------------------------
+# 3. SCRIPTS TỰ ĐỘNG THỰC THI
+# ------------------------------------------------------------------------------
+
+post_install() {
+  sudo ln -s /etc/sv/sddm /var/service/
+}
+
+# post_remove() {
+#   echo "--> POST_REMOVE_HOLDER"
+# }
+
 
 # ------------------------------------------------------------------------------
 # 4. MÔ TẢ CHI TIẾT (EXTENDED METADATA)
 # ------------------------------------------------------------------------------
 # Full description: purpose, usage context, or troubleshooting notes.
-# Shown by: `xbps-query -S <pkg>`
+# Shown by: `xbps-query -S <NAME>`
 # Mô tả đầy đủ: mục đích, ngữ cảnh dùng, hoặc ghi chú gỡ lỗi.
-# Hiển thị khi chạy: `xbps-query -S <pkg>`
+# Hiển thị khi chạy: `xbps-query -S <NAME>`
 LONG_DESC="
-Profile managed by pnix.
-Do not remove sub-packages manually; edit this profile and rebuild instead.
-Profile được quản lý bởi pnix.
-Không tự ý gỡ gói con; hãy sửa profile này rồi build lại.
+Metapackage managed by pnix.
+Do not install/remove sub-packages manually; Edit this profile and reinstall by pnix-install instead.
+Profile được quản lý bởi pnix. 
+Không nên tự ý gỡ gói con; hãy sửa profile này rồi cài lại bằng pnix-install.
 "
 
 # ------------------------------------------------------------------------------
-# 5. RÀNG BUỘC GÓI NÂNG CAO (ADVANCED PACKAGE CONTROL - TÙY CHỌN)
+# 5. CẤU HÌNH NÂNG CAO TUỲ CHỌN (ADVANCED PACKAGE CONTROL - OPTIONAL)
 # ------------------------------------------------------------------------------
 # Xung đột (Conflicts): Ngăn cài đặt nếu hệ thống đang có các gói này
 # CONFLICTS="pulseaudio>=0"
@@ -82,19 +89,3 @@ Không tự ý gỡ gói con; hãy sửa profile này rồi build lại.
 
 # Bảo vệ gói (Preserve): Không cho phép xbps tự ý xóa cấu hình (true/false)
 # PRESERVE=false
-
-# Build chain: records the packaging tool.
-# Chuỗi build: ghi nhận công cụ đóng gói.
-BUILT_WITH="pnix-0.1"
-
-# Thuật toán nén gói .xbps (none, gzip, bzip2, lz4, xz, zstd)
-COMPRESSION="zstd"
-
-# Script tự động thực thi ngay sau khi các package trên được cài đặt
-post_install() {
-  sudo ln -s /etc/sv/sddm /var/service/
-}
-
-# post_remove() {
-#   echo "--> POST_REMOVE_HOLDER"
-# }
