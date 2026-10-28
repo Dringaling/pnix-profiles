@@ -100,3 +100,6 @@ Không nên tự ý gỡ gói con; hãy sửa profile này rồi cài lại bằ
 # Bảo vệ gói (Preserve): Không cho phép xbps tự ý xóa cấu hình (true/false)
 # Preserve: prevent xbps from removing config files (true/false)
 # PRESERVE=false
+
+# Force package re-installation
+FORCE=true
