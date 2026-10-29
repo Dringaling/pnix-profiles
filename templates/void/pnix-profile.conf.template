@@ -3,16 +3,18 @@
 # ==============================================================================
 # Metapackage definition. The builder sources this file and passes its fields
 # to `xbps-create`.
-# Định nghĩa gói mồi. Builder nạp (source) file này và chuyển các trường
+# Định nghĩa metapackage. Builder nạp (source) file này và chuyển các fields
 # thành tham số cho `xbps-create`.
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
 # 1. BẮT BUỘC (MANDATORY METADATA)
 # ------------------------------------------------------------------------------
-# Tên gói: luôn giữ tiền tố pnix- để phân biệt khi query
-# Package name: always keep the pnix- prefix for easy querying
-NAME="pnix-profile-example"
+# Tên profile: chỉ dùng chữ thường [a-z0-9+._-], KHÔNG thêm tiền tố.
+# pnix tự thêm tiền tố "pnix-" khi build gói (vd: xfce -> pnix-xfce).
+# Profile name: lowercase [a-z0-9+._-] only, do NOT add a prefix.
+# pnix prepends "pnix-" at build time (e.g. xfce -> pnix-xfce).
+NAME="profile-example"
 
 # Phiên bản theo chuẩn XBPS: <version>_<revision>
 VERSION="1.0_1"
@@ -100,7 +102,7 @@ Không nên tự ý gỡ gói con; hãy sửa profile này rồi cài lại bằ
 
 # Thay thế (Replaces): Tự động gỡ bỏ gói cũ khi gói meta này cài vào
 # Replaces: automatically remove the old package when this meta is installed
-# REPLACES="meta-old-profile>=0"
+# REPLACES="pnix-old-profile>=0"
 
 # Bảo vệ gói (Preserve): Không cho phép xbps tự ý xóa cấu hình (true/false)
 # Preserve: prevent xbps from removing config files (true/false)
