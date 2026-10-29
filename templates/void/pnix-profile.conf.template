@@ -69,7 +69,9 @@ TAGS="pnix metapackage"
 ARCH="noarch"
 MAINTAINER="pnix <pnix@localhost>"
 HOMEPAGE="https://github.com/Dringaling/pnix"
-LICENSE="GPLv3"
+# SPDX id cho metadata của metapackage (gói mồi không chứa code).
+# SPDX identifier for the metapackage metadata (it ships no code).
+LICENSE="CC0-1.0"
 BUILT_WITH="pnix-0.1"
 
 # Compression algorithm for the .xbps package (none, gzip, bzip2, lz4, xz, zstd)
