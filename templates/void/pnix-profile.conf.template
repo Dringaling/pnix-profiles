@@ -40,6 +40,20 @@ DEPS="
 # Declare unofficial repos (VUR). Repos must not contain spaces; separate them with spaces or newlines
 # REPOS="https://repo.osowoso.org/x86_64"
 
+# Các cụm package PHẢI cài trước khi build metapackage (repo, tooling, keyring...).
+# Mỗi cụm cách nhau bằng dòng "---"; pnix cài lần lượt stage 1..N, mỗi stage một
+# transaction riêng. Cài helper thành công rồi mới cài metapackage chính.
+# Packages that must be installed BEFORE this metapackage is built (repos,
+# tooling, keyrings...). Separate stages with a "---" line; pnix installs them
+# in order, one transaction per stage, then the metapackage itself.
+# PRE_DEPS="
+#   # stage 1
+#   void-repo-nonfree
+#   ---
+#   # stage 2
+#   unrar
+# "
+
 # ------------------------------------------------------------------------------
 # 2. TAGS NHẬN DIỆN (IDENTIFICATION & QUERY TAGS)
 # ------------------------------------------------------------------------------
