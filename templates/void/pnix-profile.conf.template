@@ -50,6 +50,13 @@ DEPS="
 # Declare unofficial repos (VUR). Repos must not contain spaces; separate them with spaces or newlines
 # REPOS="https://repo.osowoso.org/x86_64"
 
+# Cảnh báo cho người dùng trước khi cài profile này (VUR, kho ngoài, gói không
+# chính thức...). pnix-install in từng dòng với [WARN] rồi hỏi xác nhận
+# (mặc định Không; dùng -y để bỏ qua trong CI). Hỗ trợ nhiều dòng.
+# Free-text warning shown by pnix-install before installing. Each line is
+# printed as [WARN], then pnix asks Continue? [y/N] (default no; -y skips it).
+# WARNING="Gói này cài từ VUR; không được Void Linux chính thức hỗ trợ."
+
 # Các cụm package PHẢI cài trước khi build metapackage (repo, tooling, keyring...).
 # Mỗi cụm cách nhau bằng dòng "---"; pnix cài lần lượt stage 1..N, mỗi stage một
 # transaction riêng. Cài helper thành công rồi mới cài metapackage chính.
@@ -97,6 +104,14 @@ COMPRESSION="zstd"
 # Hook post_install()/post_remove() nên nằm ở file <name>-hooks.sh cùng thư mục
 # (do `pnix-init` tạo). Viết thẳng trong file này vẫn chạy, nhưng tách riêng dễ
 # shellcheck và kiểm thử hơn.
+#
+# Chạy hooks cho profile này (mặc định: bật). Đặt false để tắt; xoá hoặc
+# comment dòng dưới cũng = bật. Cờ --no-hooks của pnix-install/pnix-remove
+# luôn thắng giá trị này.
+# Run post_install()/post_remove() for this profile (default: enabled). Set
+# false to skip them; deleting or commenting this line also keeps them enabled.
+# --no-hooks on pnix-install/pnix-remove always wins.
+HOOKS=true
 
 
 # ------------------------------------------------------------------------------
