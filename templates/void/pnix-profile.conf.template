@@ -5,10 +5,20 @@
 # to `xbps-create`.
 # Định nghĩa metapackage. Builder nạp (source) file này và chuyển các fields
 # thành tham số cho `xbps-create`.
+#
+# A profile lives in cached_profiles/<distro>/<name>/ as:
+#   <name>.conf        this file (metadata + package lists)
+#   <name>-hooks.sh    optional post_install/post_remove hooks
+# The sections below are markers for humans. Hooks do NOT belong here; put
+# them in <name>-hooks.sh so they can be shellchecked and tested on their own.
+# Mỗi profile là một thư mục trong cached_profiles/<distro>/<name>/ gồm file
+# <name>.conf (metadata + danh sách gói) và <name>-hooks.sh (hook tuỳ chọn).
+# Các section dưới đây chỉ là mốc phân tách cho người đọc; hook nằm ở file
+# <name>-hooks.sh, không viết trong file này.
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
-# 1. BẮT BUỘC (MANDATORY METADATA)
+# [mandatory] 1. BẮT BUỘC (MANDATORY METADATA)
 # ------------------------------------------------------------------------------
 # Tên profile: chỉ dùng chữ thường [a-z0-9+._-], KHÔNG thêm tiền tố.
 # pnix tự thêm tiền tố "pnix-" khi build gói (vd: xfce -> pnix-xfce).
@@ -79,16 +89,14 @@ BUILT_WITH="pnix-0.1"
 COMPRESSION="zstd"
 
 # ------------------------------------------------------------------------------
-# 3. SCRIPTS TỰ ĐỘNG THỰC THI
+# 3. HOOKS ([hooks] / [settings] live in <name>-hooks.sh)
 # ------------------------------------------------------------------------------
-
-# post_install() {
-#   echo "--> POST_INSTALL_HOLDER"
-# }
-
-# post_remove() {
-#   echo "--> POST_REMOVE_HOLDER"
-# }
+# Optional post_install()/post_remove() functions belong in the sibling file
+# <name>-hooks.sh (created by `pnix-init`). Defining them here still works, but
+# a separate file is easier to shellcheck and test.
+# Hook post_install()/post_remove() nên nằm ở file <name>-hooks.sh cùng thư mục
+# (do `pnix-init` tạo). Viết thẳng trong file này vẫn chạy, nhưng tách riêng dễ
+# shellcheck và kiểm thử hơn.
 
 
 # ------------------------------------------------------------------------------
@@ -106,7 +114,7 @@ Không nên tự ý gỡ gói con; hãy sửa profile này rồi cài lại bằ
 "
 
 # ------------------------------------------------------------------------------
-# 5. CẤU HÌNH NÂNG CAO TUỲ CHỌN (ADVANCED PACKAGE CONTROL - OPTIONAL)
+# [optional] 5. CẤU HÌNH NÂNG CAO TUỲ CHỌN (ADVANCED PACKAGE CONTROL)
 # ------------------------------------------------------------------------------
 # Xung đột (Conflicts): Ngăn cài đặt nếu hệ thống đang có các gói này
 # Conflicts: block installation if these packages are already present
