@@ -128,6 +128,24 @@ Không nên tự ý gỡ gói con; hãy sửa profile này rồi cài lại bằ
 # Replaces: automatically remove the old package when this meta is installed
 # REPLACES="pnix-old-profile>=0"
 
+# ------------------------------------------------------------------------------
+# [optional] GÓI BUILD TỪ SOURCE (XBPS-SRC, CHỈ VOID/ XBPS)
+# ------------------------------------------------------------------------------
+# Các gói có template trong void-packages nhưng không có trong repo chính thức
+# (nonfree/restricted): brave-bin, google-chrome, discord, zoom, ...
+# pnix tự cài profile "xbps-src-tools" (git, curl, xtools) và build trước
+# metapackage. Tên gói phải là tên trơn, không kèm version.
+# Packages built with xbps-src (Void only). Use bare package names; the template
+# version decides the version. pnix auto-installs the "xbps-src-tools" profile.
+# SRC_DEPS="
+#   brave-bin
+#   google-chrome
+# "
+# SRC_UPDATE=false
+# SRC_ALLOW_RESTRICTED=true
+# SRC_KEEP_BINPKGS=true
+# SRC_CLEAN=build
+
 # Bảo vệ gói (Preserve): Không cho phép xbps tự ý xóa cấu hình (true/false)
 # Preserve: prevent xbps from removing config files (true/false)
 # PRESERVE=false

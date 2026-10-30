@@ -1,0 +1,23 @@
+# ==============================================================================
+# PNIX BUILD TOOLING PROFILE (XBPS-SRC)
+# ==============================================================================
+# Installed automatically by pnix-install when a profile uses SRC_DEPS.
+# Keep this profile installed while you build packages from source; remove it
+# with `pnix-remove xbps-src-tools` when you no longer use xbps-src.
+# Được pnix-install tự cài khi profile dùng SRC_DEPS. Giữ profile này khi còn
+# build từ source; gỡ bằng `pnix-remove xbps-src-tools` khi không dùng nữa.
+# ==============================================================================
+
+# [mandatory]
+NAME="xbps-src-tools"
+VERSION="1.0_1"
+DESC="Build tooling for xbps-src (git, curl, xtools)"
+DEPS="
+  git
+  curl
+  xtools
+"
+
+# [mandatory]
+TAGS="pnix metapackage build-tools"
+LICENSE="CC0-1.0"
