@@ -1,0 +1,311 @@
+# ==============================================================================
+# PNIX PROFILE HOOKS (tmux)
+# ==============================================================================
+# Sourced by the backend drivers after <name>.conf, only when the hook exists.
+# Nạp bởi driver backend ngay sau <name>.conf, chỉ khi hook được định nghĩa.
+#
+# [settings]
+#   Hooks run as the invoking user once the backend finished.
+#   They see NAME, PKG_NAME and PKG_VERSION. A non-zero exit aborts the run.
+#   Hook chạy bằng user đang gọi lệnh, sau khi backend xong. Hook thấy NAME,
+#   PKG_NAME, PKG_VERSION. Exit code khác 0 sẽ dừng lệnh.
+#
+# [hooks]
+#   post_install() writes ~/.tmux.conf, appends a marked auto-attach block to
+#   the shell rc files (unless TMUX_AUTO_ATTACH=false) and brings Tailscale
+#   online: enables the runit service 'tailscaled', waits for its socket and
+#   joins the tailnet (automatically when TAILSCALE_AUTHKEY is set).
+#   post_remove() removes what pnix wrote, restores the previous tmux.conf and
+#   stops the tailscaled service. The tmux server is never killed and the
+#   tailnet state is kept.
+#   post_install() ghi ~/.tmux.conf, thêm khối auto-attach có đánh dấu vào rc
+#   của shell (trừ khi TMUX_AUTO_ATTACH=false) và bật Tailscale: bật service
+#   runit 'tailscaled', chờ socket rồi vào tailnet (tự động nếu có
+#   TAILSCALE_AUTHKEY). post_remove() xoá đúng phần pnix ghi, khôi phục
+#   tmux.conf cũ và dừng service tailscaled. Không kill tmux server và không
+#   xoá trạng thái tailnet.
+# ==============================================================================
+
+TMUX_CONF_FILE="${HOME}/.tmux.conf"
+TMUX_CONF_BACKUP="${HOME}/.tmux.conf.pnix-backup"
+TMUX_CONF_MARKER="# >>> pnix tmux >>>"
+TMUX_ATTACH_MARKER_START="# >>> pnix tmux auto-attach >>>"
+TMUX_ATTACH_MARKER_END="# <<< pnix tmux auto-attach <<<"
+
+TAILSCALE_SERVICE_DIR="/etc/sv/tailscaled"
+TAILSCALE_SERVICE_LINK="/var/service/tailscaled"
+TAILSCALE_SOCKET="/var/run/tailscale/tailscaled.sock"
+
+# ------------------------------------------------------------------------------
+# tmux
+# ------------------------------------------------------------------------------
+
+# Copy a pre-existing user tmux.conf aside before pnix overwrites it.
+tmux_backup_conf() {
+  [ -f "${TMUX_CONF_FILE}" ] || return 0
+  if grep -qF "${TMUX_CONF_MARKER}" "${TMUX_CONF_FILE}" 2> /dev/null; then
+    return 0
+  fi
+  if [ -f "${TMUX_CONF_BACKUP}" ]; then
+    echo "    ~/.tmux.conf.pnix-backup đã tồn tại, giữ nguyên bản sao lưu cũ."
+    return 0
+  fi
+  cp -p "${TMUX_CONF_FILE}" "${TMUX_CONF_BACKUP}"
+  echo "    Đã sao lưu ~/.tmux.conf -> ~/.tmux.conf.pnix-backup"
+}
+
+# Write the phone/remote-friendly tmux configuration.
+tmux_write_conf() {
+  cat > "${TMUX_CONF_FILE}" << 'EOF'
+# >>> pnix tmux >>>
+# Managed by the pnix profile "tmux". `pnix-remove tmux` deletes this file and
+# restores ~/.tmux.conf.pnix-backup when one was saved.
+# Được quản lý bởi profile pnix "tmux". `pnix-remove tmux` xoá file này và khôi
+# phục ~/.tmux.conf.pnix-backup nếu có bản sao lưu.
+# Sửa trực tiếp file này sẽ bị ghi đè ở lần cài lại; hãy sửa tmux-hooks.sh.
+
+# --- Terminal ---------------------------------------------------------------
+set -g default-terminal "tmux-256color"
+set -ag terminal-overrides ",xterm*:Tc"
+set -sg escape-time 10
+
+# --- Điện thoại / Phone -----------------------------------------------------
+# Tap để chọn pane, vuốt để scroll, copy sang clipboard của máy (OSC 52).
+# Tap to focus a pane, swipe to scroll, copy to the device clipboard (OSC 52).
+set -g mouse on
+set -g set-clipboard on
+set -g history-limit 50000
+set -g focus-events on
+set -g assume-paste-time 1
+
+# Ctrl+a dễ bấm hơn Ctrl+b trên bàn phím ảo / easier than Ctrl+b on a phone.
+unbind C-b
+set -g prefix C-a
+bind C-a send-prefix
+
+# Cửa sổ và pane đánh số từ 1 / windows and panes start at 1.
+set -g base-index 1
+setw -g pane-base-index 1
+set -g renumber-windows on
+
+# --- Sống sót khi mất kết nối / Survive a dropped connection -----------------
+# Server và mọi tiến trình bên trong vẫn chạy khi client SSH biến mất; kết nối
+# lại bằng `tmux attach` là thấy nguyên màn hình cũ.
+# The server and everything inside keep running when the SSH client vanishes;
+# reconnecting with `tmux attach` brings the same screen back.
+set -g destroy-unattached off
+set -g detach-on-destroy off
+set -g aggressive-resize on
+
+# --- Thanh trạng thái / Status bar ------------------------------------------
+set -g status-interval 5
+set -g status-style "bg=colour236,fg=colour250"
+set -g status-left "#[fg=colour81,bold][#S] #[default]"
+set -g status-right "#[fg=colour81]#H#[default] %H:%M %d-%m"
+setw -g window-status-current-style "fg=colour81,bold"
+
+# --- Phím tắt / Key bindings ------------------------------------------------
+bind | split-window -h -c "#{pane_current_path}"
+bind - split-window -v -c "#{pane_current_path}"
+bind -r h select-pane -L
+bind -r j select-pane -D
+bind -r k select-pane -U
+bind -r l select-pane -R
+bind r source-file ~/.tmux.conf \; display-message "tmux.conf reloaded"
+
+# Copy mode kiểu vi / vi-style copy mode.
+setw -g mode-keys vi
+bind -T copy-mode-vi v send -X begin-selection
+bind -T copy-mode-vi y send -X copy-selection-and-cancel
+bind -T copy-mode-vi MouseDragEnd1Pane send -X copy-selection-and-cancel
+EOF
+  echo "    Đã ghi ~/.tmux.conf"
+}
+
+# Append the auto-attach block to one shell rc file, if it is not there yet.
+tmux_enable_auto_attach() {
+  local rc="${1:-}"
+  [ -n "$rc" ] || return 0
+  [ -f "$rc" ] || return 0
+  if grep -qF "${TMUX_ATTACH_MARKER_START}" "$rc" 2> /dev/null; then
+    return 0
+  fi
+  if [ -s "$rc" ] && [ -n "$(tail -c1 "$rc")" ]; then
+    echo "" >> "$rc"
+  fi
+  cat >> "$rc" << 'EOF'
+# >>> pnix tmux auto-attach >>>
+# SSH vào là vào thẳng tmux: rớt mạng hay tắt app trên điện thoại cũng không
+# mất việc đang chạy. Thoát khỏi tmux: Ctrl+a rồi d.
+# SSH logins land in tmux, so a dropped connection never kills the work.
+if [ -z "${TMUX:-}" ] && [ -n "${SSH_CONNECTION:-}" ] && command -v tmux > /dev/null 2>&1; then
+  case $- in
+    *i*) exec tmux new-session -A -s main ;;
+  esac
+fi
+# <<< pnix tmux auto-attach <<<
+EOF
+  echo "    Đã thêm auto-attach tmux vào ${rc}"
+}
+
+# Remove the auto-attach block from one shell rc file, if it is present.
+tmux_disable_auto_attach() {
+  local rc="${1:-}"
+  [ -n "$rc" ] || return 0
+  [ -f "$rc" ] || return 0
+  grep -qF "${TMUX_ATTACH_MARKER_START}" "$rc" 2> /dev/null || return 0
+  sed -i "\|${TMUX_ATTACH_MARKER_START}|,\|${TMUX_ATTACH_MARKER_END}|d" "$rc"
+  echo "    Đã gỡ auto-attach tmux khỏi ${rc}"
+}
+
+# ------------------------------------------------------------------------------
+# Tailscale
+# ------------------------------------------------------------------------------
+
+# True when the daemon reports an established tailnet connection.
+tailscale_is_connected() {
+  tailscale status --json 2> /dev/null | grep -q '"BackendState": *"Running"'
+}
+
+# Enable (or verify) the runit service and wait for its socket.
+tailscale_start_service() {
+  if ! command -v tailscale > /dev/null 2>&1; then
+    echo "    [WARN] Không thấy lệnh tailscale; bỏ qua cấu hình Tailscale." >&2
+    return 0
+  fi
+  if [ ! -d "${TAILSCALE_SERVICE_DIR}" ]; then
+    echo "    [WARN] Không thấy ${TAILSCALE_SERVICE_DIR}; bỏ qua cấu hình service." >&2
+    return 0
+  fi
+
+  if [ -e "${TAILSCALE_SERVICE_LINK}" ] || [ -L "${TAILSCALE_SERVICE_LINK}" ]; then
+    echo "    Service tailscaled đã bật."
+  elif elevate ln -sfn "${TAILSCALE_SERVICE_DIR}" "${TAILSCALE_SERVICE_LINK}"; then
+    echo "    Đã bật service tailscaled (${TAILSCALE_SERVICE_LINK})."
+  else
+    echo "    [WARN] Không tạo được ${TAILSCALE_SERVICE_LINK}; bật service bằng tay." >&2
+    return 0
+  fi
+
+  elevate sv up tailscaled > /dev/null 2>&1 || true
+
+  local attempt=0
+  while [ "$attempt" -lt 20 ]; do
+    if [ -S "${TAILSCALE_SOCKET}" ]; then
+      return 0
+    fi
+    sleep 0.5
+    attempt=$((attempt + 1))
+  done
+  echo "    [WARN] tailscaled chưa mở socket ${TAILSCALE_SOCKET}; kiểm tra 'sudo sv status tailscaled'." >&2
+  return 0
+}
+
+# Join the tailnet, or explain how to do it when no auth key is configured.
+tailscale_connect() {
+  local authkey="${TAILSCALE_AUTHKEY:-}"
+  local ssh_enabled="${TAILSCALE_SSH:-true}"
+  local args=()
+  local hint="sudo tailscale up"
+
+  if [ "$ssh_enabled" != "false" ]; then
+    args+=(--ssh)
+    hint="${hint} --ssh"
+  fi
+
+  if tailscale_is_connected; then
+    if [ "$ssh_enabled" != "false" ]; then
+      elevate tailscale set --ssh > /dev/null 2>&1 || true
+    fi
+    echo "    Tailscale đã kết nối tailnet."
+    return 0
+  fi
+
+  if [ -n "$authkey" ]; then
+    echo "    Đang đăng nhập tailnet bằng auth key..."
+    if [ -n "${TAILSCALE_HOSTNAME:-}" ]; then
+      args+=(--hostname "${TAILSCALE_HOSTNAME}")
+    fi
+    elevate tailscale up --authkey "$authkey" "${args[@]}" || true
+    if tailscale_is_connected; then
+      echo "    Đã kết nối tailnet."
+      return 0
+    fi
+    echo "    [WARN] Chưa kết nối được tailnet; thử lại bằng tay:" >&2
+    echo "      sudo tailscale up --authkey=<key> ${args[*]} --reset" >&2
+    return 0
+  fi
+
+  echo "    Chưa kết nối tailnet. Chạy lệnh sau rồi mở URL vừa in để xác thực:"
+  echo "      ${hint}"
+  echo "    Tự động hoàn toàn: đặt TAILSCALE_AUTHKEY trong profile hoặc biến môi trường."
+}
+
+# Print the tailnet address and a ready-to-paste SSH client block.
+tailscale_show_address() {
+  local ip user host
+  user="$(id -un)"
+  host="$(hostname 2> /dev/null || echo linux)"
+  ip="$(tailscale ip -4 2> /dev/null | head -n 1 || true)"
+  if [ -n "$ip" ]; then
+    echo "    IP Tailscale: ${ip}"
+    echo "    Từ điện thoại (đã cài Tailscale): ssh ${user}@${ip}"
+    echo "    ~/.ssh/config trên thiết bị điều khiển:"
+    echo "      Host ${host}"
+    echo "          HostName ${ip}"
+    echo "          User ${user}"
+    echo "          Port 22"
+  else
+    echo "    Xem IP sau khi đăng nhập: tailscale ip -4"
+  fi
+}
+
+post_install() {
+  echo "--> POST_INSTALL ${PKG_NAME}"
+
+  tmux_backup_conf
+  tmux_write_conf
+
+  if [ "${TMUX_AUTO_ATTACH:-true}" = "false" ]; then
+    tmux_disable_auto_attach "${HOME}/.bashrc"
+    tmux_disable_auto_attach "${HOME}/.zshrc"
+    echo "    Bỏ qua auto-attach (TMUX_AUTO_ATTACH=false); dùng 'tmux attach' thủ công."
+  else
+    tmux_enable_auto_attach "${HOME}/.bashrc"
+    tmux_enable_auto_attach "${HOME}/.zshrc"
+  fi
+
+  tailscale_start_service
+  tailscale_connect
+  tailscale_show_address
+
+  echo "    tmux: mở phiên mới 'tmux new -s main' | vào lại 'tmux attach -t main' | thoát Ctrl+a d"
+}
+
+post_remove() {
+  echo "--> POST_REMOVE ${PKG_NAME}"
+
+  if [ -f "${TMUX_CONF_FILE}" ] && grep -qF "${TMUX_CONF_MARKER}" "${TMUX_CONF_FILE}" 2> /dev/null; then
+    rm -f "${TMUX_CONF_FILE}"
+    echo "    Đã xoá ~/.tmux.conf do pnix tạo."
+  fi
+  if [ -f "${TMUX_CONF_BACKUP}" ]; then
+    mv -f "${TMUX_CONF_BACKUP}" "${TMUX_CONF_FILE}"
+    echo "    Đã khôi phục ~/.tmux.conf từ bản sao lưu."
+  fi
+
+  tmux_disable_auto_attach "${HOME}/.bashrc"
+  tmux_disable_auto_attach "${HOME}/.zshrc"
+
+  if [ -L "${TAILSCALE_SERVICE_LINK}" ]; then
+    elevate sv down tailscaled > /dev/null 2>&1 || true
+    if elevate rm -f "${TAILSCALE_SERVICE_LINK}"; then
+      echo "    Đã tắt và gỡ service tailscaled."
+    else
+      echo "    [WARN] Không gỡ được ${TAILSCALE_SERVICE_LINK}." >&2
+    fi
+  fi
+
+  echo "    tmux server không bị kill; session đang chạy vẫn sống."
+  echo "    Trạng thái tailnet vẫn còn ở /var/lib/tailscale; 'sudo tailscale logout' để xoá thiết bị."
+}

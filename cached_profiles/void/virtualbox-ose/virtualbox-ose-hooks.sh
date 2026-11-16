@@ -7,6 +7,5 @@
 # [hooks]
 
 post_install() {
-  sudo ln -s /etc/sv/vboxservice /var/service
-  sudo sv start vboxservice
+  sudo ln -s /etc/sv/vboxservice /var/service || true
 }
