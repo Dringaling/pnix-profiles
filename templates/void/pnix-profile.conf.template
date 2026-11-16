@@ -148,10 +148,12 @@ Không nên tự ý gỡ gói con; hãy sửa profile này rồi cài lại bằ
 # ------------------------------------------------------------------------------
 # Các gói có template trong void-packages nhưng không có trong repo chính thức
 # (nonfree/restricted): brave-bin, google-chrome, discord, zoom, ...
-# pnix tự cài profile "xbps-src-tools" (git, curl, xtools) và build trước
-# metapackage. Tên gói phải là tên trơn, không kèm version.
+# pnix tự cài profile "xbps-src-tools" (git, curl, xtools), build trước
+# metapackage và đánh dấu gói là dependency (không phải cài thủ công).
+# Tên gói phải là tên trơn, không kèm version.
 # Packages built with xbps-src (Void only). Use bare package names; the template
-# version decides the version. pnix auto-installs the "xbps-src-tools" profile.
+# version decides the version. pnix auto-installs the "xbps-src-tools" profile and
+# marks the built packages as dependencies of the metapackage.
 # SRC_DEPS="
 #   brave-bin
 #   google-chrome
