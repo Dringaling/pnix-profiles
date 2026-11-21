@@ -1,0 +1,50 @@
+# keywords	package	desc	tags	profiles	note
+soạn thảo,office,word,excel,soan thao	libreoffice	Bộ văn phòng đầy đủ, tương thích Word/Excel	office,doc	office	-
+văn phòng,office,soan thao,van phong	onlyoffice-bin	Bộ văn phòng giao diện hiện đại	office,doc	office	-
+wps office,wps,office	wps-office	Bộ văn phòng WPS	office,doc	office	-
+gõ tiếng việt,go tieng viet,unikey,ime	fcitx5-unikey	Bộ gõ Unikey cho Fcitx5	input,vi	fcitx5-lotus	cần logout
+gõ tiếng việt,go tieng viet,lotus,ime	fcitx5-lotus	Bộ gõ Lotus cho Fcitx5	input,vi	fcitx5-lotus	cần logout
+gõ tiếng việt,go tieng viet,bamboo,ime	ibus-bamboo	Bộ gõ Bamboo cho IBus	input,vi	-	cần logout
+đọc pdf,doc pdf,pdf reader,sách	zathura	Trình đọc PDF nhẹ	pdf,viewer	-	-
+đọc pdf,doc pdf,pdf reader	zathura-pdf-mupdf	Plugin PDF mupdf cho Zathura	pdf,viewer	-	-
+đọc pdf,doc pdf,pdf reader	okular	Trình đọc PDF của KDE	pdf,viewer	kde	-
+đọc pdf,doc pdf,pdf reader	evince	Trình đọc tài liệu GNOME	pdf,viewer	gnome	-
+đọc sách,doc sach,ebook,epub	foliate	Đọc sách EPUB nhẹ	ebook,viewer	-	-
+đọc sách,doc sach,ebook,epub	calibre	Quản lý và đọc sách điện tử	ebook,viewer	-	-
+trình duyệt,trinh duyet,browser,web	firefox	Trình duyệt Firefox	browser,web	-	-
+trình duyệt,trinh duyet,browser,web	chromium	Trình duyệt Chromium	browser,web	-	-
+trình duyệt,trinh duyet,browser,brave	brave-bin	Trình duyệt Brave	browser,web	-	gói nonfree
+nghe nhạc,nghe nhac,music,audio	mpv	Trình phát media nhẹ	media,audio	-	-
+xem phim,xem phim,video,player	vlc	Trình phát media đa năng	media,video	-	-
+chỉnh sửa video,chinh sua video,video editor	ffmpeg	Bộ công cụ xử lý media	media,video	dev-tools	-
+chat,nhắn tin,nhan tin,telegram	telegram-desktop	Ứng dụng chat Telegram	chat,network	-	-
+chat,nhắn tin,nhan tin,discord	discord	Ứng dụng chat Discord	chat,network	-	gói nonfree
+email,thư,thu,mail	thunderbird	Ứng dụng email Thunderbird	email,network	-	-
+ảnh,anh,image,gimp	gimp	Chỉnh sửa ảnh GIMP	image,graphics	-	-
+vẽ vector,ve vector,svg,inkscape	inkscape	Vẽ vector Inkscape	graphics,svg	-	-
+ghi chú,ghi chu,note,notes	obsidian	Ghi chú Markdown	notes,productivity	-	-
+quản lý mật khẩu,quan ly mat khau,password	keepassxc	Quản lý mật khẩu	password,security	-	-
+tải xuống,tai xuong,download,torrent	qbittorrent	Ứng dụng tải torrent	qbittorrent,network	-	-
+tải xuống,tai xuong,download,torrent	transmission-gtk	Tải torrent nhẹ	network	-	-
+ftp,filezilla,file transfer	filezilla	Ứng dụng FTP/SFTP	network	-	-
+máy ảo,may ao,virtual machine,virt	virt-manager	Quản lý máy ảo	vm,virtualization	-	-
+máy ảo,may ao,qemu	qemu	Giả lập máy ảo	vm,virtualization	-	-
+container,docker	docker	Container runtime	docker,container	dev-tools	-
+container,podman	podman	Container runtime rootless	container	dev-tools	-
+lập trình,lap trinh,code,editor	code-oss	VS Code bản mã nguồn mở	dev,editor	dev-tools	-
+lập trình,lap trinh,editor,terminal	neovim	Trình soạn thảo Neovim	dev,editor	dev-tools	-
+lập trình,lap trinh,editor	micro	Trình soạn thảo terminal	dev,editor	dev-tools	-
+terminal,shell,zsh	zsh	Shell Zsh	shell,terminal	dev-tools	-
+terminal,shell,fish	fish	Shell Fish	shell,terminal	dev-tools	-
+terminal,multiplexer,tmux	tmux	Terminal multiplexer	tmux,terminal	dev-tools	-
+giám sát,monitor,htop	htop	Giám sát tiến trình	monitor,system	-	-
+giám sát,monitor,btop	btop	Giám sát tài nguyên đẹp	monitor,system	-	-
+backup,sao lưu,sao luu	timeshift	Sao lưu hệ thống	backup,system	-	-
+đồng bộ,đong bo,sync,syncthing	syncthing	Đồng bộ file ngang hàng	sync,network	-	-
+font,phông chữ,phong chu	font-awesome	Bộ icon font	font,theme	theme	-
+icon,theme,papirus	papirus-icon-theme	Bộ icon Papirus	theme,icon	theme	-
+theme,icon,whitesur	whitesur-icon-theme	Bộ icon WhiteSur	theme,icon	theme	-
+office,doc,libreoffice	libreoffice-i18n-vi	Gói tiếng Việt cho LibreOffice	office,doc	office	-
+pdf,viewer,sioyek	sioyek	Trình đọc PDF cho tài liệu kỹ thuật	pdf,viewer	-	-
+screenshot,chụp màn hình,chup man hinh	flameshot	Chụp màn hình	utility,screenshot	-	-
+screenshot,chụp màn hình,chup man hinh	grim	Chụp màn hình Wayland	utility,screenshot	-	-
