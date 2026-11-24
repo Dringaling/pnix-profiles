@@ -12,7 +12,7 @@
 #   PKG_NAME, PKG_VERSION. Exit code khác 0 sẽ dừng lệnh.
 #
 # [hooks]
-#   post_install() gồm hai phần fix font của WPS Office:
+#   post_install() gồm ba phần fix cho WPS Office:
 #   1. Gói wps-office KHÔNG đóng gói libfreetype riêng; Qt của WPS có RPATH
 #      $ORIGIN nên nó lấy libfreetype của hệ thống và render font sai. Hook
 #      đặt libfreetype 2.13.0 (libfreetype.so.6.19.0) ngay cạnh binary trong
@@ -23,8 +23,16 @@
 #   2. Cài các font còn thiếu của WPS 19 (kho iykrichie/wps-office-19-missing-
 #      fonts-on-Linux) vào /usr/local/share/fonts/wps-19-missing rồi chạy
 #      fc-cache.
+#   3. WPS tự ghi ~/.local/share/mime/packages/Override.xml, khai báo
+#      application/wps-office.* cho cùng đuôi file Office với weight 100, đè
+#      lên type chuẩn (weight 50). Hệ quả: xdg-mime/browser gửi sai
+#      Content-Type khi upload (Google Drive không nhận ra .docx/.xlsx...).
+#      Hook ghi thêm override-wps.xml khai báo lại type chuẩn ở weight 100;
+#      shared-mime-info xếp type cùng weight theo tên, nên
+#      application/vnd.*/application/msword/application/rtf thắng mà không
+#      cần sửa file của WPS. Sau đó chạy update-mime-database.
 #   post_remove() gỡ file hook đã thêm (hoặc khôi phục bản .pnix-bak) và gỡ
-#   thư mục font đã cài.
+#   thư mục font đã cài, đồng thời gỡ override MIME.
 #
 #   The wps-office packge does NOT ship its own libfreetype; WPS's Qt has
 #   RPATH $ORIGIN, so it loads the system libfreetype and renders fonts
@@ -37,8 +45,16 @@
 #   It also installs the missing WPS 19 fonts (repository
 #   iykrichie/wps-office-19-missing-fonts-on-Linux) into
 #   /usr/local/share/fonts/wps-19-missing and runs fc-cache.
-#   post_remove() removes the file added by the hook (or restores .pnix-bak)
-#   and the font directory it installed.
+#   WPS also writes ~/.local/share/mime/packages/Override.xml, claiming the
+#   Office extensions as application/wps-office.* at weight 100 and hiding the
+#   standard types (weight 50). That makes xdg-mime/browsers send a wrong
+#   Content-Type on upload (Google Drive no longer recognises .docx/.xlsx...).
+#   The hook writes override-wps.xml redeclaring the standard types at weight
+#   100; shared-mime-info sorts equal weights by type name, so
+#   application/vnd.*/application/msword/application/rtf win without touching
+#   WPS's file. It then runs update-mime-database.
+#   post_remove() removes the file added by the hook (or restores .pnix-bak),
+#   the font directory it installed, and the MIME override.
 # ==============================================================================
 
 WPS_OFFICE_DIR="/opt/kingsoft/wps-office/office6"
@@ -55,6 +71,16 @@ WPS_FREETYPE_SHA256="ef8dc335c1a27f4a92c27d73392b8a219a77fcbf145de8d62bbf828d232
 WPS_FONT_BASE_DIR="/usr/local/share/fonts"
 WPS_FONT_DIR="${WPS_FONT_BASE_DIR}/wps-19-missing"
 WPS_FONTS_REPO="https://github.com/iykrichie/wps-office-19-missing-fonts-on-Linux.git"
+
+# MIME override: WPS writes Override.xml claiming the Office extensions as
+# application/wps-office.* at weight 100. Redeclaring the standard types at the
+# same weight makes shared-mime-info prefer them (equal weights sort by type
+# name, and application/vnd.*/application/msword/application/rtf come first).
+WPS_MIME_BASE="${XDG_DATA_HOME:-${HOME:-}/.local/share}/mime"
+WPS_MIME_PKG_DIR="${WPS_MIME_BASE}/packages"
+WPS_MIME_FILE="${WPS_MIME_PKG_DIR}/override-wps.xml"
+WPS_MIME_BAK="${WPS_MIME_FILE}.pnix-bak"
+WPS_MIME_MARKER="managed by pnix profile wps-office-src"
 
 # Run a command as root: elevate when the pnix drivers provide it, sudo otherwise.
 wps_as_root() {
@@ -193,11 +219,186 @@ wps_install_fonts() {
   echo "[wps-office-src] Installed ${#fonts[@]} missing font(s) into $WPS_FONT_DIR."
 }
 
+# Ask before replacing a file pnix does not own. Enter/non-interactive = no
+# (the safe default: keep a backup).
+wps_confirm() {
+  local prompt="$1" answer=""
+  if [ "${PNIX_NO_PROMPT:-0}" = "1" ]; then
+    return 1
+  fi
+  if [ "${PNIX_ASSUME_TTY:-0}" != "1" ] && [ ! -t 0 ]; then
+    return 1
+  fi
+  printf '%s [y/N] ' "$prompt"
+  read -r answer || answer=""
+  case "$answer" in
+    [yY]*) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+# Print the shared-mime-info override: standard types at the same weight WPS
+# uses (100), so they win the equal-weight sort.
+wps_mime_xml() {
+  cat << 'EOF'
+<?xml version="1.0" encoding="utf-8"?>
+<!-- managed by pnix profile wps-office-src; do not edit -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <!-- Word -->
+  <mime-type type="application/msword">
+    <glob pattern="*.doc" weight="100"/>
+  </mime-type>
+  <mime-type type="application/vnd.ms-word.document.macroEnabled.12">
+    <glob pattern="*.docm" weight="100"/>
+  </mime-type>
+  <mime-type type="application/msword-template">
+    <glob pattern="*.dot" weight="100"/>
+  </mime-type>
+  <mime-type type="application/vnd.ms-word.template.macroEnabled.12">
+    <glob pattern="*.dotm" weight="100"/>
+  </mime-type>
+  <mime-type type="application/vnd.openxmlformats-officedocument.wordprocessingml.template">
+    <glob pattern="*.dotx" weight="100"/>
+  </mime-type>
+  <mime-type type="application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+    <glob pattern="*.docx" weight="100"/>
+  </mime-type>
+  <mime-type type="application/rtf">
+    <glob pattern="*.rtf" weight="100"/>
+  </mime-type>
+  <!-- Excel -->
+  <mime-type type="application/vnd.ms-excel">
+    <glob pattern="*.xls" weight="100"/>
+    <glob pattern="*.xlt" weight="100"/>
+  </mime-type>
+  <mime-type type="application/vnd.ms-excel.sheet.macroEnabled.12">
+    <glob pattern="*.xlsm" weight="100"/>
+  </mime-type>
+  <mime-type type="application/vnd.ms-excel.template.macroEnabled.12">
+    <glob pattern="*.xltm" weight="100"/>
+  </mime-type>
+  <mime-type type="application/vnd.openxmlformats-officedocument.spreadsheetml.template">
+    <glob pattern="*.xltx" weight="100"/>
+  </mime-type>
+  <mime-type type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+    <glob pattern="*.xlsx" weight="100"/>
+  </mime-type>
+  <!-- PowerPoint -->
+  <mime-type type="application/vnd.ms-powerpoint">
+    <glob pattern="*.ppt" weight="100"/>
+    <glob pattern="*.pps" weight="100"/>
+    <glob pattern="*.pot" weight="100"/>
+  </mime-type>
+  <mime-type type="application/vnd.ms-powerpoint.presentation.macroEnabled.12">
+    <glob pattern="*.pptm" weight="100"/>
+  </mime-type>
+  <mime-type type="application/vnd.ms-powerpoint.template.macroEnabled.12">
+    <glob pattern="*.potm" weight="100"/>
+  </mime-type>
+  <mime-type type="application/vnd.openxmlformats-officedocument.presentationml.template">
+    <glob pattern="*.potx" weight="100"/>
+  </mime-type>
+  <mime-type type="application/vnd.openxmlformats-officedocument.presentationml.presentation">
+    <glob pattern="*.pptx" weight="100"/>
+  </mime-type>
+  <mime-type type="application/vnd.openxmlformats-officedocument.presentationml.slideshow">
+    <glob pattern="*.ppsx" weight="100"/>
+  </mime-type>
+</mime-info>
+EOF
+}
+
+# True when the installed override already has the expected content.
+wps_mime_content_matches() {
+  [ -f "$WPS_MIME_FILE" ] || return 1
+  cmp -s <(wps_mime_xml) "$WPS_MIME_FILE"
+}
+
+# Rebuild the user MIME cache after changing override-wps.xml.
+wps_mime_refresh() {
+  if ! command -v update-mime-database > /dev/null 2>&1; then
+    echo "[wps-office-src] update-mime-database not found; install shared-mime-info." >&2
+    return 1
+  fi
+  if ! update-mime-database "$WPS_MIME_BASE"; then
+    echo "[wps-office-src] update-mime-database failed for $WPS_MIME_BASE." >&2
+    return 1
+  fi
+  return 0
+}
+
+# Install the standard MIME override next to WPS's Override.xml.
+wps_mime_install() {
+  if [ -z "${XDG_DATA_HOME:-}" ] && [ -z "${HOME:-}" ]; then
+    echo "[wps-office-src] Neither XDG_DATA_HOME nor HOME is set; cannot install the MIME override." >&2
+    return 1
+  fi
+
+  if ! mkdir -p "$WPS_MIME_PKG_DIR"; then
+    echo "[wps-office-src] Cannot create $WPS_MIME_PKG_DIR." >&2
+    return 1
+  fi
+
+  if [ -e "$WPS_MIME_FILE" ] && ! grep -qF "$WPS_MIME_MARKER" "$WPS_MIME_FILE"; then
+    echo "[wps-office-src] $WPS_MIME_FILE exists and is not managed by pnix:"
+    sed 's/^/    /' "$WPS_MIME_FILE"
+    if wps_confirm "Overwrite it without a backup?"; then
+      rm -f "$WPS_MIME_BAK"
+      echo "[wps-office-src] Overwriting $WPS_MIME_FILE without a backup."
+    elif ! mv -f "$WPS_MIME_FILE" "$WPS_MIME_BAK"; then
+      echo "[wps-office-src] Cannot back up $WPS_MIME_FILE." >&2
+      return 1
+    else
+      echo "[wps-office-src] Backed up the existing file to $WPS_MIME_BAK."
+    fi
+  fi
+
+  if wps_mime_content_matches; then
+    echo "[wps-office-src] MIME override already up to date."
+  else
+    if ! wps_mime_xml > "$WPS_MIME_FILE"; then
+      echo "[wps-office-src] Cannot write $WPS_MIME_FILE." >&2
+      return 1
+    fi
+    chmod 644 "$WPS_MIME_FILE" 2> /dev/null || true
+    echo "[wps-office-src] Wrote the MIME override to $WPS_MIME_FILE."
+  fi
+
+  wps_mime_refresh || return 1
+}
+
+# Remove the MIME override, restoring a foreign file saved by the install.
+wps_mime_remove() {
+  local rc=0
+
+  if [ -e "$WPS_MIME_BAK" ]; then
+    if ! mv -f "$WPS_MIME_BAK" "$WPS_MIME_FILE"; then
+      echo "[wps-office-src] Cannot restore $WPS_MIME_FILE from $WPS_MIME_BAK." >&2
+      rc=1
+    else
+      echo "[wps-office-src] Restored the previous $WPS_MIME_FILE."
+    fi
+  elif [ -e "$WPS_MIME_FILE" ] && grep -qF "$WPS_MIME_MARKER" "$WPS_MIME_FILE"; then
+    if ! rm -f "$WPS_MIME_FILE"; then
+      echo "[wps-office-src] Cannot remove $WPS_MIME_FILE." >&2
+      rc=1
+    else
+      echo "[wps-office-src] Removed $WPS_MIME_FILE."
+    fi
+  fi
+
+  if [ -d "$WPS_MIME_BASE" ]; then
+    wps_mime_refresh || rc=1
+  fi
+  return "$rc"
+}
+
 post_install() {
   local rc=0
   wps_clean_leftovers
   wps_install_freetype || rc=1
   wps_install_fonts || rc=1
+  wps_mime_install || rc=1
   return "$rc"
 }
 
@@ -227,6 +428,8 @@ post_remove() {
       rc=1
     fi
   fi
+
+  wps_mime_remove || rc=1
 
   return "$rc"
 }
