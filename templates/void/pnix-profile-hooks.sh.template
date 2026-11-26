@@ -6,11 +6,13 @@
 #
 # [settings]
 #   Hooks run as the invoking user. pre_* run before the backend step, post_*
-#   after it. They see NAME, PKG_NAME, PKG_VERSION and PNIX_HOOK_PHASE. A
-#   non-zero exit aborts the run (final_cleanup only warns).
+#   after it. They see NAME, PKG_NAME, PKG_VERSION, PNIX_HOOK_PHASE and (in
+#   final_cleanup) PNIX_HOOK_RESULT. A non-zero exit aborts the run;
+#   final_cleanup only warns and must not prompt.
 #   Hook chạy bằng user đang gọi lệnh. pre_* chạy trước bước backend, post_*
-#   sau đó. Hook thấy NAME, PKG_NAME, PKG_VERSION và PNIX_HOOK_PHASE. Exit code
-#   khác 0 sẽ dừng lệnh (final_cleanup chỉ cảnh báo).
+#   sau đó. Hook thấy NAME, PKG_NAME, PKG_VERSION, PNIX_HOOK_PHASE và (trong
+#   final_cleanup) PNIX_HOOK_RESULT. Exit code khác 0 sẽ dừng lệnh;
+#   final_cleanup chỉ cảnh báo và không được hỏi.
 #
 # [hooks]
 #   Define only what this profile needs; delete the rest. Keep the logic here
@@ -35,6 +37,14 @@
 #   echo "--> POST_INSTALL ${PKG_NAME}"
 # }
 
+# post_upgrade() {
+#   echo "--> POST_UPGRADE ${PKG_NAME}"
+# }
+
 # post_remove() {
 #   echo "--> POST_REMOVE ${PKG_NAME}"
+# }
+
+# final_cleanup() {
+#   echo "--> FINAL_CLEANUP ${PNIX_HOOK_RESULT}"
 # }
