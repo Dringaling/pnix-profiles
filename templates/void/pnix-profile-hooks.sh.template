@@ -20,6 +20,11 @@
 #   Chỉ giữ hook cần dùng; phần còn lại có thể xoá. Logic nằm ở đây (không phải
 #   <name>.conf) để shellcheck và kiểm thử độc lập.
 # ==============================================================================
+# Optional per-profile catalogue: <name>-hooks.<lang>.log next to this file.
+# Format: hook.key|text. Missing keys fall back to English, then to the
+# default passed by the hook. Example: myapp-hooks.vi.log
+# Catalogue riêng: <name>-hooks.<lang>.log cùng thư mục, dạng hook.key|text.
+# Thiếu key thì fallback tiếng Anh, rồi tới default trong hook.
 
 # pre_install() {
 #   echo "--> PRE_INSTALL ${PKG_NAME}"
