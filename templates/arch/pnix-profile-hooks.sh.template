@@ -1,0 +1,55 @@
+# ==============================================================================
+# PNIX PROFILE HOOKS (__NAME__)
+# ==============================================================================
+# Sourced by the backend drivers after <name>.conf, only when the hook exists.
+# Nạp bởi driver backend ngay sau <name>.conf, chỉ khi hook được định nghĩa.
+#
+# [settings]
+#   Hooks run as the invoking user. pre_* run before the backend step, post_*
+#   after it. They see NAME, PKG_NAME, PKG_VERSION, PNIX_HOOK_PHASE and (in
+#   final_cleanup) PNIX_HOOK_RESULT. A non-zero exit aborts the run;
+#   final_cleanup only warns and must not prompt.
+#   Hook chạy bằng user đang gọi lệnh. pre_* chạy trước bước backend, post_*
+#   sau đó. Hook thấy NAME, PKG_NAME, PKG_VERSION, PNIX_HOOK_PHASE và (trong
+#   final_cleanup) PNIX_HOOK_RESULT. Exit code khác 0 sẽ dừng lệnh;
+#   final_cleanup chỉ cảnh báo và không được hỏi.
+#
+# [hooks]
+#   Define only what this profile needs; delete the rest. Keep the logic here
+#   (not in <name>.conf) so it can be shellchecked and tested on its own.
+#   Chỉ giữ hook cần dùng; phần còn lại có thể xoá. Logic nằm ở đây (không phải
+#   <name>.conf) để shellcheck và kiểm thử độc lập.
+# ==============================================================================
+# Optional per-profile catalogue: <name>-hooks.<lang>.log next to this file.
+# Format: hook.key|text. Missing keys fall back to English, then to the
+# default passed by the hook. Example: myapp-hooks.vi.log
+# Catalogue riêng: <name>-hooks.<lang>.log cùng thư mục, dạng hook.key|text.
+# Thiếu key thì fallback tiếng Anh, rồi tới default trong hook.
+
+# pre_install() {
+#   echo "--> PRE_INSTALL ${PKG_NAME}"
+# }
+
+# pre_upgrade() {
+#   echo "--> PRE_UPGRADE ${PKG_NAME}"
+# }
+
+# pre_remove() {
+#   echo "--> PRE_REMOVE ${PKG_NAME}"
+# }
+
+# post_install() {
+#   echo "--> POST_INSTALL ${PKG_NAME}"
+# }
+
+# post_upgrade() {
+#   echo "--> POST_UPGRADE ${PKG_NAME}"
+# }
+
+# post_remove() {
+#   echo "--> POST_REMOVE ${PKG_NAME}"
+# }
+
+# final_cleanup() {
+#   echo "--> FINAL_CLEANUP ${PNIX_HOOK_RESULT}"
+# }

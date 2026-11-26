@@ -1,0 +1,51 @@
+# ==============================================================================
+# PNIX PROFILE TEMPLATE (PACMAN BACKEND)
+# ==============================================================================
+# A profile lives in cached_profiles/<distro>/<name>/ as:
+#   <name>.conf        this file (metadata + package lists)
+#   <name>-hooks.sh    optional lifecycle hooks
+# The sections below are markers for humans.
+# ==============================================================================
+
+# [mandatory]
+NAME="__NAME__"
+VERSION="1.0_1"
+DESC="Metapackage dependencies for __NAME__"
+DEPS="
+  # Core dependencies
+  # curl
+  # git
+
+  # Libraries / runtimes
+  # python
+"
+TAGS="pnix metapackage"
+
+# Architecture used by the generated PKGBUILD.
+ARCH="any"
+
+# Optional metadata.
+MAINTAINER="pnix <pnix@localhost>"
+HOMEPAGE="https://github.com/Dringaling/pnix"
+LICENSE="CC0-1.0"
+LONG_DESC="
+Metapackage managed by pnix.
+Do not install or remove sub-packages manually; edit this profile and
+reinstall it with pnix-install instead.
+"
+
+# WARNING is shown by pnix-install before importing the profile.
+# WARNING="This profile installs packages from an external source."
+
+# PRE_DEPS stages are separated by a line containing only "---".
+# Each stage becomes pnix-<token>-<NAME>-r<N> and is installed first.
+# PRE_DEPS="
+#   curl
+#   ---
+#   ca-certificates
+# "
+
+# HOOKS=false disables every hook in this profile.
+# HOOKS="true"
+
+FORCE="true"
