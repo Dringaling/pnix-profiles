@@ -113,6 +113,12 @@ COMPRESSION="zstd"
 # --no-hooks on pnix-install/pnix-remove always wins.
 HOOKS=true
 
+# Tắt riêng từng hook: liệt kê tên hook cách nhau bằng khoảng trắng.
+# Mặc định hook nào được định nghĩa trong <name>-hooks.sh thì chạy.
+# Disable individual hooks; names are space-separated. Defined hooks run by
+# default. Example: HOOKS_DISABLE="post_remove pre_upgrade"
+# HOOKS_DISABLE=""
+
 
 # ------------------------------------------------------------------------------
 # 4. MÔ TẢ CHI TIẾT (EXTENDED METADATA)
