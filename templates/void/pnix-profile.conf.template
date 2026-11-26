@@ -121,6 +121,31 @@ HOOKS=true
 
 
 # ------------------------------------------------------------------------------
+# 3b. FILE CẤU HÌNH & GHI CHÚ (CONFIG PATHS & NOTES)
+# ------------------------------------------------------------------------------
+# File/thư mục do profile tạo ra. pnix in sau khi cài và hỏi có chuyển vào
+# thùng rác khi remove hay không. Chỉ đường dẫn dưới $HOME được tự động xử lý;
+# mỗi dòng một đường dẫn, hỗ trợ "~/".
+# Files/directories created by this profile. pnix prints them after install and
+# offers to move them to the trash on remove. Only paths under $HOME are handled
+# automatically; one path per line, "~/" is expanded.
+# CONFIG_PATHS="
+#   ~/.config/example
+#   ~/.local/share/example
+# "
+#
+# Ghi chú hiển thị sau khi cài (mỗi dòng một ý).
+# Notes shown after install (one line per item).
+# NOTES="
+#   Log in again to apply the new group.
+# "
+#
+# Hỏi chuyển CONFIG_PATHS vào thùng rác khi remove (mặc định: bật).
+# Ask before moving CONFIG_PATHS to the trash on remove (default: enabled).
+# REMOVE_CONFIG_PROMPT=true
+
+
+# ------------------------------------------------------------------------------
 # 4. MÔ TẢ CHI TIẾT (EXTENDED METADATA)
 # ------------------------------------------------------------------------------
 # Full description: purpose, usage context, or troubleshooting notes.
