@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Dringaling
+# SPDX-License-Identifier: CC0-1.0
+"""Keep GTK file-dialog bookmarks pointed at recent folders.
+
+The watcher reads ~/.local/share/recently-used.xbel and maintains:
+
+  ~/.local/share/pnix/recent-folders/00_Recent
+  ~/.local/share/pnix/recent-folders/01_Recent_Folders/
+
+Only local directories are exposed. The script never sends data anywhere.
+"""
+
+import argparse
+import fcntl
+import os
+import shutil
+import signal
+import sys
+import time
+import urllib.parse
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+HOME = Path.home()
+RECENT_FILE = HOME / ".local/share/recently-used.xbel"
+DATA_DIR = HOME / ".local/share/pnix/recent-folders"
+LATEST = DATA_DIR / "00_Recent"
+POOL = DATA_DIR / "01_Recent_Folders"
+LOCK_FILE = DATA_DIR / "daemon.lock"
+PID_FILE = DATA_DIR / "daemon.pid"
+GTK3_DIR = HOME / ".config/gtk-3.0"
+GTK4_DIR = HOME / ".config/gtk-4.0"
+LATEST_LABEL = "00_Recent"
+POOL_LABEL = "01_Recent_Folders"
+SKIP_PREFIXES = ("/tmp", "/var/tmp", "/proc", "/sys", "/dev", "/run")
+POLL_SECONDS = 5
+MAX_FOLDERS = 5
+
+
+def bookmark_uri(path):
+    return "file://" + urllib.parse.quote(str(path), safe="/")
+
+
+def bookmark_lines():
+    return [
+        f"{bookmark_uri(LATEST)} {LATEST_LABEL}\n",
+        f"{bookmark_uri(POOL)} {POOL_LABEL}\n",
+    ]
+
+
+def write_lines(path, lines):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    mode = path.stat().st_mode & 0o777 if path.exists() else 0o644
+    tmp = path.with_name(f".{path.name}.pnix.{os.getpid()}")
+    with open(tmp, "w", encoding="utf-8") as handle:
+        handle.writelines(lines)
+    os.chmod(tmp, mode)
+    os.replace(tmp, path)
+
+
+def bookmark_files(create=True):
+    if create:
+        GTK3_DIR.mkdir(parents=True, exist_ok=True)
+    files = [GTK3_DIR / "bookmarks"]
+    if GTK4_DIR.is_dir():
+        files.append(GTK4_DIR / "bookmarks")
+    return files
+
+
+def update_bookmarks(add=False):
+    managed = {bookmark_uri(LATEST), bookmark_uri(POOL)}
+    for path in bookmark_files():
+        lines = []
+        if path.exists():
+            try:
+                lines = path.read_text(encoding="utf-8").splitlines(True)
+            except OSError:
+                lines = []
+        kept = []
+        for line in lines:
+            if not line.strip():
+                kept.append(line)
+                continue
+            if line.split(None, 1)[0] not in managed:
+                kept.append(line)
+        if add:
+            kept.extend(bookmark_lines())
+        write_lines(path, kept)
+
+
+def remove_bookmarks():
+    managed = {bookmark_uri(LATEST), bookmark_uri(POOL)}
+    for path in bookmark_files(create=False):
+        if not path.exists():
+            continue
+        try:
+            lines = path.read_text(encoding="utf-8").splitlines(True)
+        except OSError:
+            continue
+        kept = []
+        for line in lines:
+            if not line.strip():
+                kept.append(line)
+                continue
+            if line.split(None, 1)[0] not in managed:
+                kept.append(line)
+        write_lines(path, kept)
+
+
+def valid_dir(path):
+    if not path or not os.path.isdir(path):
+        return False
+    if os.path.realpath(path) == os.path.realpath(str(DATA_DIR)):
+        return False
+    if path == str(HOME):
+        return False
+    if "/." in path:
+        return False
+    home_prefix = str(HOME) + "/"
+    under_home = path.startswith(home_prefix)
+    for prefix in SKIP_PREFIXES:
+        if under_home:
+            continue
+        if path == prefix or path.startswith(prefix + "/"):
+            return False
+    return True
+
+
+def recent_dirs(limit=MAX_FOLDERS):
+    if not RECENT_FILE.is_file():
+        return []
+    try:
+        root = ET.parse(RECENT_FILE).getroot()
+    except (ET.ParseError, OSError):
+        return []
+    items = []
+    for bookmark in root.iter("bookmark"):
+        href = bookmark.get("href", "")
+        if not href.startswith("file://"):
+            continue
+        parsed = urllib.parse.urlparse(href)
+        if parsed.netloc not in ("", "localhost"):
+            continue
+        path = urllib.parse.unquote(parsed.path)
+        parent = os.path.dirname(path)
+        if not valid_dir(parent):
+            continue
+        modified = bookmark.get("modified") or bookmark.get("added") or ""
+        items.append((modified, parent))
+    items.sort(key=lambda item: item[0], reverse=True)
+    seen = set()
+    result = []
+    for _, directory in items:
+        real = os.path.realpath(directory)
+        if real in seen:
+            continue
+        seen.add(real)
+        result.append(directory)
+        if len(result) >= limit:
+            break
+    return result
+
+
+def safe_name(directory, used):
+    base = os.path.basename(directory.rstrip("/")) or "Root"
+    base = base.replace("/", "_").replace("\0", "_")
+    if len(base) > 80:
+        base = base[:80]
+    name = base
+    counter = 2
+    while name in used:
+        name = f"{base}_{counter}"
+        counter += 1
+    used.add(name)
+    return name
+
+
+def atomic_symlink(target, link):
+    tmp = link.with_name(f".{link.name}.pnix.{os.getpid()}")
+    try:
+        tmp.unlink()
+    except FileNotFoundError:
+        pass
+    if link.is_dir() and not link.is_symlink():
+        shutil.rmtree(link)
+    os.symlink(target, tmp)
+    os.replace(tmp, link)
+
+
+def update_symlinks(directories):
+    if not directories:
+        return
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    atomic_symlink(directories[0], LATEST)
+    POOL.mkdir(parents=True, exist_ok=True)
+    for entry in POOL.iterdir():
+        if entry.is_dir() and not entry.is_symlink():
+            shutil.rmtree(entry)
+        else:
+            entry.unlink()
+    used = set()
+    for index, directory in enumerate(directories, 1):
+        name = f"{index}_{safe_name(directory, used)}"
+        atomic_symlink(directory, POOL / name)
+
+
+def once():
+    directories = recent_dirs()
+    if not directories:
+        return 0
+    update_symlinks(directories)
+    update_bookmarks(add=True)
+    return 0
+
+
+def stop_daemon(_signum, _frame):
+    raise SystemExit(0)
+
+
+def daemon():
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    lock = open(LOCK_FILE, "w", encoding="utf-8")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        return 0
+    PID_FILE.write_text(f"{os.getpid()}\n", encoding="utf-8")
+    signal.signal(signal.SIGTERM, stop_daemon)
+    signal.signal(signal.SIGINT, stop_daemon)
+    last = None
+    try:
+        while True:
+            try:
+                current = RECENT_FILE.stat().st_mtime_ns
+            except OSError:
+                current = None
+            if current != last:
+                once()
+                last = current
+            time.sleep(POLL_SECONDS)
+    finally:
+        try:
+            PID_FILE.unlink()
+        except FileNotFoundError:
+            pass
+        lock.close()
+    return 0
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--once", action="store_true", help="update and exit")
+    group.add_argument("--daemon", action="store_true", help="watch in a loop")
+    group.add_argument(
+        "--remove-bookmarks",
+        action="store_true",
+        help="remove the pnix bookmark lines and exit",
+    )
+    parser.add_argument("--verbose", action="store_true")
+    args = parser.parse_args()
+    try:
+        if args.remove_bookmarks:
+            remove_bookmarks()
+            return 0
+        if args.once:
+            return once()
+        return daemon()
+    except Exception as exc:  # noqa: BLE001 - keep the watcher quiet
+        if args.verbose:
+            print(f"pnix-recent-folders: {exc}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

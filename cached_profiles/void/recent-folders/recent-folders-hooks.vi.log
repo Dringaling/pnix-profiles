@@ -1,0 +1,4 @@
+hook.install.done|Đã cài trình theo dõi thư mục gần đây
+hook.asset.missing|Thiếu file asset của profile: %s
+hook.update.failed|Không cập nhật được thư mục gần đây: %s
+hook.remove.done|Đã gỡ trình theo dõi thư mục gần đây

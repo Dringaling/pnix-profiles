@@ -1,0 +1,4 @@
+hook.install.done|Installed the recent-folder watcher
+hook.asset.missing|Missing profile asset: %s
+hook.update.failed|Could not refresh recent folders: %s
+hook.remove.done|Removed the recent-folder watcher
