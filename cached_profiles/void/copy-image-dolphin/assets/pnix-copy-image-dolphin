@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Dringaling
+# SPDX-License-Identifier: CC0-1.0
+# Copy one image to the clipboard as image/png, so office suites paste pixels
+# instead of a file path.
+
+set -Eeuo pipefail
+
+fail() {
+  printf 'pnix-copy-image: %s\n' "$*" >&2
+  if command -v notify-send > /dev/null 2>&1; then
+    notify-send 'Copy image' "$*" > /dev/null 2>&1 || true
+  fi
+  exit 1
+}
+
+[ "$#" -eq 1 ] || fail "select exactly one image"
+src="$1"
+[ -f "$src" ] || fail "not a file: $src"
+
+mime=""
+if command -v file > /dev/null 2>&1; then
+  mime="$(file --mime-type -b -- "$src" 2> /dev/null || true)"
+fi
+case "$mime" in
+  image/*) ;;
+  '')
+    case "${src,,}" in
+      *.png | *.jpg | *.jpeg | *.webp | *.gif | *.bmp | *.tif | *.tiff) ;;
+      *) fail "not an image: $src" ;;
+    esac
+    ;;
+  *) fail "not an image: $src" ;;
+esac
+
+png_stream() {
+  if [ "$mime" = "image/png" ] || { [ -z "$mime" ] && [[ "${src,,}" == *.png ]]; }; then
+    cat -- "$src"
+  elif command -v magick > /dev/null 2>&1; then
+    magick "$src" png:-
+  elif command -v convert > /dev/null 2>&1; then
+    convert "$src" png:-
+  else
+    fail "ImageMagick is required to convert $src"
+  fi
+}
+
+copy_clipboard() {
+  if [ -n "${WAYLAND_DISPLAY:-}" ] && command -v wl-copy > /dev/null 2>&1; then
+    wl-copy --type image/png
+  elif command -v xclip > /dev/null 2>&1; then
+    xclip -selection clipboard -t image/png
+  else
+    fail "xclip or wl-copy is required"
+  fi
+}
+
+png_stream | copy_clipboard

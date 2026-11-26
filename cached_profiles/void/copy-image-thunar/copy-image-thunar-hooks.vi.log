@@ -1,0 +1,4 @@
+hook.install.done|Đã cài thao tác chép ảnh cho Thunar
+hook.asset.missing|Thiếu file asset của profile: %s
+hook.action.failed|Không cập nhật được thao tác Thunar
+hook.remove.done|Đã gỡ thao tác chép ảnh của Thunar
