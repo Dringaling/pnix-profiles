@@ -11,15 +11,15 @@
 #   PKG_NAME, PKG_VERSION. Exit code khác 0 sẽ dừng lệnh.
 #
 # [hooks]
-#   post_install() writes ~/.tmux.conf, appends a marked auto-attach block to
-#   the shell rc files (unless TMUX_AUTO_ATTACH=false) and brings Tailscale
+#   post_install() writes ~/.tmux.conf, appends a marked auto-attach menu block
+#   to the shell rc files (unless TMUX_AUTO_ATTACH=false) and brings Tailscale
 #   online: enables the runit service 'tailscaled', waits for its socket and
 #   joins the tailnet (automatically when TAILSCALE_AUTHKEY is set).
 #   post_remove() removes what pnix wrote, restores the previous tmux.conf and
 #   stops the tailscaled service. The tmux server is never killed and the
 #   tailnet state is kept.
-#   post_install() ghi ~/.tmux.conf, thêm khối auto-attach có đánh dấu vào rc
-#   của shell (trừ khi TMUX_AUTO_ATTACH=false) và bật Tailscale: bật service
+#   post_install() ghi ~/.tmux.conf, thêm khối menu auto-attach có đánh dấu
+#   vào rc của shell (trừ khi TMUX_AUTO_ATTACH=false) và bật Tailscale: bật service
 #   runit 'tailscaled', chờ socket rồi vào tailnet (tự động nếu có
 #   TAILSCALE_AUTHKEY). post_remove() xoá đúng phần pnix ghi, khôi phục
 #   tmux.conf cũ và dừng service tailscaled. Không kill tmux server và không
@@ -99,6 +99,7 @@ set -g aggressive-resize on
 
 # --- Thanh trạng thái / Status bar ------------------------------------------
 set -g status-interval 5
+set -g status-left-length 30
 set -g status-style "bg=colour236,fg=colour250"
 set -g status-left "#[fg=colour81,bold][#S] #[default]"
 set -g status-right "#[fg=colour81]#H#[default] %H:%M %d-%m"
@@ -118,34 +119,132 @@ setw -g mode-keys vi
 bind -T copy-mode-vi v send -X begin-selection
 bind -T copy-mode-vi y send -X copy-selection-and-cancel
 bind -T copy-mode-vi MouseDragEnd1Pane send -X copy-selection-and-cancel
+# <<< pnix tmux <<<
 EOF
   echo "    Đã ghi ~/.tmux.conf"
 }
 
-# Append the auto-attach block to one shell rc file, if it is not there yet.
+# Append the auto-attach menu block to one shell rc file, replacing an old block.
 tmux_enable_auto_attach() {
   local rc="${1:-}"
+  local replaced=0
   [ -n "$rc" ] || return 0
   [ -f "$rc" ] || return 0
   if grep -qF "${TMUX_ATTACH_MARKER_START}" "$rc" 2> /dev/null; then
-    return 0
+    replaced=1
+    tmux_disable_auto_attach "$rc" > /dev/null
   fi
   if [ -s "$rc" ] && [ -n "$(tail -c1 "$rc")" ]; then
     echo "" >> "$rc"
   fi
   cat >> "$rc" << 'EOF'
 # >>> pnix tmux auto-attach >>>
-# SSH vào là vào thẳng tmux: rớt mạng hay tắt app trên điện thoại cũng không
-# mất việc đang chạy. Thoát khỏi tmux: Ctrl+a rồi d.
-# SSH logins land in tmux, so a dropped connection never kills the work.
+# SSH vào là thấy menu chọn phiên tmux; rớt mạng hay tắt app trên điện thoại
+# cũng không mất việc đang chạy. Thoát khỏi tmux: Ctrl+a rồi d.
+# SSH logins show a session menu; a dropped connection never kills the work.
 if [ -z "${TMUX:-}" ] && [ -n "${SSH_CONNECTION:-}" ] && command -v tmux > /dev/null 2>&1; then
   case $- in
-    *i*) exec tmux new-session -A -s main ;;
+    *i*)
+      __pnix_tmux_menu() {
+        local list choice trimmed first selected i name created wins attached
+        local user stamp new_name
+
+        list="$(tmux list-sessions -F '#{session_created}	#{session_name}	#{session_windows}	#{session_attached}' 2> /dev/null | sort -rn)" || list=""
+
+        user="$(id -un 2> /dev/null || printf '%s' "${USER:-user}")"
+        user="${user:-user}"
+        user="$(printf '%s' "$user" | tr -c 'A-Za-z0-9_-' '-')"
+        stamp="$(date +%y%m%d-%H%M%S)"
+        new_name="${user}-${stamp}"
+
+        if [ -z "$list" ]; then
+          exec tmux new-session -A -s "$new_name"
+        fi
+
+        printf '\n'
+        i=0
+        first=""
+        while IFS='	' read -r created name wins attached; do
+          i=$((i + 1))
+          if [ "$i" -eq 1 ]; then
+            first="$name"
+          fi
+          printf '  %d. %s\n' "$i" "$name"
+          if [ "$attached" = "0" ]; then
+            printf '     %s win | 0 attached (background)\n' "$wins"
+          else
+            printf '     %s win | %s attached\n' "$wins" "$attached"
+          fi
+        done <<< "$list"
+        printf '\n'
+        printf 'Select [1-%d], n = new, s = shell [1]: ' "$i"
+        IFS= read -r choice || {
+          printf '\n'
+          return 0
+        }
+        trimmed="${choice#"${choice%%[![:space:]]*}"}"
+        trimmed="${trimmed%"${trimmed##*[![:space:]]}"}"
+
+        if [ -z "$choice" ]; then
+          selected="$first"
+        elif [ -z "$trimmed" ]; then
+          printf 'Invalid session name: %s\n' "$choice"
+          return 0
+        elif [ -n "${trimmed##*[!0-9]*}" ]; then
+          i=0
+          selected=""
+          while IFS='	' read -r created name wins attached; do
+            i=$((i + 1))
+            if [ "$i" -eq "$((10#$trimmed))" ]; then
+              selected="$name"
+            fi
+          done <<< "$list"
+          if [ -z "$selected" ]; then
+            printf 'Invalid choice: %s\n' "$trimmed"
+            return 0
+          fi
+        else
+          case "$trimmed" in
+            n|N)
+              exec tmux new-session -A -s "$new_name"
+              ;;
+            s|S)
+              return 0
+              ;;
+          esac
+          case "$choice" in
+            *[:.]* | *[[:cntrl:]]*)
+              printf 'Invalid session name: %s\n' "$choice"
+              return 0
+              ;;
+            *[![:space:]]*)
+              exec tmux new-session -A -s "$choice"
+              ;;
+            *)
+              printf 'Invalid session name: %s\n' "$choice"
+              return 0
+              ;;
+          esac
+        fi
+
+        if [ -z "$selected" ]; then
+          printf 'No session selected\n'
+          return 0
+        fi
+        exec tmux attach-session -t "$selected"
+      }
+      __pnix_tmux_menu
+      unset -f __pnix_tmux_menu 2> /dev/null || true
+      ;;
   esac
 fi
 # <<< pnix tmux auto-attach <<<
 EOF
-  echo "    Đã thêm auto-attach tmux vào ${rc}"
+  if [ "$replaced" -eq 1 ]; then
+    echo "    Đã cập nhật auto-attach tmux trong ${rc}"
+  else
+    echo "    Đã thêm auto-attach tmux vào ${rc}"
+  fi
 }
 
 # Remove the auto-attach block from one shell rc file, if it is present.
@@ -178,18 +277,26 @@ tailscale_start_service() {
     return 0
   fi
 
-  if [ -e "${TAILSCALE_SERVICE_LINK}" ] || [ -L "${TAILSCALE_SERVICE_LINK}" ]; then
-    echo "    Service tailscaled đã bật."
-  elif elevate ln -sfn "${TAILSCALE_SERVICE_DIR}" "${TAILSCALE_SERVICE_LINK}"; then
+  # Always refresh the link. A package update can create /etc/sv/tailscaled
+  # after the link existed, and runsvdir may keep the old failed state until
+  # the service directory entry changes.
+  if elevate ln -sfn "${TAILSCALE_SERVICE_DIR}" "${TAILSCALE_SERVICE_LINK}"; then
     echo "    Đã bật service tailscaled (${TAILSCALE_SERVICE_LINK})."
   else
     echo "    [WARN] Không tạo được ${TAILSCALE_SERVICE_LINK}; bật service bằng tay." >&2
     return 0
   fi
 
-  elevate sv up tailscaled > /dev/null 2>&1 || true
-
+  # runsvdir rescans periodically; retry sv up while waiting for the socket.
   local attempt=0
+  while [ "$attempt" -lt 6 ]; do
+    elevate sv up tailscaled > /dev/null 2>&1 || true
+    if [ -S "${TAILSCALE_SOCKET}" ]; then
+      return 0
+    fi
+    sleep 1
+    attempt=$((attempt + 1))
+  done
   while [ "$attempt" -lt 20 ]; do
     if [ -S "${TAILSCALE_SOCKET}" ]; then
       return 0
@@ -197,7 +304,8 @@ tailscale_start_service() {
     sleep 0.5
     attempt=$((attempt + 1))
   done
-  echo "    [WARN] tailscaled chưa mở socket ${TAILSCALE_SOCKET}; kiểm tra 'sudo sv status tailscaled'." >&2
+  echo "    [WARN] tailscaled chưa mở socket ${TAILSCALE_SOCKET}." >&2
+  echo "    [WARN] Thử: sudo sv status tailscaled; sudo sv up tailscaled; ls -l ${TAILSCALE_SERVICE_LINK}" >&2
   return 0
 }
 
@@ -279,7 +387,7 @@ post_install() {
   tailscale_connect
   tailscale_show_address
 
-  echo "    tmux: mở phiên mới 'tmux new -s main' | vào lại 'tmux attach -t main' | thoát Ctrl+a d"
+  echo "    tmux: 'tmux ls' xem phiên | 'tmux attach -t <tên>' vào lại | 'tmux new -s <tên>' tạo mới | thoát Ctrl+a d"
 }
 
 post_remove() {
