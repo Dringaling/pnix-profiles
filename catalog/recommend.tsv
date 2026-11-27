@@ -1,0 +1,6 @@
+# source_kind	source	target_kind	target	weight	reason_key
+tag	office	profile	fcitx5-lotus	90	input
+tag	office	profile	vietnamese-fonts	80	fonts
+tag	office	profile	copy-image-dolphin	70	clipboard
+tag	office	package	libreoffice-i18n-vi	60	office_lang
+profile	dev-tools	package	code-oss	50	editor
