@@ -5,3 +5,6 @@ Thumbs.db
 Desktop.ini
 scratch/
 __pycache__/
+local/
+/profiles/
+/unused/
