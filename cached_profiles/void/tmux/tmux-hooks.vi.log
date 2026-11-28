@@ -1,0 +1,18 @@
+hook.tmux_ssh_mode_current|Đang dùng cách xác thực SSH: %s
+hook.tmux_ssh_state_invalid|Lựa chọn xác thực SSH trong %s không hợp lệ; dùng lựa chọn cũ hoặc mặc định.
+hook.tmux_ssh_state_write_failed|Không ghi được lựa chọn xác thực SSH vào %s.
+hook.tmux_ssh_menu_header|Chọn cách xác thực SSH (Enter giữ %s):
+hook.tmux_ssh_menu_check|1. Tailscale SSH (check): cần internet, phiên có thể hết hạn
+hook.tmux_ssh_menu_accept|2. Tailscale SSH (accept): cùng tailnet tự vào, cần đổi ACL
+hook.tmux_ssh_menu_sshd|3. OpenSSH (sshd): dùng key/password, Tailscale chỉ lấy IP
+hook.tmux_ssh_check_note|Tailscale SSH (check) có thể hỏi xác thực lại khi phiên hết hạn.
+hook.tmux_ssh_accept_acl|Đổi rule "ssh" trong Tailscale ACL sang action: accept cho đúng src/dst/users.
+hook.tmux_ssh_accept_warn|Nếu ACL vẫn là check, Tailscale sẽ vẫn hỏi xác thực.
+hook.tmux_ssh_sshd_note|sshd xác thực bằng key/password; Tailscale chỉ cấp địa chỉ 100.x.y.z.
+hook.tmux_ssh_sshd_offline|Chưa kết nối tailnet. Chạy: sudo tailscale up; sudo tailscale set --ssh=false
+hook.tmux_ssh_tailscale_client|Tailscale SSH xác thực kết nối này; không cần SSH key.
+hook.tmux_ssh_sshd_client|sshd xác thực kết nối này; thêm key bằng: ssh-copy-id %s
+hook.tmux_sshd_service_missing|Không thấy thư mục service %s; cài gói openssh rồi chạy lại.
+hook.tmux_sshd_enabled|Đã bật service sshd (%s).
+hook.tmux_sshd_link_failed|Không tạo được %s; bật sshd bằng tay.
+hook.tmux_sshd_up_failed|Không bật được sshd; kiểm tra: sudo sv status sshd

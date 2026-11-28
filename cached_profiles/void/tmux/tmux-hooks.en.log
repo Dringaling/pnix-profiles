@@ -1,0 +1,18 @@
+hook.tmux_ssh_mode_current|Using SSH authentication mode: %s
+hook.tmux_ssh_state_invalid|Invalid SSH authentication state in %s; using the previous choice or the default.
+hook.tmux_ssh_state_write_failed|Could not save the SSH authentication choice to %s.
+hook.tmux_ssh_menu_header|Choose SSH authentication (Enter keeps %s):
+hook.tmux_ssh_menu_check|1. Tailscale SSH (check): needs internet, sessions may expire
+hook.tmux_ssh_menu_accept|2. Tailscale SSH (accept): same tailnet joins directly, change the ACL
+hook.tmux_ssh_menu_sshd|3. OpenSSH (sshd): key/password auth, Tailscale only provides the IP
+hook.tmux_ssh_check_note|Tailscale SSH (check) may ask you to re-authenticate when the session expires.
+hook.tmux_ssh_accept_acl|Change the "ssh" rule in the Tailscale ACL to action: accept for the right src/dst/users.
+hook.tmux_ssh_accept_warn|If the ACL still says check, Tailscale will keep asking for authentication.
+hook.tmux_ssh_sshd_note|sshd authenticates with keys/passwords; Tailscale only provides the 100.x.y.z address.
+hook.tmux_ssh_sshd_offline|Not connected to the tailnet. Run: sudo tailscale up; sudo tailscale set --ssh=false
+hook.tmux_ssh_tailscale_client|Tailscale SSH authenticates this connection; no SSH key needed.
+hook.tmux_ssh_sshd_client|sshd authenticates this connection; add a key with: ssh-copy-id %s
+hook.tmux_sshd_service_missing|Service directory %s is missing; install the openssh package and run again.
+hook.tmux_sshd_enabled|Enabled the sshd service (%s).
+hook.tmux_sshd_link_failed|Could not create %s; enable sshd manually.
+hook.tmux_sshd_up_failed|Could not start sshd; check: sudo sv status sshd

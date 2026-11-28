@@ -11,19 +11,24 @@
 #   PKG_NAME, PKG_VERSION. Exit code khác 0 sẽ dừng lệnh.
 #
 # [hooks]
-#   post_install() writes ~/.tmux.conf, appends a marked auto-attach menu block
-#   to the shell rc files (unless TMUX_AUTO_ATTACH=false) and brings Tailscale
-#   online: enables the runit service 'tailscaled', waits for its socket and
-#   joins the tailnet (automatically when TAILSCALE_AUTHKEY is set).
+#   post_install() asks once for the SSH authentication mode (Tailscale check,
+#   Tailscale accept, or OpenSSH sshd), stores it under XDG state, writes
+#   ~/.tmux.conf, appends a marked auto-attach menu block to the shell rc files
+#   (unless TMUX_AUTO_ATTACH=false) and brings Tailscale online: enables the
+#   runit service 'tailscaled', waits for its socket and joins the tailnet
+#   (automatically when TAILSCALE_AUTHKEY is set).
+#   post_upgrade() reuses the stored mode without prompting.
 #   post_remove() removes what pnix wrote, restores the previous tmux.conf and
-#   stops the tailscaled service. The tmux server is never killed and the
-#   tailnet state is kept.
-#   post_install() ghi ~/.tmux.conf, thêm khối menu auto-attach có đánh dấu
-#   vào rc của shell (trừ khi TMUX_AUTO_ATTACH=false) và bật Tailscale: bật service
-#   runit 'tailscaled', chờ socket rồi vào tailnet (tự động nếu có
-#   TAILSCALE_AUTHKEY). post_remove() xoá đúng phần pnix ghi, khôi phục
-#   tmux.conf cũ và dừng service tailscaled. Không kill tmux server và không
-#   xoá trạng thái tailnet.
+#   stops the tailscaled service. It keeps the SSH mode state and never stops
+#   sshd. The tmux server is never killed and the tailnet state is kept.
+#   post_install() hỏi một lần cách xác thực SSH (Tailscale check, Tailscale
+#   accept, hoặc OpenSSH sshd), lưu vào XDG state, ghi ~/.tmux.conf, thêm khối
+#   menu auto-attach có đánh dấu vào rc của shell (trừ khi
+#   TMUX_AUTO_ATTACH=false) và bật Tailscale: bật service runit 'tailscaled',
+#   chờ socket rồi vào tailnet (tự động nếu có TAILSCALE_AUTHKEY).
+#   post_upgrade() dùng lại mode đã lưu, không hỏi. post_remove() xoá đúng phần
+#   pnix ghi, khôi phục tmux.conf cũ và dừng service tailscaled; giữ state mode
+#   và không tắt sshd. Không kill tmux server và không xoá trạng thái tailnet.
 # ==============================================================================
 
 TMUX_CONF_FILE="${HOME}/.tmux.conf"
@@ -35,6 +40,9 @@ TMUX_ATTACH_MARKER_END="# <<< pnix tmux auto-attach <<<"
 TAILSCALE_SERVICE_DIR="/etc/sv/tailscaled"
 TAILSCALE_SERVICE_LINK="/var/service/tailscaled"
 TAILSCALE_SOCKET="/var/run/tailscale/tailscaled.sock"
+SSHD_SERVICE_DIR="${SSHD_SERVICE_DIR:-/etc/sv/sshd}"
+SSHD_SERVICE_LINK="${SSHD_SERVICE_LINK:-/var/service/sshd}"
+TAILSCALE_SSH_AUTH_MODE=""
 
 # ------------------------------------------------------------------------------
 # tmux
@@ -309,21 +317,149 @@ tailscale_start_service() {
   return 0
 }
 
-# Join the tailnet, or explain how to do it when no auth key is configured.
+# ------------------------------------------------------------------------------
+# SSH authentication mode
+# ------------------------------------------------------------------------------
+
+# Print the XDG state file holding the SSH authentication mode.
+tailscale_ssh_auth_state_file() {
+  local base
+  if [ -n "${XDG_STATE_HOME:-}" ]; then
+    base="$XDG_STATE_HOME"
+  elif [ -n "${HOME:-}" ]; then
+    base="${HOME}/.local/state"
+  else
+    return 1
+  fi
+  printf '%s\n' "${base}/pnix/tmux/ssh-auth-mode"
+}
+
+# Return 0 when the argument is one of the supported SSH authentication modes.
+tailscale_ssh_auth_mode_valid() {
+  case "${1:-}" in
+    tailscale-check | tailscale-accept | sshd) return 0 ;;
+  esac
+  return 1
+}
+
+# Map the legacy TAILSCALE_SSH switch to a mode.
+tailscale_ssh_auth_legacy_mode() {
+  if [ "${TAILSCALE_SSH:-true}" = "false" ]; then
+    printf 'sshd\n'
+  else
+    printf 'tailscale-check\n'
+  fi
+}
+
+# Return 0 when TAILSCALE_SSH=false explicitly selected the legacy sshd mode.
+tailscale_ssh_auth_legacy_explicit() {
+  [ "${TAILSCALE_SSH:-true}" = "false" ]
+}
+
+# Read the saved mode; invalid or missing content yields an empty string.
+tailscale_ssh_auth_read_state() {
+  local file mode
+  file="$(tailscale_ssh_auth_state_file)" || return 1
+  [ -f "$file" ] || return 1
+  mode="$(head -n 1 "$file" 2> /dev/null | tr -d '\r' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+  tailscale_ssh_auth_mode_valid "$mode" || return 1
+  printf '%s\n' "$mode"
+}
+
+# Persist the chosen mode with restrictive permissions.
+tailscale_ssh_auth_write_state() {
+  local mode="${1:-}" file dir
+  tailscale_ssh_auth_mode_valid "$mode" || return 1
+  file="$(tailscale_ssh_auth_state_file)" || return 1
+  dir="$(dirname "$file")"
+  if ! (
+    umask 077
+    mkdir -p "$dir" || exit 1
+    printf '%s\n' "$mode" > "$file" || exit 1
+  ); then
+    pnix_hook_warn "$(pnix_hook_msg hook.tmux_ssh_state_write_failed 'Could not save the SSH authentication choice to %s.' "$file")"
+    return 1
+  fi
+  return 0
+}
+
+# Show the mode menu and print the chosen mode. Returns 1 on cancel.
+tailscale_ssh_auth_menu() {
+  local default="${1:-tailscale-check}" header choice pick
+  header="$(pnix_hook_msg hook.tmux_ssh_menu_header 'Choose SSH authentication (Enter keeps %s):' "$default")"
+  choice="$(pnix_hook_menu --header "$header" -- \
+    "$(pnix_hook_msg hook.tmux_ssh_menu_check '1. Tailscale SSH (check): needs internet, sessions may expire')" \
+    "$(pnix_hook_msg hook.tmux_ssh_menu_accept '2. Tailscale SSH (accept): same tailnet joins directly, change the ACL')" \
+    "$(pnix_hook_msg hook.tmux_ssh_menu_sshd '3. OpenSSH (sshd): key/password auth, Tailscale only provides the IP')")" || return 1
+  pick="${choice%%[!0-9]*}"
+  case "$pick" in
+    1) printf 'tailscale-check\n' ;;
+    2) printf 'tailscale-accept\n' ;;
+    3) printf 'sshd\n' ;;
+    *) return 1 ;;
+  esac
+}
+
+# Resolve the mode for this run in TAILSCALE_SSH_AUTH_MODE.
+tailscale_ssh_auth_select() {
+  local state legacy mode file selected state_invalid=0
+  state="$(tailscale_ssh_auth_read_state 2> /dev/null || true)"
+  if [ -n "$state" ]; then
+    TAILSCALE_SSH_AUTH_MODE="$state"
+    pnix_hook_info "$(pnix_hook_msg hook.tmux_ssh_mode_current 'Using SSH authentication mode: %s' "$state")"
+    return 0
+  fi
+
+  file="$(tailscale_ssh_auth_state_file 2> /dev/null || true)"
+  if [ -n "$file" ] && [ -f "$file" ]; then
+    state_invalid=1
+    pnix_hook_warn "$(pnix_hook_msg hook.tmux_ssh_state_invalid 'Invalid SSH authentication state in %s; using the previous choice or the default.' "$file")"
+  fi
+
+  legacy="$(tailscale_ssh_auth_legacy_mode)"
+  mode="$legacy"
+
+  if declare -F pnix_hook_assume_no > /dev/null 2>&1 && pnix_hook_assume_no; then
+    :
+  elif declare -F pnix_hook_assume_yes > /dev/null 2>&1 && pnix_hook_assume_yes; then
+    if ! tailscale_ssh_auth_legacy_explicit && [ "$state_invalid" -eq 0 ]; then
+      tailscale_ssh_auth_write_state "$mode" || true
+    fi
+  elif declare -F pnix_hook_interactive > /dev/null 2>&1 && ! pnix_hook_interactive; then
+    :
+  elif selected="$(tailscale_ssh_auth_menu "$legacy")"; then
+    mode="$selected"
+    tailscale_ssh_auth_write_state "$mode" || true
+  fi
+
+  TAILSCALE_SSH_AUTH_MODE="$mode"
+  pnix_hook_info "$(pnix_hook_msg hook.tmux_ssh_mode_current 'Using SSH authentication mode: %s' "$mode")"
+  return 0
+}
+
+# Join the tailnet with the selected mode, or explain the manual steps.
 tailscale_connect() {
+  local mode="${1:-tailscale-check}"
   local authkey="${TAILSCALE_AUTHKEY:-}"
-  local ssh_enabled="${TAILSCALE_SSH:-true}"
+  local ssh_enabled=true
   local args=()
   local hint="sudo tailscale up"
+  local retry_hint="sudo tailscale up --authkey=<key>"
 
-  if [ "$ssh_enabled" != "false" ]; then
+  if [ "$mode" = "sshd" ]; then
+    ssh_enabled=false
+  fi
+  if [ "$ssh_enabled" = true ]; then
     args+=(--ssh)
     hint="${hint} --ssh"
+    retry_hint="${retry_hint} --ssh"
   fi
 
   if tailscale_is_connected; then
-    if [ "$ssh_enabled" != "false" ]; then
+    if [ "$ssh_enabled" = true ]; then
       elevate tailscale set --ssh > /dev/null 2>&1 || true
+    else
+      elevate tailscale set --ssh=false > /dev/null 2>&1 || true
     fi
     echo "    Tailscale đã kết nối tailnet."
     return 0
@@ -335,22 +471,65 @@ tailscale_connect() {
       args+=(--hostname "${TAILSCALE_HOSTNAME}")
     fi
     elevate tailscale up --authkey "$authkey" "${args[@]}" || true
+    if [ "$ssh_enabled" = false ]; then
+      elevate tailscale set --ssh=false > /dev/null 2>&1 || true
+    fi
     if tailscale_is_connected; then
       echo "    Đã kết nối tailnet."
       return 0
     fi
     echo "    [WARN] Chưa kết nối được tailnet; thử lại bằng tay:" >&2
-    echo "      sudo tailscale up --authkey=<key> ${args[*]} --reset" >&2
+    echo "      ${retry_hint} --reset" >&2
     return 0
   fi
 
-  echo "    Chưa kết nối tailnet. Chạy lệnh sau rồi mở URL vừa in để xác thực:"
-  echo "      ${hint}"
-  echo "    Tự động hoàn toàn: đặt TAILSCALE_AUTHKEY trong profile hoặc biến môi trường."
+  if [ "$ssh_enabled" = true ]; then
+    echo "    Chưa kết nối tailnet. Chạy lệnh sau rồi mở URL vừa in để xác thực:"
+    echo "      ${hint}"
+    echo "    Tự động hoàn toàn: đặt TAILSCALE_AUTHKEY trong profile hoặc biến môi trường."
+  else
+    pnix_hook_info "$(pnix_hook_msg hook.tmux_ssh_sshd_offline 'Not connected to the tailnet. Run: sudo tailscale up; sudo tailscale set --ssh=false')"
+  fi
+}
+
+# Print mode-specific guidance after Tailscale and sshd are configured.
+tailscale_ssh_auth_notes() {
+  case "${1:-tailscale-check}" in
+    tailscale-check)
+      pnix_hook_info "$(pnix_hook_msg hook.tmux_ssh_check_note 'Tailscale SSH (check) may ask you to re-authenticate when the session expires.')"
+      ;;
+    tailscale-accept)
+      pnix_hook_info "$(pnix_hook_msg hook.tmux_ssh_accept_acl 'Change the "ssh" rule in the Tailscale ACL to action: accept for the right src/dst/users.')"
+      pnix_hook_warn "$(pnix_hook_msg hook.tmux_ssh_accept_warn 'If the ACL still says check, Tailscale will keep asking for authentication.')"
+      ;;
+    sshd)
+      pnix_hook_info "$(pnix_hook_msg hook.tmux_ssh_sshd_note 'sshd authenticates with keys/passwords; Tailscale only provides the 100.x.y.z address.')"
+      ;;
+  esac
+}
+
+# Enable the runit sshd service, warning instead of failing the install.
+sshd_start_service() {
+  local dir="${SSHD_SERVICE_DIR:-/etc/sv/sshd}"
+  local link="${SSHD_SERVICE_LINK:-/var/service/sshd}"
+  if [ ! -d "$dir" ]; then
+    pnix_hook_warn "$(pnix_hook_msg hook.tmux_sshd_service_missing 'Service directory %s is missing; install the openssh package and run again.' "$dir")"
+    return 0
+  fi
+  if elevate ln -sfn "$dir" "$link"; then
+    pnix_hook_info "$(pnix_hook_msg hook.tmux_sshd_enabled 'Enabled the sshd service (%s).' "$link")"
+  else
+    pnix_hook_warn "$(pnix_hook_msg hook.tmux_sshd_link_failed 'Could not create %s; enable sshd manually.' "$link")"
+    return 0
+  fi
+  if ! elevate sv up sshd > /dev/null 2>&1; then
+    pnix_hook_warn "$(pnix_hook_msg hook.tmux_sshd_up_failed 'Could not start sshd; check: sudo sv status sshd')"
+  fi
 }
 
 # Print the tailnet address and a ready-to-paste SSH client block.
 tailscale_show_address() {
+  local mode="${1:-tailscale-check}"
   local ip user host
   user="$(id -un)"
   host="$(hostname 2> /dev/null || echo linux)"
@@ -363,6 +542,11 @@ tailscale_show_address() {
     echo "          HostName ${ip}"
     echo "          User ${user}"
     echo "          Port 22"
+    if [ "$mode" = "sshd" ]; then
+      pnix_hook_info "$(pnix_hook_msg hook.tmux_ssh_sshd_client 'sshd authenticates this connection; add a key with: ssh-copy-id %s' "${user}@${ip}")"
+    else
+      pnix_hook_info "$(pnix_hook_msg hook.tmux_ssh_tailscale_client 'Tailscale SSH authenticates this connection; no SSH key needed.')"
+    fi
   else
     echo "    Xem IP sau khi đăng nhập: tailscale ip -4"
   fi
@@ -389,7 +573,7 @@ tailscale_login_install() {
     return 0
   fi
   mkdir -p "$(dirname "$desktop")" "$(dirname "$autostart")" || return 0
-  cat > "$desktop" <<EOF
+  cat > "$desktop" << EOF
 [Desktop Entry]
 Type=Application
 Name=Tailscale Login (pnix)
@@ -401,7 +585,7 @@ Categories=Network;Security;
 StartupNotify=true
 EOF
   chmod 644 "$desktop" || true
-  cat > "$autostart" <<EOF
+  cat > "$autostart" << EOF
 [Desktop Entry]
 Type=Application
 Name=pnix Tailscale Login Check
@@ -449,8 +633,13 @@ tmux_apply_setup() {
 
   tailscale_login_install
   tailscale_start_service
-  tailscale_connect
-  tailscale_show_address
+  tailscale_ssh_auth_select
+  tailscale_connect "$TAILSCALE_SSH_AUTH_MODE"
+  if [ "$TAILSCALE_SSH_AUTH_MODE" = "sshd" ]; then
+    sshd_start_service
+  fi
+  tailscale_ssh_auth_notes "$TAILSCALE_SSH_AUTH_MODE"
+  tailscale_show_address "$TAILSCALE_SSH_AUTH_MODE"
 
   echo "    tmux: 'tmux ls' xem phiên | 'tmux attach -t <tên>' vào lại | 'tmux new -s <tên>' tạo mới | thoát Ctrl+a d"
 }
