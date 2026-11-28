@@ -1,0 +1,176 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Dringaling
+# SPDX-License-Identifier: MPL-2.0
+# Check Tailscale and re-authenticate when the node key needs it.
+#
+# --autostart   quiet check for desktop login; notify only when action is needed
+# --interactive terminal mode; may run sudo tailscale up
+# --check       print status; exit 0 ok, 1 needs login, 2 error
+
+set -u
+
+MODE="interactive"
+case "${1:-}" in
+  --autostart) MODE="autostart" ;;
+  --interactive) MODE="interactive" ;;
+  --check) MODE="check" ;;
+  -h | --help)
+    cat <<'EOF'
+Usage: pnix-tailscale-login [--autostart|--interactive|--check]
+
+  --autostart    quiet check; notify only when Tailscale needs attention
+  --interactive  terminal mode; run sudo tailscale up when needed
+  --check        print status; exit 0 ok, 1 needs login, 2 error
+EOF
+    exit 0
+    ;;
+  "")
+    ;;
+  *)
+    printf 'Unknown option: %s\n' "$1" >&2
+    exit 2
+    ;;
+esac
+
+WARN_DAYS="${TAILSCALE_KEY_WARN_DAYS:-7}"
+case "$WARN_DAYS" in
+  '' | *[!0-9]*) WARN_DAYS=7 ;;
+esac
+
+pause_if_interactive() {
+  [ "$MODE" = "interactive" ] || return 0
+  [ "${PNIX_TAILSCALE_LOGIN_NO_PAUSE:-0}" = "1" ] && return 0
+  [ -t 0 ] || return 0
+  read -r -p "Nhấn Enter để đóng..." _ || true
+}
+
+notify_user() {
+  local text="$1"
+  if command -v notify-send > /dev/null 2>&1; then
+    notify-send -a pnix -i network-vpn "Tailscale login" "$text" > /dev/null 2>&1 || true
+  elif command -v logger > /dev/null 2>&1; then
+    logger -t pnix-tailscale-login "$text" || true
+  fi
+}
+
+fail() {
+  local text="$1"
+  if [ "$MODE" = "autostart" ]; then
+    notify_user "$text"
+    exit 0
+  fi
+  printf '%s\n' "$text" >&2
+  pause_if_interactive
+  exit 2
+}
+
+status_json=""
+backend=""
+expiry=""
+attempt=0
+while [ "$attempt" -lt 5 ]; do
+  if ! command -v tailscale > /dev/null 2>&1; then
+    fail "Không thấy lệnh tailscale."
+  fi
+  status_json="$(tailscale status --json 2> /dev/null)" || status_json=""
+  if [ -n "$status_json" ]; then
+    backend="$(printf '%s\n' "$status_json" |
+      sed -n 's/.*"BackendState"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' |
+      head -n 1)"
+    expiry="$(printf '%s\n' "$status_json" |
+      sed -n 's/.*"KeyExpiry"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' |
+      head -n 1)"
+    case "$backend" in
+      Starting | NoState | "") ;;
+      *) break ;;
+    esac
+  fi
+  sleep 1
+  attempt=$((attempt + 1))
+done
+
+if [ -z "$status_json" ] || [ -z "$backend" ]; then
+  fail "Không đọc được trạng thái Tailscale; kiểm tra 'sudo sv status tailscaled'."
+fi
+
+need_login=0
+reason=""
+case "$backend" in
+  Running) ;;
+  NeedsLogin)
+    need_login=1
+    reason="Tailscale cần đăng nhập lại (NeedsLogin)."
+    ;;
+  *)
+    need_login=1
+    reason="Tailscale không ở trạng thái Running (${backend})."
+    ;;
+esac
+
+if [ "$need_login" -eq 0 ] && [ -n "$expiry" ] && [ "$expiry" != "0001-01-01T00:00:00Z" ]; then
+  expiry_epoch="$(date -d "$expiry" +%s 2> /dev/null || true)"
+  if [ -n "$expiry_epoch" ]; then
+    now_epoch="$(date +%s)"
+    remaining=$((expiry_epoch - now_epoch))
+    if [ "$remaining" -le 0 ]; then
+      need_login=1
+      reason="Node key đã hết hạn (${expiry})."
+    elif [ "$WARN_DAYS" -gt 0 ] && [ "$remaining" -le $((WARN_DAYS * 86400)) ]; then
+      need_login=1
+      reason="Node key sắp hết hạn (${expiry})."
+    fi
+  fi
+fi
+
+if [ "$MODE" = "check" ]; then
+  printf 'backend=%s expiry=%s need_login=%s\n' "$backend" "${expiry:-none}" "$need_login"
+  [ "$need_login" -eq 0 ] && exit 0
+  exit 1
+fi
+
+if [ "$need_login" -eq 0 ]; then
+  [ "$MODE" = "interactive" ] && printf 'Tailscale đang Running; node key còn hạn.\n'
+  pause_if_interactive
+  exit 0
+fi
+
+if [ "$MODE" = "autostart" ]; then
+  notify_user "${reason} Mở 'Tailscale Login' trong menu ứng dụng để đăng nhập lại."
+  exit 0
+fi
+
+printf '%s\n' "$reason"
+printf 'Đang chạy: sudo tailscale up%s\n' "$(
+  if command -v tailscale > /dev/null 2>&1 &&
+    tailscale debug prefs 2> /dev/null | grep -q '"RunSSH"[[:space:]]*:[[:space:]]*false'; then
+    printf ''
+  else
+    printf ' --ssh'
+  fi
+)"
+
+args=(up)
+if ! { command -v tailscale > /dev/null 2>&1 &&
+  tailscale debug prefs 2> /dev/null | grep -q '"RunSSH"[[:space:]]*:[[:space:]]*false'; }; then
+  args+=(--ssh)
+fi
+
+if command -v sudo > /dev/null 2>&1; then
+  sudo tailscale "${args[@]}" || fail "Không chạy được 'sudo tailscale up'."
+elif command -v doas > /dev/null 2>&1; then
+  doas tailscale "${args[@]}" || fail "Không chạy được 'doas tailscale up'."
+else
+  fail "Không thấy sudo/doas để đăng nhập Tailscale."
+fi
+
+status_json="$(tailscale status --json 2> /dev/null)" || status_json=""
+backend="$(printf '%s\n' "$status_json" |
+  sed -n 's/.*"BackendState"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' |
+  head -n 1)"
+if [ "$backend" = "Running" ]; then
+  printf 'Tailscale đã kết nối lại.\n'
+  pause_if_interactive
+  exit 0
+fi
+
+fail "Tailscale vẫn chưa ở trạng thái Running (${backend:-unknown})."

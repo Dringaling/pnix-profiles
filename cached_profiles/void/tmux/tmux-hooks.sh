@@ -368,9 +368,73 @@ tailscale_show_address() {
   fi
 }
 
-post_install() {
-  echo "--> POST_INSTALL ${PKG_NAME}"
+# Install the Tailscale login helper and its desktop/autostart entries.
+tailscale_login_install() {
+  local src bin desktop autostart days
+  src="${PNIX_PROFILE_DIR:-}/assets/pnix-tailscale-login"
+  bin="${TAILSCALE_LOGIN_BIN:-${HOME}/.local/bin/pnix-tailscale-login}"
+  desktop="${TAILSCALE_LOGIN_DESKTOP:-${HOME}/.local/share/applications/pnix-tailscale-login.desktop}"
+  autostart="${TAILSCALE_LOGIN_AUTOSTART:-${HOME}/.config/autostart/pnix-tailscale-login.desktop}"
+  days="${TAILSCALE_KEY_WARN_DAYS:-7}"
+  case "$days" in
+    '' | *[!0-9]*) days=7 ;;
+  esac
 
+  if [ ! -f "$src" ]; then
+    echo "    [WARN] Không thấy asset ${src}; bỏ qua Tailscale Login." >&2
+    return 0
+  fi
+  if ! install -Dm755 "$src" "$bin"; then
+    echo "    [WARN] Không ghi được ${bin}; bỏ qua Tailscale Login." >&2
+    return 0
+  fi
+  mkdir -p "$(dirname "$desktop")" "$(dirname "$autostart")" || return 0
+  cat > "$desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=Tailscale Login (pnix)
+Comment=Kiểm tra và đăng nhập lại Tailscale khi cần
+Exec=env TAILSCALE_KEY_WARN_DAYS=${days} "${bin}" --interactive
+Terminal=true
+Icon=network-vpn
+Categories=Network;Security;
+StartupNotify=true
+EOF
+  chmod 644 "$desktop" || true
+  cat > "$autostart" <<EOF
+[Desktop Entry]
+Type=Application
+Name=pnix Tailscale Login Check
+Comment=Kiểm tra Tailscale khi đăng nhập; chỉ báo khi cần đăng nhập lại
+Exec=env TAILSCALE_KEY_WARN_DAYS=${days} "${bin}" --autostart
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=5
+EOF
+  chmod 644 "$autostart" || true
+
+  if command -v update-desktop-database > /dev/null 2>&1; then
+    update-desktop-database "$(dirname "$desktop")" > /dev/null 2>&1 || true
+  fi
+  if command -v notify-send > /dev/null 2>&1; then
+    notify-send -a pnix -i network-vpn "pnix tmux" \
+      "Đã thêm 'Tailscale Login' vào menu ứng dụng." > /dev/null 2>&1 || true
+  fi
+  echo "    Đã tạo menu 'Tailscale Login' (${desktop})."
+  echo "    Đã bật kiểm tra Tailscale lúc đăng nhập (${autostart})."
+}
+
+# Remove the login helper unless pnix-remove will clean OWNED_PATHS itself.
+tailscale_login_remove() {
+  [ "${PNIX_OWNED_CLEANUP:-0}" = "1" ] && return 0
+  rm -f \
+    "${TAILSCALE_LOGIN_BIN:-${HOME}/.local/bin/pnix-tailscale-login}" \
+    "${TAILSCALE_LOGIN_DESKTOP:-${HOME}/.local/share/applications/pnix-tailscale-login.desktop}" \
+    "${TAILSCALE_LOGIN_AUTOSTART:-${HOME}/.config/autostart/pnix-tailscale-login.desktop}"
+}
+
+tmux_apply_setup() {
   tmux_backup_conf
   tmux_write_conf
 
@@ -383,11 +447,22 @@ post_install() {
     tmux_enable_auto_attach "${HOME}/.zshrc"
   fi
 
+  tailscale_login_install
   tailscale_start_service
   tailscale_connect
   tailscale_show_address
 
   echo "    tmux: 'tmux ls' xem phiên | 'tmux attach -t <tên>' vào lại | 'tmux new -s <tên>' tạo mới | thoát Ctrl+a d"
+}
+
+post_install() {
+  echo "--> POST_INSTALL ${PKG_NAME}"
+  tmux_apply_setup
+}
+
+post_upgrade() {
+  echo "--> POST_UPGRADE ${PKG_NAME}"
+  tmux_apply_setup
 }
 
 post_remove() {
@@ -404,6 +479,8 @@ post_remove() {
 
   tmux_disable_auto_attach "${HOME}/.bashrc"
   tmux_disable_auto_attach "${HOME}/.zshrc"
+
+  tailscale_login_remove
 
   if [ -L "${TAILSCALE_SERVICE_LINK}" ]; then
     elevate sv down tailscaled > /dev/null 2>&1 || true
