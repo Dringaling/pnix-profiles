@@ -119,7 +119,9 @@ post_remove() {
   local helper
   helper="$(copy_image_script)"
   thunar_remove_action || true
-  rm -f "$helper"
+  if [ "${PNIX_OWNED_CLEANUP:-0}" != "1" ]; then
+    rm -f "$helper"
+  fi
   pnix_hook_ok "$(pnix_hook_msg hook.remove.done \
     'Removed the Thunar image clipboard action')"
 }

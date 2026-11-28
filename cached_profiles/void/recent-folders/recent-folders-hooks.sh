@@ -109,7 +109,9 @@ post_remove() {
   if [ -x "$script" ]; then
     "$script" --remove-bookmarks > /dev/null 2>&1 || true
   fi
-  rm -f "$script" "$(recent_autostart_file)" "$(recent_data_dir)/00_Recent"
+  if [ "${PNIX_OWNED_CLEANUP:-0}" != "1" ]; then
+    rm -f "$script" "$(recent_autostart_file)" "$(recent_data_dir)/00_Recent"
+  fi
   pnix_hook_ok "$(pnix_hook_msg hook.remove.done \
     'Removed the recent-folder watcher')"
 }

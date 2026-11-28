@@ -59,7 +59,9 @@ post_upgrade() {
 }
 
 post_remove() {
-  rm -f "$(copy_image_script)" "$(copy_image_action)"
+  if [ "${PNIX_OWNED_CLEANUP:-0}" != "1" ]; then
+    rm -f "$(copy_image_script)" "$(copy_image_action)"
+  fi
   pnix_hook_ok "$(pnix_hook_msg hook.remove.done \
     'Removed the Nemo image clipboard action')"
 }
