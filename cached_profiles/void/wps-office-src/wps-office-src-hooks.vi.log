@@ -1,0 +1,52 @@
+hook.cleanup.wps_compat|Đã xoá %s (bản vá LD_PRELOAD).
+hook.cloud.chmod_failed|Không bỏ được quyền thực thi của %s.
+hook.cloud.disabled|Đã tắt cloud service của WPS (bỏ quyền thực thi và kill tiến trình).
+hook.cloud.kept|Giữ nguyên cloud service của WPS.
+hook.cloud.marker_failed|Không ghi được %s.
+hook.cloud.missing|Không thấy %s; bỏ qua bước cloud service.
+hook.cloud.prompt|Tắt cloud service của WPS?
+hook.cloud.restore_failed|Không trả lại được quyền thực thi cho %s.
+hook.cloud.restored|Đã trả lại quyền thực thi cho cloud service của WPS.
+hook.desktop.need_tool|Không thấy update-desktop-database; hãy cài desktop-file-utils.
+hook.desktop.refresh_failed|Không làm mới được cache desktop cho %s.
+hook.file.backed_up|Đã sao lưu file cũ vào %s.
+hook.file.backup_exists|Backup %s đã tồn tại; dùng %s.
+hook.file.backup_failed|Không sao lưu được %s.
+hook.file.foreign|%s đã tồn tại và không do pnix quản lý:
+hook.file.installed|Đã cài %s.
+hook.file.mkdir_failed|Không tạo được %s.
+hook.file.overwrite|Ghi đè %s không kèm backup.
+hook.file.overwrite_prompt|Ghi đè không kèm backup?
+hook.file.remove_failed|Không xoá được %s.
+hook.file.removed|Đã xoá %s.
+hook.file.restore_failed|Không khôi phục được %s từ %s.
+hook.file.restore_skipped|Không khôi phục %s: file hiện tại không do pnix quản lý.
+hook.file.restored|Đã khôi phục %s.
+hook.file.source_missing|Không thấy %s; bỏ qua.
+hook.file.symlink_skipped|%s là symlink; bỏ qua.
+hook.file.up_to_date|%s đã đúng, không cần ghi lại.
+hook.file.write_failed|Không ghi được %s.
+hook.file.written|Đã ghi %s.
+hook.fonts.clone_failed|Không clone được %s.
+hook.fonts.fc_cache_failed|fc-cache thất bại; chạy tay: fc-cache -f %s
+hook.fonts.install_failed|Không cài được font vào %s.
+hook.fonts.installed|Đã cài %s font còn thiếu vào %s.
+hook.fonts.need_fc_cache|Không thấy fc-cache; hãy cài fontconfig để đăng ký font.
+hook.fonts.need_git|Cần git để tải font WPS còn thiếu.
+hook.fonts.none|Không thấy file .ttf/.otf trong %s.
+hook.fonts.removed|Đã xoá %s.
+hook.freetype.bad_sha|SHA256 của %s không đúng; không cài.
+hook.freetype.download_failed|Không tải được %s.
+hook.freetype.install_failed|Không cài được %s vào %s.
+hook.freetype.installed|Đã cài libfreetype 2.13.0 (libfreetype.so.6.19.0) vào %s.
+hook.freetype.member_missing|Gói tải về thiếu %s.
+hook.freetype.need_tools|Cần curl và zstd để tải libfreetype.
+hook.freetype.no_dir|Không thấy %s; wps-office đã cài chưa? Bỏ qua fix libfreetype.
+hook.freetype.pinned|libfreetype đã được ghim; không cần làm gì.
+hook.freetype.removed|Đã gỡ libfreetype ghim; WPS dùng lại bản hệ thống.
+hook.freetype.restored|Đã khôi phục libfreetype gốc của WPS.
+hook.mime.need_tool|Không thấy update-mime-database; hãy cài shared-mime-info.
+hook.mime.no_home|Không có XDG_DATA_HOME lẫn HOME; không cài được MIME override.
+hook.mime.refresh_failed|update-mime-database thất bại cho %s.
+hook.mime.wps_kept|%s không phải Override.xml của WPS; giữ nguyên.
+hook.mime.wps_removed|Đã xoá %s của WPS.

@@ -1,0 +1,52 @@
+hook.cleanup.wps_compat|Removed %s (LD_PRELOAD workaround).
+hook.cloud.chmod_failed|Cannot remove execute permission from %s.
+hook.cloud.disabled|Disabled the WPS cloud service (removed execute permission and killed the process).
+hook.cloud.kept|Kept the WPS cloud service.
+hook.cloud.marker_failed|Cannot write %s.
+hook.cloud.missing|%s not found; skipping the cloud service change.
+hook.cloud.prompt|Disable the WPS cloud service?
+hook.cloud.restore_failed|Cannot restore execute permission for %s.
+hook.cloud.restored|Restored execute permission for the WPS cloud service.
+hook.desktop.need_tool|update-desktop-database not found; install desktop-file-utils.
+hook.desktop.refresh_failed|Cannot refresh the desktop database for %s.
+hook.file.backed_up|Backed up the existing file to %s.
+hook.file.backup_exists|Backup %s already exists; using %s.
+hook.file.backup_failed|Cannot back up %s.
+hook.file.foreign|%s exists and is not managed by pnix:
+hook.file.installed|Installed %s.
+hook.file.mkdir_failed|Cannot create %s.
+hook.file.overwrite|Overwriting %s without a backup.
+hook.file.overwrite_prompt|Overwrite it without a backup?
+hook.file.remove_failed|Cannot remove %s.
+hook.file.removed|Removed %s.
+hook.file.restore_failed|Cannot restore %s from %s.
+hook.file.restore_skipped|Not restoring %s: the current file is not managed by pnix.
+hook.file.restored|Restored the previous %s.
+hook.file.source_missing|%s not found; skipping.
+hook.file.symlink_skipped|%s is a symlink; skipping.
+hook.file.up_to_date|%s already up to date.
+hook.file.write_failed|Cannot write %s.
+hook.file.written|Wrote %s.
+hook.fonts.clone_failed|Cannot clone %s.
+hook.fonts.fc_cache_failed|fc-cache failed; run it manually: fc-cache -f %s
+hook.fonts.install_failed|Cannot install the fonts into %s.
+hook.fonts.installed|Installed %s missing font(s) into %s.
+hook.fonts.need_fc_cache|fc-cache not found; install fontconfig to register the fonts.
+hook.fonts.need_git|git is required to fetch the missing WPS fonts.
+hook.fonts.none|No .ttf/.otf font files found in %s.
+hook.fonts.removed|Removed %s.
+hook.freetype.bad_sha|Unexpected SHA256 for %s; refusing to install it.
+hook.freetype.download_failed|Cannot download %s.
+hook.freetype.install_failed|Cannot install %s into %s.
+hook.freetype.installed|Installed libfreetype 2.13.0 (libfreetype.so.6.19.0) into %s.
+hook.freetype.member_missing|%s is missing from the downloaded package.
+hook.freetype.need_tools|curl and zstd are required to fetch libfreetype.
+hook.freetype.no_dir|%s not found; is wps-office installed? Skipping the libfreetype fix.
+hook.freetype.pinned|libfreetype already pinned; nothing to do.
+hook.freetype.removed|Removed the pinned libfreetype; WPS uses the system one again.
+hook.freetype.restored|Restored the original WPS libfreetype.
+hook.mime.need_tool|update-mime-database not found; install shared-mime-info.
+hook.mime.no_home|Neither XDG_DATA_HOME nor HOME is set; cannot install the MIME override.
+hook.mime.refresh_failed|update-mime-database failed for %s.
+hook.mime.wps_kept|%s is not the WPS override; leaving it alone.
+hook.mime.wps_removed|Removed WPS's %s.
