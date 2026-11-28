@@ -1,0 +1,6 @@
+hook.git_credential_reorder|Git credential helpers already exist. Reorder them to libsecret -> oauth -> store?
+hook.git_credential_reordered|Git credential helper order updated: %s
+hook.git_credential_order_kept|Keeping the current git credential helper order.
+hook.git_credential_order_unsafe|Cannot reorder git credential helpers safely; keeping the current order.
+hook.git_credential_added|Added git credential helper: %s
+hook.npm_alias_overrides_existing|Existing npm alias in %s will be overridden by pnpm.

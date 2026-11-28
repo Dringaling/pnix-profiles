@@ -1,0 +1,6 @@
+hook.git_credential_reorder|Các git credential helper đã tồn tại. Sắp xếp lại thành libsecret -> oauth -> store?
+hook.git_credential_reordered|Đã cập nhật thứ tự git credential helper: %s
+hook.git_credential_order_kept|Giữ nguyên thứ tự git credential helper hiện tại.
+hook.git_credential_order_unsafe|Không thể sắp xếp git credential helper an toàn; giữ nguyên thứ tự hiện tại.
+hook.git_credential_added|Đã thêm git credential helper: %s
+hook.npm_alias_overrides_existing|Alias npm trong %s sẽ bị pnpm thay thế.
