@@ -63,42 +63,25 @@ thunar_has_action() {
   grep -q '<unique-id>pnix-copy-image</unique-id>' "$uca"
 }
 
-# Append the pnix action to uca.xml, keeping existing actions.
-thunar_add_action() {
-  local helper="$1" uca escaped
-  uca="$(copy_image_thunar_uca)"
-  mkdir -p "$(dirname "$uca")" || return 1
-  if [ ! -f "$uca" ]; then
-    printf '<?xml version="1.0" encoding="UTF-8"?>\n<actions>\n</actions>\n' > "$uca" || return 1
-  fi
-  if thunar_has_action "$uca"; then
-    return 0
-  fi
-  cp "$uca" "${uca}.pnix-bak" || return 1
-  escaped="$(printf '%s' "$helper" | xml_escape)"
-  sed -i '/<\/actions>/d' "$uca" || return 1
-  cat >> "$uca" <<EOF
-<action>
-  <icon>image-x-generic</icon>
-  <name>Copy image to clipboard</name>
-  <unique-id>pnix-copy-image</unique-id>
-  <command>"$escaped" %f</command>
-  <description>Copy image pixels for pasting into office documents</description>
-  <range>*</range>
-  <patterns>*</patterns>
-  <image-files/>
-</action>
-</actions>
-EOF
+# Print the uca.xml block that carries the pnix action.
+thunar_action_block() {
+  local uca="$1"
+  awk '
+    /<action>/ { buf = $0 "\n"; in_action = 1; next }
+    in_action {
+      buf = buf $0 "\n"
+      if ($0 ~ /<\/action>/) {
+        if (buf ~ /<unique-id>pnix-copy-image<\/unique-id>/) printf "%s", buf
+        in_action = 0
+      }
+      next
+    }
+  ' "$uca"
 }
 
-# Remove only the pnix action from uca.xml.
-thunar_remove_action() {
-  local uca tmp
-  uca="$(copy_image_thunar_uca)"
-  [ -f "$uca" ] || return 0
-  thunar_has_action "$uca" || return 0
-  cp "$uca" "${uca}.pnix-bak" || true
+# Delete the pnix action block from uca.xml, keeping other actions.
+thunar_strip_action() {
+  local uca="$1" tmp
   tmp="${uca}.pnix.$$"
   awk '
     /<action>/ { buf = $0 "\n"; in_action = 1; next }
@@ -119,6 +102,49 @@ thunar_remove_action() {
     rm -f "$tmp"
     return 1
   }
+}
+
+# Write the pnix action, replacing a stale block that points elsewhere.
+thunar_add_action() {
+  local helper="$1" uca escaped expected
+  uca="$(copy_image_thunar_uca)"
+  mkdir -p "$(dirname "$uca")" || return 1
+  if [ ! -f "$uca" ]; then
+    printf '<?xml version="1.0" encoding="UTF-8"?>\n<actions>\n</actions>\n' > "$uca" || return 1
+  fi
+  escaped="$(printf '%s' "$helper" | xml_escape)"
+  expected="<command>\"$escaped\" %f</command>"
+  if thunar_has_action "$uca" && thunar_action_block "$uca" | grep -qF -- "$expected"; then
+    return 0
+  fi
+  cp "$uca" "${uca}.pnix-bak" || return 1
+  if thunar_has_action "$uca"; then
+    thunar_strip_action "$uca" || return 1
+  fi
+  sed -i '/<\/actions>/d' "$uca" || return 1
+  cat >> "$uca" <<EOF
+<action>
+  <icon>image-x-generic</icon>
+  <name>Copy image to clipboard</name>
+  <unique-id>pnix-copy-image</unique-id>
+  <command>"$escaped" %f</command>
+  <description>Copy image pixels for pasting into office documents</description>
+  <range>*</range>
+  <patterns>*</patterns>
+  <image-files/>
+</action>
+</actions>
+EOF
+}
+
+# Remove only the pnix action from uca.xml.
+thunar_remove_action() {
+  local uca
+  uca="$(copy_image_thunar_uca)"
+  [ -f "$uca" ] || return 0
+  thunar_has_action "$uca" || return 0
+  cp "$uca" "${uca}.pnix-bak" || true
+  thunar_strip_action "$uca"
 }
 
 # Write the Nemo action file.
