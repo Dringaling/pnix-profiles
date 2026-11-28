@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # SPDX-FileCopyrightText: 2026 Dringaling
 # SPDX-License-Identifier: CC0-1.0
-# Copy one image to the clipboard as image/png, so office suites paste pixels
-# instead of a file path.
+# Copy one image to the clipboard through GTK so applications that ignore
+# image/png (FreeOffice) still see image/bmp, image/tiff and friends.
 
 set -Eeuo pipefail
 
@@ -17,42 +17,82 @@ fail() {
 [ "$#" -eq 1 ] || fail "select exactly one image"
 src="$1"
 [ -f "$src" ] || fail "not a file: $src"
-
-mime=""
-if command -v file > /dev/null 2>&1; then
-  mime="$(file --mime-type -b -- "$src" 2> /dev/null || true)"
+if [ -z "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then
+  fail "no graphical session"
 fi
-case "$mime" in
-  image/*) ;;
-  '')
-    case "${src,,}" in
-      *.png | *.jpg | *.jpeg | *.webp | *.gif | *.bmp | *.tif | *.tiff) ;;
-      *) fail "not an image: $src" ;;
-    esac
-    ;;
-  *) fail "not an image: $src" ;;
-esac
 
-png_stream() {
-  if [ "$mime" = "image/png" ] || { [ -z "$mime" ] && [[ "${src,,}" == *.png ]]; }; then
-    cat -- "$src"
-  elif command -v magick > /dev/null 2>&1; then
-    magick "$src" png:-
-  elif command -v convert > /dev/null 2>&1; then
-    convert "$src" png:-
-  else
-    fail "ImageMagick is required to convert $src"
-  fi
-}
+python3 - "$src" <<'PY' || fail "could not copy $src"
+import os
+import sys
 
-copy_clipboard() {
-  if [ -n "${WAYLAND_DISPLAY:-}" ] && command -v wl-copy > /dev/null 2>&1; then
-    wl-copy --type image/png
-  elif command -v xclip > /dev/null 2>&1; then
-    xclip -selection clipboard -t image/png
-  else
-    fail "xclip or wl-copy is required"
-  fi
-}
+import gi
 
-png_stream | copy_clipboard
+gi.require_version("Gtk", "3.0")
+gi.require_version("Gdk", "3.0")
+gi.require_version("GdkPixbuf", "2.0")
+from gi.repository import Gdk, GdkPixbuf, GLib, Gtk
+
+# The first owner-change belongs to this process taking the selection. Later
+# events mean another application owns the clipboard, so the image is gone and
+# the helper can stop. The timer covers backends that never report our own
+# acquisition.
+ownership = {"seen_own_event": False}
+
+
+def keep_alive_milliseconds():
+    raw_value = os.environ.get("PNIX_COPY_IMAGE_KEEP_MS", "0").strip()
+    try:
+        return max(0, int(raw_value))
+    except ValueError:
+        return 0
+
+
+def on_owner_change(clipboard, event):
+    if not ownership["seen_own_event"]:
+        ownership["seen_own_event"] = True
+        return
+    Gtk.main_quit()
+
+
+def arm_ownership_fallback():
+    ownership["seen_own_event"] = True
+    return False
+
+
+def main():
+    source_path = sys.argv[1]
+
+    display_ok, _argv = Gtk.init_check()
+    if not display_ok:
+        print("pnix-copy-image: cannot open the display", file=sys.stderr)
+        return 1
+
+    try:
+        pixbuf = GdkPixbuf.Pixbuf.new_from_file(source_path)
+    except GLib.Error as error:
+        print(
+            f"pnix-copy-image: cannot read {source_path}: {error.message}",
+            file=sys.stderr,
+        )
+        return 1
+
+    clipboard = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
+    clipboard.connect("owner-change", on_owner_change)
+    clipboard.set_image(pixbuf)
+    # Deliberately no clipboard.store(): the process stays the selection owner
+    # and serves the whole image target list. A clipboard manager may republish
+    # only image/png, which is the bug this helper exists to avoid.
+    GLib.timeout_add(2000, arm_ownership_fallback)
+
+    # Wayland has no clipboard manager by default, so the process stays alive
+    # until another client takes the selection or the timeout fires.
+    timeout_ms = keep_alive_milliseconds()
+    if timeout_ms:
+        GLib.timeout_add(timeout_ms, Gtk.main_quit)
+
+    Gtk.main()
+    return 0
+
+
+sys.exit(main())
+PY
