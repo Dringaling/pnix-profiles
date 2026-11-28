@@ -1,4 +1,0 @@
-hook.install.done|Installed the Thunar image clipboard action
-hook.asset.missing|Missing profile asset: %s
-hook.action.failed|Could not update the Thunar action
-hook.remove.done|Removed the Thunar image clipboard action

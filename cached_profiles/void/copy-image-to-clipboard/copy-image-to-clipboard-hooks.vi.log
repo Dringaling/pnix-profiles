@@ -1,0 +1,5 @@
+hook.install.done|Đã cài thao tác chép ảnh cho: %s
+hook.manager.none|Không tìm thấy file manager được hỗ trợ (thunar, nemo, dolphin)
+hook.asset.missing|Thiếu file asset của profile: %s
+hook.action.failed|Không ghi được action cho %s
+hook.remove.done|Đã gỡ thao tác chép ảnh

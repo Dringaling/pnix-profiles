@@ -1,0 +1,5 @@
+hook.install.done|Installed the image clipboard action for: %s
+hook.manager.none|No supported file manager found (thunar, nemo, dolphin)
+hook.asset.missing|Missing profile asset: %s
+hook.action.failed|Could not write the %s action
+hook.remove.done|Removed the image clipboard action
