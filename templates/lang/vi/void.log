@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Dringaling
+# SPDX-License-Identifier: CC0-1.0
+# Localized template comments (Void Linux / xbps overrides) - Vietnamese
+conf.VERSION|Phiên bản theo chuẩn XBPS (<version>_<revision>).
+conf.ARCH|Kiến trúc gói (metapackage không chứa binary, luôn đặt 'noarch').
+conf.COMPRESSION|Thuật toán nén file .xbps (none, gzip, bzip2, lz4, xz, zstd).
+conf.REPOS|URL kho XBPS bên thứ ba/VUR (cách nhau bằng khoảng trắng hoặc xuống dòng; không ghi vào xbps.d).
+conf.SRC_DEPS|Gói build nguồn từ void-packages bằng xbps-src (tên trơn, chỉ Void/xbps).
+conf.SRC_UPDATE|Cập nhật (git pull) void-packages trước khi build (true/false).
+conf.SRC_ALLOW_RESTRICTED|Bật XBPS_ALLOW_RESTRICTED qua etc/conf.pnix tạm (true/false).
+conf.SRC_KEEP_BINPKGS|Giữ file .xbps đã build trong hostdir/binpkgs sau khi cài (true/false).
+conf.SRC_CLEAN|Chế độ dọn sau build xbps-src (none, build, zap).

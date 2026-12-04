@@ -1,204 +1,120 @@
 # ==============================================================================
-# PNIX PROFILE TEMPLATE (XBPS BACKEND)
+# PNIX PROFILE TEMPLATE (VOID / XBPS)
 # ==============================================================================
-# Metapackage definition. The builder sources this file and passes its fields
-# to `xbps-create`.
-# Định nghĩa metapackage. Builder nạp (source) file này và chuyển các fields
-# thành tham số cho `xbps-create`.
-#
-# A profile lives in cached_profiles/<distro>/<name>/ as:
-#   <name>.conf        this file (metadata + package lists)
-#   <name>-hooks.sh    optional post_install/post_remove hooks
-# The sections below are markers for humans. Hooks do NOT belong here; put
-# them in <name>-hooks.sh so they can be shellchecked and tested on their own.
-# Mỗi profile là một thư mục trong cached_profiles/<distro>/<name>/ gồm file
-# <name>.conf (metadata + danh sách gói) và <name>-hooks.sh (hook tuỳ chọn).
-# Các section dưới đây chỉ là mốc phân tách cho người đọc; hook nằm ở file
-# <name>-hooks.sh, không viết trong file này.
+# Metapackage definition sourced by pnix-install. Put hook logic in
+# <name>-hooks.sh alongside this file.
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
-# [mandatory] 1. BẮT BUỘC (MANDATORY METADATA)
+# [mandatory] 1. IDENTITY & METADATA
 # ------------------------------------------------------------------------------
-# Tên profile: chỉ dùng chữ thường [a-z0-9+._-], KHÔNG thêm tiền tố.
-# pnix tự thêm tiền tố "pnix-" khi build gói (vd: xfce -> pnix-xfce).
-# Profile name: lowercase [a-z0-9+._-] only, do NOT add a prefix.
-# pnix prepends "pnix-" at build time (e.g. xfce -> pnix-xfce).
+# Bare profile name ([a-z0-9+._-], max 45 chars); built as pnix-<token>-<NAME>.
 NAME="profile-example"
 
-# Phiên bản theo chuẩn XBPS: <version>_<revision>
+# XBPS package version (<version>_<revision>).
 VERSION="1.0_1"
 
-# Mô tả ngắn (tối đa 80 ký tự, hiển thị khi chạy xbps-query -Rs)
-# Short description (max 80 chars, shown by xbps-query -Rs)
-DESC="Metapackage example for pnix profile"
+# Short one-line description (max 80 chars).
+DESC="Example pnix profile"
 
-# Danh sách packages thực tế cần cài hệ thống (phân cách bằng dấu cách hoặc xuống dòng).
-# Cú pháp: <pkgname>[<operator><version>] (e.g: 'foo>=1.0_1', 'bar>=0')
-# List of actual packages to install (space or newline separated).
-# Syntax: <pkgname>[<operator><version>] (e.g: 'foo>=1.0_1', 'bar>=0')
-DEPS="
-  # Core dependencies
-  # curl>=0
-  # git>=0
-
-  # Libraries / Runtimes
-  # python3>=3.11
-  # mpv>=0
+# Extended description shown by package queries.
+LONG_DESC="
+Describe what this profile installs and configures.
+Mô tả ngắn gọn các gói và cấu hình mà profile này cài đặt.
 "
-# Khai báo repos unofficial (VUR). Các repos không được chứa khoảng trắng và cách nhau bằng khoảng trắng hoặc xuống dòng
-# Declare unofficial repos (VUR). Repos must not contain spaces; separate them with spaces or newlines
-# REPOS="https://repo.osowoso.org/x86_64"
 
-# Cảnh báo cho người dùng trước khi cài profile này (VUR, kho ngoài, gói không
-# chính thức...). pnix-install in từng dòng với [WARN] rồi hỏi xác nhận
-# (mặc định Không; dùng -y để bỏ qua trong CI). Hỗ trợ nhiều dòng.
-# Free-text warning shown by pnix-install before installing. Each line is
-# printed as [WARN], then pnix asks Continue? [y/N] (default no; -y skips it).
-# WARNING="Gói này cài từ VUR; không được Void Linux chính thức hỗ trợ."
+# Search and classification tags (keep 'pnix').
+TAGS="pnix"
 
-# Các cụm package PHẢI cài trước khi build metapackage (repo, tooling, keyring...).
-# Mỗi cụm cách nhau bằng dòng "---"; pnix cài lần lượt stage 1..N, mỗi stage một
-# transaction riêng. Cài helper thành công rồi mới cài metapackage chính.
-# Packages that must be installed BEFORE this metapackage is built (repos,
-# tooling, keyrings...). Separate stages with a "---" line; pnix installs them
-# in order, one transaction per stage, then the metapackage itself.
-# PRE_DEPS="
-#   # stage 1
-#   void-repo-nonfree
-#   ---
-#   # stage 2
-#   unrar
-# "
-
-# ------------------------------------------------------------------------------
-# 2. TAGS NHẬN DIỆN (IDENTIFICATION & QUERY TAGS)
-# ------------------------------------------------------------------------------
-# Classification tags, queryable via `xbps-query -p tags <tag>`.
-# Always keep 'pnix' and 'metapackage'.
-# Nhãn phân loại, truy vấn bằng `xbps-query -p tags <tag>`.
-# Luôn giữ 'pnix' và 'metapackage'.
-# Ex: "pnix metapackage desktop audio"
-TAGS="pnix metapackage"
-
-# Kiến trúc: Không chứa binary nên LUÔN đặt là "noarch"
-# Architecture: contains no binaries, so ALWAYS set to "noarch"
+# Target architecture (metapackages ship no binaries; keep 'noarch').
 ARCH="noarch"
-MAINTAINER="pnix <pnix@localhost>"
-HOMEPAGE="https://github.com/Dringaling/pnix"
-# SPDX id cho metadata của metapackage (gói mồi không chứa code).
-# SPDX identifier for the metapackage metadata (it ships no code).
-LICENSE="CC0-1.0"
-BUILT_WITH="pnix-0.1"
 
-# Compression algorithm for the .xbps package (none, gzip, bzip2, lz4, xz, zstd)
-# Thuật toán nén gói .xbps (none, gzip, bzip2, lz4, xz, zstd)
+# SPDX license identifier for the metapackage metadata.
+LICENSE="CC0-1.0"
+
+# Package maintainer string.
+MAINTAINER="pnix <pnix@localhost>"
+
+# Project or profile homepage URL.
+HOMEPAGE="https://github.com/Dringaling/pnix"
+
+# Builder identifier recorded in package metadata.
+BUILT_WITH="pnix"
+
+# Compression algorithm for the .xbps archive (none, gzip, bzip2, lz4, xz, zstd).
 COMPRESSION="zstd"
 
 # ------------------------------------------------------------------------------
-# 3. HOOKS ([hooks] / [settings] live in <name>-hooks.sh)
+# [mandatory] 2. REPOSITORIES, WARNINGS & DEPENDENCIES
 # ------------------------------------------------------------------------------
-# Optional post_install()/post_remove() functions belong in the sibling file
-# <name>-hooks.sh (created by `pnix-init`). Defining them here still works, but
-# a separate file is easier to shellcheck and test.
-# Hook post_install()/post_remove() nên nằm ở file <name>-hooks.sh cùng thư mục
-# (do `pnix-init` tạo). Viết thẳng trong file này vẫn chạy, nhưng tách riêng dễ
-# shellcheck và kiểm thử hơn.
-#
-# Chạy hooks cho profile này (mặc định: bật). Đặt false để tắt; xoá hoặc
-# comment dòng dưới cũng = bật. Cờ --no-hooks của pnix-install/pnix-remove
-# luôn thắng giá trị này.
-# Run post_install()/post_remove() for this profile (default: enabled). Set
-# false to skip them; deleting or commenting this line also keeps them enabled.
-# --no-hooks on pnix-install/pnix-remove always wins.
-HOOKS=true
+# Extra unofficial XBPS repository URLs (space- or newline-separated; never written to xbps.d).
+# REPOS="https://example.org/x86_64"
 
-# Tắt riêng từng hook: liệt kê tên hook cách nhau bằng khoảng trắng.
-# Mặc định hook nào được định nghĩa trong <name>-hooks.sh thì chạy.
-# Disable individual hooks; names are space-separated. Defined hooks run by
-# default. Example: HOOKS_DISABLE="post_remove pre_upgrade"
-# HOOKS_DISABLE=""
+# Pre-install warning shown with [WARN] and a [y/N] confirmation prompt.
+# WARNING="Third-party repository or proprietary software notice."
 
-
-# ------------------------------------------------------------------------------
-# 3b. FILE CẤU HÌNH & GHI CHÚ (CONFIG PATHS & NOTES)
-# ------------------------------------------------------------------------------
-# File/thư mục do profile tạo ra. pnix in sau khi cài và hỏi có chuyển vào
-# thùng rác khi remove hay không. Chỉ đường dẫn dưới $HOME được tự động xử lý;
-# mỗi dòng một đường dẫn, hỗ trợ "~/".
-# Files/directories created by this profile. pnix prints them after install and
-# offers to move them to the trash on remove. Only paths under $HOME are handled
-# automatically; one path per line, "~/" is expanded.
-# CONFIG_PATHS="
-#   ~/.config/example
-#   ~/.local/share/example
+# Prerequisite packages installed in staged transactions before DEPS (separate stages with '---').
+# PRE_DEPS="
+#   void-repo-nonfree
 # "
-#
-# Ghi chú hiển thị sau khi cài (mỗi dòng một ý).
-# Notes shown after install (one line per item).
-# NOTES="
-#   Log in again to apply the new group.
-# "
-#
-# Hỏi chuyển CONFIG_PATHS vào thùng rác khi remove (mặc định: bật).
-# Ask before moving CONFIG_PATHS to the trash on remove (default: enabled).
-# REMOVE_CONFIG_PROMPT=true
 
-
-# ------------------------------------------------------------------------------
-# 4. MÔ TẢ CHI TIẾT (EXTENDED METADATA)
-# ------------------------------------------------------------------------------
-# Full description: purpose, usage context, or troubleshooting notes.
-# Shown by: `xbps-query -S <NAME>`
-# Mô tả đầy đủ: mục đích, ngữ cảnh dùng, hoặc ghi chú gỡ lỗi.
-# Hiển thị khi chạy: `xbps-query -S <NAME>`
-LONG_DESC="
-Metapackage managed by pnix.
-Do not install/remove sub-packages manually; Edit this profile and reinstall by pnix-install instead.
-Profile được quản lý bởi pnix. 
-Không nên tự ý gỡ gói con; hãy sửa profile này rồi cài lại bằng pnix-install.
+# Runtime packages bundled by this metapackage (space- or newline-separated).
+DEPS="
+  # curl>=0
+  # git>=0
 "
 
-# ------------------------------------------------------------------------------
-# [optional] 5. CẤU HÌNH NÂNG CAO TUỲ CHỌN (ADVANCED PACKAGE CONTROL)
-# ------------------------------------------------------------------------------
-# Xung đột (Conflicts): Ngăn cài đặt nếu hệ thống đang có các gói này
-# Conflicts: block installation if these packages are already present
-# CONFLICTS="pulseaudio>=0"
-
-# Cung cấp ảo (Provides): Đóng vai trò thay thế virtual package nếu cần
-# Provides: act as a virtual package replacement if needed
-# PROVIDES="virtual-audio-stack-1.0_1"
-
-# Thay thế (Replaces): Tự động gỡ bỏ gói cũ khi gói meta này cài vào
-# Replaces: automatically remove the old package when this meta is installed
-# REPLACES="pnix-old-profile>=0"
-
-# ------------------------------------------------------------------------------
-# [optional] GÓI BUILD TỪ SOURCE (XBPS-SRC, CHỈ VOID/ XBPS)
-# ------------------------------------------------------------------------------
-# Các gói có template trong void-packages nhưng không có trong repo chính thức
-# (nonfree/restricted): brave-bin, google-chrome, discord, zoom, ...
-# pnix tự cài profile "xbps-src-tools" (git, curl, xtools), build trước
-# metapackage và đánh dấu gói là dependency (không phải cài thủ công).
-# Tên gói phải là tên trơn, không kèm version.
-# Packages built with xbps-src (Void only). Use bare package names; the template
-# version decides the version. pnix auto-installs the "xbps-src-tools" profile and
-# marks the built packages as dependencies of the metapackage.
+# Packages built from void-packages via xbps-src (bare names, Void/xbps only).
 # SRC_DEPS="
-#   brave-bin
 #   google-chrome
 # "
+# Pull void-packages before building (true/false).
 # SRC_UPDATE=false
+# Enable XBPS_ALLOW_RESTRICTED via temporary etc/conf.pnix (true/false).
 # SRC_ALLOW_RESTRICTED=true
+# Keep built .xbps packages in hostdir/binpkgs after install (true/false).
 # SRC_KEEP_BINPKGS=true
+# Post-build cleanup mode (none, build, zap).
 # SRC_CLEAN=build
 
-# Bảo vệ gói (Preserve): Không cho phép xbps tự ý xóa cấu hình (true/false)
-# Preserve: prevent xbps from removing config files (true/false)
-# PRESERVE=false
+# ------------------------------------------------------------------------------
+# 3. HOOKS & MANAGED PATHS
+# ------------------------------------------------------------------------------
+# Enable lifecycle hooks in <name>-hooks.sh (true/false; --no-hooks overrides).
+HOOKS=true
 
-# Ép cài đè ngay cả khi version không đổi (mặc định: tắt).
-# pnix luôn build version mới (<VERSION>.<epoch>) nên package manager tự nâng cấp.
-# Force reinstall even when the version is unchanged (default: off).
+# Space-separated hook names to skip (e.g. "post_remove pre_upgrade").
+# HOOKS_DISABLE=""
+
+# Regular files or symlinks under $HOME created and owned by this profile (cleaned on remove/upgrade prune).
+# OWNED_PATHS="
+#   ~/.local/bin/example-helper
+# "
+
+# User config files or directories under $HOME offered to trash on remove.
+# CONFIG_PATHS="
+#   ~/.config/example
+# "
+
+# Prompt before moving CONFIG_PATHS to trash on remove (true/false).
+# REMOVE_CONFIG_PROMPT=true
+
+# Post-install notes shown in the summary box (one item per line).
+# NOTES="
+#   Re-login if group changes were applied.
+# "
+
+# ------------------------------------------------------------------------------
+# [optional] 4. ADVANCED OVERRIDES
+# ------------------------------------------------------------------------------
+# Packages that conflict with this metapackage.
+# CONFLICTS="pulseaudio>=0"
+
+# Virtual packages provided by this metapackage.
+# PROVIDES="virtual-stack-1.0_1"
+
+# Older packages automatically replaced by this metapackage.
+# REPLACES="pnix-old-profile>=0"
+
+# Force rebuild and reinstall even when profile digest and version are unchanged.
 # FORCE="true"
