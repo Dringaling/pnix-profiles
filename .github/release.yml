@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 Dringaling
+# SPDX-License-Identifier: CC0-1.0
+# GitHub auto-generated release notes configuration for community PRs.
+
+changelog:
+  exclude:
+    labels:
+      - chore
+      - ci
+      - skip-changelog
+  categories:
+    - title: New Profiles
+      labels:
+        - profile
+        - feat
+        - add
+    - title: Profile Updates & Fixes
+      labels:
+        - fix
+        - enhancement
+        - bug
+    - title: Templates & Catalog
+      labels:
+        - template
+        - catalog
+        - docs
+    - title: Other Changes
+      labels:
+        - "*"
