@@ -88,12 +88,12 @@ HOOKS=true
 
 # Regular files or symlinks under $HOME created and owned by this profile (cleaned on remove/upgrade prune).
 # OWNED_PATHS="
-#   ~/.local/bin/example-helper
+#   $HOME/.local/bin/example-helper
 # "
 
 # User config files or directories under $HOME offered to trash on remove.
 # CONFIG_PATHS="
-#   ~/.config/example
+#   $HOME/.config/example
 # "
 
 # Prompt before moving CONFIG_PATHS to trash on remove (true/false).
