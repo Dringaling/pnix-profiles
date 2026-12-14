@@ -68,14 +68,12 @@ DEPS="
 # SRC_DEPS="
 #   google-chrome
 # "
-# Pull void-packages before building (true/false).
-# SRC_UPDATE=false
 # Enable XBPS_ALLOW_RESTRICTED via temporary etc/conf.pnix (true/false).
 # SRC_ALLOW_RESTRICTED=true
-# Keep built .xbps packages in hostdir/binpkgs after install (true/false).
+# Keep built .xbps packages in ~/.cache/pnix/xbps-binpkgs after install (true/false).
 # SRC_KEEP_BINPKGS=true
-# Post-build cleanup mode (none, build, zap).
-# SRC_CLEAN=build
+# Post-build cleanup mode (none, clean, zap).
+# SRC_CLEAN=clean
 
 # ------------------------------------------------------------------------------
 # 3. HOOKS & MANAGED PATHS
