@@ -1,0 +1,869 @@
+pkg	repo_id	repo_url	desc	long_desc	tags
+Bottles	osowoso	https://repo.osowoso.org/x86_64	Run Windows software and games on Linux	-	osowoso
+BoxBuddy	osowoso	https://repo.osowoso.org/x86_64	Graphical Interface for Distrobox	-	osowoso
+CRC-akira	osowoso	https://repo.osowoso.org/x86_64	CRC: Collection of community repositories - Akira Linux repository	-	osowoso
+CRC-black-hole	osowoso	https://repo.osowoso.org/x86_64	CRC: Collection of community repositories - blackhole repository	-	osowoso
+CRC-brgvos	osowoso	https://repo.osowoso.org/x86_64	CRC: Collection of community repositories - BRGV-OS repository	-	osowoso
+CRC-brgvos-testing	osowoso	https://repo.osowoso.org/x86_64	CRC: Collection of community repositories - BRGV-OS repository	-	osowoso
+CRC-cereus-core	osowoso	https://repo.osowoso.org/x86_64	CRC: Collection of community repositories - Cereus Linux Core repository	-	osowoso
+CRC-cereus-extra	osowoso	https://repo.osowoso.org/x86_64	CRC: Collection of community repositories - Cereus Linux Extra repository	-	osowoso
+CRC-cosmic	osowoso	https://repo.osowoso.org/x86_64	CRC: Collection of community repositories - Cosmic sys109 repository by Bella109	-	osowoso
+CRC-d77void	osowoso	https://repo.osowoso.org/x86_64	CRC: Collection of community repositories - d77 Void repository	-	osowoso
+CRC-dms	osowoso	https://repo.osowoso.org/x86_64	CRC: Collection of community repositories - dux shell by duxlabs	-	osowoso
+CRC-dux	osowoso	https://repo.osowoso.org/x86_64	CRC: Collection of community repositories - dux apps by duxlabs	-	osowoso
+CRC-hyprland	osowoso	https://repo.osowoso.org/x86_64	CRC: Collection of community repositories - Hyprland repository by sofijacom	-	osowoso
+CRC-jake	osowoso	https://repo.osowoso.org/x86_64	CRC: Collection of community repositories - JakeAtLinux (jpedmedia.com) repository	-	osowoso
+CRC-lazy	osowoso	https://repo.osowoso.org/x86_64	CRC: Collection of community repositories - LazyLinux repository	-	osowoso
+CRC-librewolf	osowoso	https://repo.osowoso.org/x86_64	CRC: Collection of community repositories - Librewolf repository by index-0	-	osowoso
+CRC-noid	osowoso	https://repo.osowoso.org/x86_64	CRC: Collection of community repositories - Noid Linux repository	-	osowoso
+CRC-oco-testing	osowoso	https://repo.osowoso.org/x86_64	CRC: Collection of community repositories - OCO testing repository	-	osowoso
+CRC-odyssey	osowoso	https://repo.osowoso.org/x86_64	CRC: Collection of community repositories - Odyssey Linux repository	-	osowoso
+CRC-sofijacom	osowoso	https://repo.osowoso.org/x86_64	CRC: Collection of community repositories - Sofijacom repository	-	osowoso
+CRC-sonicde	osowoso	https://repo.osowoso.org/x86_64	CRC: Collection of community repositories - SonicDE repository by nerdyslacker	-	osowoso
+CRC-split	osowoso	https://repo.osowoso.org/x86_64	CRC: Collection of community repositories - Split Linux repository	-	osowoso
+CRC-voiders	osowoso	https://repo.osowoso.org/x86_64	CRC: Collection of community repositories - Voiders repository	-	osowoso
+CRC-xlibre	osowoso	https://repo.osowoso.org/x86_64	CRC: Collection of community repositories - Xlibre repository by sofijacom	-	osowoso
+Community-Repositories-Collection	osowoso	https://repo.osowoso.org/x86_64	CRC: Collection of community repositories	-	osowoso
+DankMaterialShell	osowoso	https://repo.osowoso.org/x86_64	Renamed to dux-shell (transitional dummy package)	-	osowoso
+FastFlowLM-git	brgvos	https://repository.brgv-os.ro/x86_64-current	Fast LLM inference engine optimized for AMD XDNA NPU from git	-	brgvos
+Favnyr	osowoso	https://repo.osowoso.org/x86_64	Modern and lightweight file manager for Windows and Linux	-	osowoso
+Fluent-cursors-theme	brgvos	https://repository.brgv-os.ro/x86_64-current	Fluent cursors suite for desktops, fork from Vince (vinceliuice)	-	brgvos
+Fluent-gtk-theme	brgvos	https://repository.brgv-os.ro/x86_64-current	Fluent design web-like theme for all GTK based desktops, fork from Vince(vinceliuice)	-	brgvos
+Fluent-icon-theme	brgvos	https://repository.brgv-os.ro/x86_64-current	Fluent icons suite for desktops, fork from Vince (vinceliuice)	-	brgvos
+FreeTube	osowoso	https://repo.osowoso.org/x86_64	Client for watching YouTube Videos	-	osowoso
+Graphite-gtk-theme	brgvos	https://repository.brgv-os.ro/x86_64-current	Graphite design web-like theme for all GTK based desktops, fork from Vince(vinceliuice)	-	brgvos
+Gruvbox-gtk-theme	brgvos	https://repository.brgv-os.ro/x86_64-current	Gruvbox design web-like theme for all GTK based desktops, fork from Fausto-Korpsvart(@korpsvart)	-	brgvos
+MacTahoe-cursors-theme	brgvos	https://repository.brgv-os.ro/x86_64-current	MacOS Tahoe cursor theme suite for linux desktops	-	brgvos
+MacTahoe-gtk-theme-blur	brgvos	https://repository.brgv-os.ro/x86_64-current	MacOS Tahoe theme suite for gtk desktops (all color variants), fork from Vince(vinceliuice)	-	brgvos
+MacTahoe-icon-theme	brgvos	https://repository.brgv-os.ro/x86_64-current	MacOS Tahoe icons suite for desktops - Base variations	-	brgvos
+MacTahoe-icon-theme-blue	brgvos	https://repository.brgv-os.ro/x86_64-current	MacOS Tahoe icons suite - Blue variations	-	brgvos
+MacTahoe-icon-theme-green	brgvos	https://repository.brgv-os.ro/x86_64-current	MacOS Tahoe icons suite - Green variations	-	brgvos
+MacTahoe-icon-theme-grey	brgvos	https://repository.brgv-os.ro/x86_64-current	MacOS Tahoe icons suite - Grey variations	-	brgvos
+MacTahoe-icon-theme-nord	brgvos	https://repository.brgv-os.ro/x86_64-current	MacOS Tahoe icons suite - Nord variations	-	brgvos
+MacTahoe-icon-theme-orange	brgvos	https://repository.brgv-os.ro/x86_64-current	MacOS Tahoe icons suite - Orange variations	-	brgvos
+MacTahoe-icon-theme-purple	brgvos	https://repository.brgv-os.ro/x86_64-current	MacOS Tahoe icons suite - Purple variations	-	brgvos
+MacTahoe-icon-theme-red	brgvos	https://repository.brgv-os.ro/x86_64-current	MacOS Tahoe icons suite - Red variations	-	brgvos
+MacTahoe-icon-theme-yellow	brgvos	https://repository.brgv-os.ro/x86_64-current	MacOS Tahoe icons suite - Yellow variations	-	brgvos
+MoreWaita	osowoso	https://repo.osowoso.org/x86_64	Expanded Adwaita-styled companion icon theme for GNOME Shell	-	osowoso
+NuvioDesktop	osowoso	https://repo.osowoso.org/x86_64	Multi Media Hub - multiple sources for watching Series, Movies and Anime	-	osowoso
+OpenCADStudio-git	brgvos	https://repository.brgv-os.ro/x86_64-current	Open-source 2D drafting and 3D modeling CAD application built with Rust (Git version)	-	brgvos
+OpenShell	osowoso	https://repo.osowoso.org/x86_64	OpenShell is the safe, private runtime for autonomous AI agents	-	osowoso
+RyzenAdj-git	brgvos	https://repository.brgv-os.ro/x86_64-current	Adjust power management settings for mobile Ryzen Processors	-	brgvos
+SDRPlusPlus-git	brgvos	https://repository.brgv-os.ro/x86_64-current	Open source SDR software (git snapshot)	-	brgvos
+SysMan	osowoso	https://repo.osowoso.org/x86_64	System Manager	-	osowoso
+Sysentra	osowoso	https://repo.osowoso.org/x86_64	System management center for Void Linux and derivatives	-	osowoso
+Tela-circle-icon-theme	brgvos	https://repository.brgv-os.ro/x86_64-current	Tela circle icons suite for desktops - Base variations, fork from Vince(vinceliuice)	-	brgvos
+Tela-circle-icon-theme-blue	brgvos	https://repository.brgv-os.ro/x86_64-current	Tela circle icons suite - Blue variations	-	brgvos
+Tela-circle-icon-theme-brown	brgvos	https://repository.brgv-os.ro/x86_64-current	Tela circle icons suite - Brown variations	-	brgvos
+Tela-circle-icon-theme-dracula	brgvos	https://repository.brgv-os.ro/x86_64-current	Tela circle icons suite - Dracula variations	-	brgvos
+Tela-circle-icon-theme-green	brgvos	https://repository.brgv-os.ro/x86_64-current	Tela circle icons suite - Green variations	-	brgvos
+Tela-circle-icon-theme-grey	brgvos	https://repository.brgv-os.ro/x86_64-current	Tela circle icons suite - Grey variations	-	brgvos
+Tela-circle-icon-theme-manjaro	brgvos	https://repository.brgv-os.ro/x86_64-current	Tela circle icons suite - Manjaro variations	-	brgvos
+Tela-circle-icon-theme-nord	brgvos	https://repository.brgv-os.ro/x86_64-current	Tela circle icons suite - Nord variations	-	brgvos
+Tela-circle-icon-theme-orange	brgvos	https://repository.brgv-os.ro/x86_64-current	Tela circle icons suite - Orange variations	-	brgvos
+Tela-circle-icon-theme-pink	brgvos	https://repository.brgv-os.ro/x86_64-current	Tela circle icons suite - Pink variations	-	brgvos
+Tela-circle-icon-theme-purple	brgvos	https://repository.brgv-os.ro/x86_64-current	Tela circle icons suite - Purple variations	-	brgvos
+Tela-circle-icon-theme-red	brgvos	https://repository.brgv-os.ro/x86_64-current	Tela circle icons suite - Red variations	-	brgvos
+Tela-circle-icon-theme-ubuntu	brgvos	https://repository.brgv-os.ro/x86_64-current	Tela circle icons suite - Ubuntu variations	-	brgvos
+Tela-circle-icon-theme-yellow	brgvos	https://repository.brgv-os.ro/x86_64-current	Tela circle icons suite - Yellow variations	-	brgvos
+Trilium	osowoso	https://repo.osowoso.org/x86_64	Build your personal knowledge base with Trilium Notes	-	osowoso
+Vish	osowoso	https://repo.osowoso.org/x86_64	Visual Scripting for Bash	-	osowoso
+WhiteSur-gtk-theme	brgvos	https://repository.brgv-os.ro/x86_64-current	MacOS White Sur like theme suite for gtk desktops, fork from Vince (vinceliuice)	-	brgvos
+WhiteSur-icon-theme	brgvos	https://repository.brgv-os.ro/x86_64-current	White Sur icons suite - Base standard variations	-	brgvos
+WhiteSur-icon-theme-green	brgvos	https://repository.brgv-os.ro/x86_64-current	White Sur icons suite - Green color variations	-	brgvos
+WhiteSur-icon-theme-grey	brgvos	https://repository.brgv-os.ro/x86_64-current	White Sur icons suite - Grey color variations	-	brgvos
+WhiteSur-icon-theme-nord	brgvos	https://repository.brgv-os.ro/x86_64-current	White Sur icons suite - Nord color variations	-	brgvos
+WhiteSur-icon-theme-orange	brgvos	https://repository.brgv-os.ro/x86_64-current	White Sur icons suite - Orange color variations	-	brgvos
+WhiteSur-icon-theme-pink	brgvos	https://repository.brgv-os.ro/x86_64-current	White Sur icons suite - Pink color variations	-	brgvos
+WhiteSur-icon-theme-purple	brgvos	https://repository.brgv-os.ro/x86_64-current	White Sur icons suite - Purple color variations	-	brgvos
+WhiteSur-icon-theme-red	brgvos	https://repository.brgv-os.ro/x86_64-current	White Sur icons suite - Red color variations	-	brgvos
+WhiteSur-icon-theme-yellow	brgvos	https://repository.brgv-os.ro/x86_64-current	White Sur icons suite - Yellow color variations	-	brgvos
+ad	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Adaptable text editor	-	d77void
+adw-gtk3	osowoso	https://repo.osowoso.org/x86_64	Libadwaita-styled theme ported to GTK 3	-	osowoso
+agrossuite-bin	brgvos	https://repository.brgv-os.ro/x86_64-current	Multiphysics Finite Element Application (Pre-built with GCC 13, uses deal.II matrix solver only)	-	brgvos
+aha	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Converts SGR-colored Input to W3C conform HTML-Code	-	odyssey
+amorphis	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Screen locker and idle daemon for Wayland and X11	-	d77void
+android-sdk	osowoso	https://repo.osowoso.org/x86_64	Android SDK platform 36 and build-tools 29.0.3	-	osowoso
+angle-ladybird	osowoso	https://repo.osowoso.org/x86_64	ANGLE OpenGL ES libraries built for Ladybird	-	osowoso
+anicraft	brgvos	https://repository.brgv-os.ro/x86_64-current	An open-source 2D animation editor written from scratch in pure Rust	-	brgvos
+anytype	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Local-first, E2E encrypted, open source workspace (Notion alternative)	-	odyssey
+appflowy	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	AI collaborative workspace, open-source Notion alternative (binary)	-	odyssey
+aquamarine	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	Aquamarine is a very light linux rendering backend library	-	hyprland
+aquamarine	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Aquamarine is a very light linux rendering backend library	-	odyssey
+aquamarine	osowoso	https://repo.osowoso.org/x86_64	Aquamarine is a very light linux rendering backend library	-	osowoso
+aquamarine-devel	osowoso	https://repo.osowoso.org/x86_64	Aquamarine is a very light linux rendering backend library - development files	-	osowoso
+ardopcf	brgvos	https://repository.brgv-os.ro/x86_64-current	Amateur Radio Digital Open Protocol (ARDOP) software TNC modem	-	brgvos
+artcraft-suite	brgvos	https://repository.brgv-os.ro/x86_64-current	The complete ArtCraft creative studio suite	-	brgvos
+aspell	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Spell checker with good multi-language support	-	odyssey
+aspell-devel	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Spell checker with good multi-language support - development files	-	odyssey
+atg	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	At the Gates, a Quickshell desktop shell for Xorg and wmd77	-	d77void
+atopile	brgvos	https://repository.brgv-os.ro/x86_64-current	Toolchain bringing the best of software development to the real-world!	-	brgvos
+bc	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Arbitrary precision numeric processing language	-	odyssey
+better-sqlite3	osowoso	https://repo.osowoso.org/x86_64	Fastest and simplest SQLite library for Node.js	-	osowoso
+bitwarden	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Bitwarden desktop client	-	d77void
+bitwarden	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Secure and free password manager - desktop app (binary)	-	odyssey
+blocaled	osowoso	https://repo.osowoso.org/x86_64	Standalone implementation of the localed D-Bus service	-	osowoso
+bottles	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Easily manage Wine prefixes and Windows software/games	-	odyssey
+brave	brgvos	https://repository.brgv-os.ro/x86_64-current	The browser that puts you first	-	brgvos
+brave	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Web browser that blocks ads and trackers by default (binary)	-	odyssey
+brave-bin	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Secure, fast and private web browser with ad blocker	-	d77void
+brave-browser-bin	osowoso	https://repo.osowoso.org/x86_64	One of the most private browsers built on top off Chromium project	-	osowoso
+brave-browser-bin-qt5	osowoso	https://repo.osowoso.org/x86_64	One of the most private browsers built on top off Chromium project - Qt5 integration	-	osowoso
+brave-browser-bin-qt6	osowoso	https://repo.osowoso.org/x86_64	One of the most private browsers built on top off Chromium project - Qt6 integration	-	osowoso
+brave-origin-bin	osowoso	https://repo.osowoso.org/x86_64	One of the most private browsers built on top off Chromium project - minimalist version	-	osowoso
+brave-origin-bin-qt5	osowoso	https://repo.osowoso.org/x86_64	One of the most private browsers built on top off Chromium project - minimalist version - Qt5 integration	-	osowoso
+brave-origin-bin-qt6	osowoso	https://repo.osowoso.org/x86_64	One of the most private browsers built on top off Chromium project - minimalist version - Qt6 integration	-	osowoso
+brgvos-artwork	brgvos	https://repository.brgv-os.ro/x86_64-current	BRGVOS artwork: logos and application icons	-	brgvos
+brgvos-branding	brgvos	https://repository.brgv-os.ro/x86_64-current	BRGV-OS distribution release identity and lsb_release shadow overrides	-	brgvos
+brgvos-dconf-en_US	brgvos	https://repository.brgv-os.ro/x86_64-current	BRGVOS GNOME dconf default settings - English language	-	brgvos
+brgvos-dconf-ro_RO	brgvos	https://repository.brgv-os.ro/x86_64-current	BRGVOS GNOME dconf default settings - Romanian language	-	brgvos
+brgvos-desktop-themes	brgvos	https://repository.brgv-os.ro/x86_64-current	BRGV-OS metapackage for system window styles, icons, and cursors	-	brgvos
+brgvos-gnome-extensions	brgvos	https://repository.brgv-os.ro/x86_64-current	BRGV-OS metapackage for curated GNOME Shell extensions	-	brgvos
+brgvos-plymouth-theme	brgvos	https://repository.brgv-os.ro/x86_64-current	BRGVOS Plymouth boot splash theme	-	brgvos
+brgvos-repo-test	brgvos	https://repository.brgv-os.ro/x86_64-current	BRGVOS xbps repository configuration	-	brgvos
+brgvos-repo-x86_64-current	brgvos	https://repository.brgv-os.ro/x86_64-current	BRGVOS xbps repository configuration	-	brgvos
+brgvos-set-lang-scripts	brgvos	https://repository.brgv-os.ro/x86_64-current	BRGVOS locale/language setup scripts	-	brgvos
+brgvos-set-rules-audit	brgvos	https://repository.brgv-os.ro/x86_64-current	BRGVOS audit rules configuration	-	brgvos
+brgvos-set-rules-sysctl	brgvos	https://repository.brgv-os.ro/x86_64-current	BRGVOS sysctl configuration	-	brgvos
+brgvos-set-theme-scripts	brgvos	https://repository.brgv-os.ro/x86_64-current	BRGVOS theme setting scripts and desktop entries	-	brgvos
+brgvos-skel	brgvos	https://repository.brgv-os.ro/x86_64-current	BRGVOS /etc/skel skeleton for new users	-	brgvos
+brgvos-utils-scripts	brgvos	https://repository.brgv-os.ro/x86_64-current	BRGVOS utility scripts (openconn - list open connections)	-	brgvos
+brgvos-wallpapers-gnome	brgvos	https://repository.brgv-os.ro/x86_64-current	BRGVOS GNOME wallpapers and backgrounds	-	brgvos
+brightnessctl	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Read and control device brightness	-	odyssey
+brow6el	osowoso	https://repo.osowoso.org/x86_64	Minimalistic graphical terminal web browser using sixels	-	osowoso
+bruno	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Opensource API client, Git-friendly alternative to Postman (binary)	-	odyssey
+brush-shell	osowoso	https://repo.osowoso.org/x86_64	Bash/POSIX-compatible shell written in Rust	-	osowoso
+bspwmbar	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Lightweight status bar for bspwm	-	d77void
+btop	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Monitor of resources	-	odyssey
+bulletty	osowoso	https://repo.osowoso.org/x86_64	Feed reader for the terminal that stores the articles as Markdown	-	osowoso
+bun	osowoso	https://repo.osowoso.org/x86_64	JavaScript runtime, bundler, transpiler, and package manager	-	osowoso
+bun-bootstrap	osowoso	https://repo.osowoso.org/x86_64	Bootstrap package for bun (prebuilt binary)	-	osowoso
+cadcraft	brgvos	https://repository.brgv-os.ro/x86_64-current	Fast, open-source computer-aided design and drafting application	-	brgvos
+caerus	osowoso	https://repo.osowoso.org/x86_64	Package manager for Void Linux, inspired by Synaptic	-	osowoso
+calamares	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Distribution-independent installer framework	-	d77void
+calamares	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Distribution-independent installer framework	-	odyssey
+candy-icons-git	osowoso	https://repo.osowoso.org/x86_64	Sweet gradient icons, sweet rainbow folders included	-	osowoso
+cc-switch	osowoso	https://repo.osowoso.org/x86_64	Assistant for Claude Code, Codex, OpenCode, OpenClaw & Gemini CLI	-	osowoso
+cliamp	osowoso	https://repo.osowoso.org/x86_64	Terminal music player inspired by winamp	-	osowoso
+clitest	osowoso	https://repo.osowoso.org/x86_64	Command Line Tester	-	osowoso
+corekeyboard	osowoso	https://repo.osowoso.org/x86_64	X11 based virtual keyboard for C Suite	-	osowoso
+cosign	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Code signing and transparency for containers and binaries	-	odyssey
+cosign	osowoso	https://repo.osowoso.org/x86_64	Code signing and transparency for containers and binaries	-	osowoso
+cosmic-applets	osowoso	https://repo.osowoso.org/x86_64	Applets for COSMIC Panel	-	osowoso
+cosmic-applibrary	osowoso	https://repo.osowoso.org/x86_64	Application launcher for the COSMIC desktop	-	osowoso
+cosmic-bg	osowoso	https://repo.osowoso.org/x86_64	COSMIC session service which applies backgrounds to displays	-	osowoso
+cosmic-comp	osowoso	https://repo.osowoso.org/x86_64	Compositor for the COSMIC desktop environment	-	osowoso
+cosmic-desktop-full	osowoso	https://repo.osowoso.org/x86_64	Full Cosmic Desktop	-	osowoso
+cosmic-desktop-minimal	osowoso	https://repo.osowoso.org/x86_64	Meta Package for COSMIC Desktop	-	osowoso
+cosmic-edit	osowoso	https://repo.osowoso.org/x86_64	Text editor for the COSMIC desktop	-	osowoso
+cosmic-files	osowoso	https://repo.osowoso.org/x86_64	File manager for the COSMIC desktop environment	-	osowoso
+cosmic-greeter	osowoso	https://repo.osowoso.org/x86_64	COSMIC greeter for greetd	-	osowoso
+cosmic-icons	osowoso	https://repo.osowoso.org/x86_64	System76 Cosmic icon theme for Linux	-	osowoso
+cosmic-idle	osowoso	https://repo.osowoso.org/x86_64	Idle daemon for the COSMIC desktop	-	osowoso
+cosmic-initial-setup	osowoso	https://repo.osowoso.org/x86_64	Initial setup for the COSMIC desktop	-	osowoso
+cosmic-launcher	osowoso	https://repo.osowoso.org/x86_64	Layer Shell frontend for pop-launcher	-	osowoso
+cosmic-monitor	osowoso	https://repo.osowoso.org/x86_64	System monitor for the COSMIC desktop	-	osowoso
+cosmic-notifications	osowoso	https://repo.osowoso.org/x86_64	Layer Shell notifications daemon for the COSMIC desktop	-	osowoso
+cosmic-osd	osowoso	https://repo.osowoso.org/x86_64	On-Screen Display daemon for the COSMIC desktop	-	osowoso
+cosmic-osk	osowoso	https://repo.osowoso.org/x86_64	COSMIC On-Screen Keyboard	-	osowoso
+cosmic-panel	osowoso	https://repo.osowoso.org/x86_64	COSMIC applet for creating panels and docks	-	osowoso
+cosmic-player	osowoso	https://repo.osowoso.org/x86_64	Media player for the COSMIC desktop	-	osowoso
+cosmic-randr	osowoso	https://repo.osowoso.org/x86_64	Library and utility for displaying and configuring Wayland outputs	-	osowoso
+cosmic-screenshot	osowoso	https://repo.osowoso.org/x86_64	Utility for capturing screenshots via XDG Desktop Portal	-	osowoso
+cosmic-session	osowoso	https://repo.osowoso.org/x86_64	Session manager for the COSMIC desktop environment	-	osowoso
+cosmic-settings	osowoso	https://repo.osowoso.org/x86_64	Settings application for the COSMIC desktop environment	-	osowoso
+cosmic-settings-daemon	osowoso	https://repo.osowoso.org/x86_64	Settings daemon for the COSMIC desktop environment	-	osowoso
+cosmic-sound-theme	osowoso	https://repo.osowoso.org/x86_64	Sound theme for the COSMIC desktop environment	-	osowoso
+cosmic-store	osowoso	https://repo.osowoso.org/x86_64	Cosmic App Store	-	osowoso
+cosmic-term	osowoso	https://repo.osowoso.org/x86_64	COSMIC terminal emulator	-	osowoso
+cosmic-tweaks	osowoso	https://repo.osowoso.org/x86_64	Tweaks for COSMIC	-	osowoso
+cosmic-viewer	osowoso	https://repo.osowoso.org/x86_64	COSMIC Image Viewer	-	osowoso
+cosmic-wallpapers	osowoso	https://repo.osowoso.org/x86_64	Wallpapers for the COSMIC Desktop Environment	-	osowoso
+cosmic-workspaces-epoch	osowoso	https://repo.osowoso.org/x86_64	COSMIC workspaces	-	osowoso
+craft-anything	brgvos	https://repository.brgv-os.ro/x86_64-current	Understand how any software works, and craft your own, app built in pure Rust	-	brgvos
+crush	osowoso	https://repo.osowoso.org/x86_64	Glamourous AI coding agent for your favourite terminal	-	osowoso
+cryptomator	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Multi-platform transparent client-side encryption for cloud files (binary)	-	odyssey
+cwal	osowoso	https://repo.osowoso.org/x86_64	Blazing-fast pywal-like color palette generator written in C	-	osowoso
+d77-awesome-appmenu	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Create a menu of installed applications for awesome and somewm	-	d77void
+d77-dwm	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	DWM patched	-	d77void
+d77-slock	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Slock with patches	-	d77void
+d77-slstatus	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Slstatus is a status monitor for dwm	-	d77void
+d77-st	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Version of st patched with alpha and dracula	-	d77void
+d77-st-terminfo	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Version of st patched with alpha and dracula - terminfo data	-	d77void
+d77-surf	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Simple web browser based on WebKit/GTK+	-	d77void
+d77run	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Minimal GTK4 run-dialog launcher (a rejuvenation of gmrun), with .desktop icon rendering	-	d77void
+dankcalendar	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Standalone calendar app that brings all your calendars together	-	d77void
+dankcalendar	osowoso	https://repo.osowoso.org/x86_64	Renamed to dux-calendar (transitional dummy package)	-	osowoso
+danksearch	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Fast, configurable filesystem search with fuzzy matching	-	d77void
+dashy	osowoso	https://repo.osowoso.org/x86_64	Feature-rich, self-hostable dashboard for your services	-	osowoso
+dav1d	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Small and fast AV1 Decoder	-	odyssey
+dbeaver	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Free universal database tool and SQL client (Community, binary)	-	odyssey
+dbview	brgvos	https://repository.brgv-os.ro/x86_64-current	View dBase III and IV files directly in the terminal	-	brgvos
+deckcraft	brgvos	https://repository.brgv-os.ro/x86_64-current	Dynamic, open-source slide presentation creator built in pure Rust	-	brgvos
+default-cursors	osowoso	https://repo.osowoso.org/x86_64	Default cursor set	-	osowoso
+designcraft	brgvos	https://repository.brgv-os.ro/x86_64-current	Open-source page layout and desktop publishing application built in pure Rust	-	brgvos
+desktop-tui	osowoso	https://repo.osowoso.org/x86_64	Desktop environment without graphics	-	osowoso
+devedeng	osowoso	https://repo.osowoso.org/x86_64	Create video DVDs and CDs	-	osowoso
+dgop	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	API & CLI for System & Process Monitoring	-	d77void
+dhcpcd	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	RFC2131 compliant DHCP client	-	odyssey
+diffutils	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	GNU diff utilities	-	odyssey
+diskwatch	osowoso	https://repo.osowoso.org/x86_64	Single-host, read-only disk diagnostics TUI	-	osowoso
+distrobox	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Use any Linux distribution inside your terminal	-	d77void
+distrobox	osowoso	https://repo.osowoso.org/x86_64	Podman/Docker wrapper to use any linux distribution in your terminal	-	osowoso
+djvulibre	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Utilities for the DjVu image format	-	odyssey
+djvulibre-devel	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Utilities for the DjVu image format - development files	-	odyssey
+dms	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Desktop shell for wayland compositors built with Quickshell & GO	-	d77void
+docbook-xml	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	XML DTD designed for computer documentation	-	odyssey
+docbook-xsl	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Docbook XSL modular stylesheet	-	odyssey
+dosfstools	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	DOS filesystem tools	-	odyssey
+dragonfly-reverb	osowoso	https://repo.osowoso.org/x86_64	Collection of reverbs	-	osowoso
+dragonfly-reverb-clap	osowoso	https://repo.osowoso.org/x86_64	Collection of reverbs - clap only	-	osowoso
+dragonfly-reverb-doc	osowoso	https://repo.osowoso.org/x86_64	Collection of reverbs - documentation	-	osowoso
+dragonfly-reverb-lv2	osowoso	https://repo.osowoso.org/x86_64	Collection of reverbs - lv2 only	-	osowoso
+dragonfly-reverb-standalone	osowoso	https://repo.osowoso.org/x86_64	Collection of reverbs - standalone only	-	osowoso
+dragonfly-reverb-vst	osowoso	https://repo.osowoso.org/x86_64	Collection of reverbs - vst only	-	osowoso
+dragonfly-reverb-vst3	osowoso	https://repo.osowoso.org/x86_64	Collection of reverbs - vst3 only	-	osowoso
+drako	osowoso	https://repo.osowoso.org/x86_64	Grid-based, customizable TUI-Deck launcher	-	osowoso
+dux-calendar	osowoso	https://repo.osowoso.org/x86_64	Calendar app that brings your calendars together in one place	-	osowoso
+dux-files	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	File manager from Dux Labs, built with Quickshell & Go	-	d77void
+dux-files	osowoso	https://repo.osowoso.org/x86_64	File manager for the Dux Labs desktop	-	osowoso
+dux-gop	osowoso	https://repo.osowoso.org/x86_64	API and CLI for system and process monitoring from Dux Labs	-	osowoso
+dux-greeter	osowoso	https://repo.osowoso.org/x86_64	Greetd login screen with the Dux Shell aesthetic	-	osowoso
+dux-qml-common	osowoso	https://repo.osowoso.org/x86_64	Common QML assets for Dux Shell and Dux Labs apps	-	osowoso
+dux-search	osowoso	https://repo.osowoso.org/x86_64	Blazingly fast filesystem search tool (Dux Shell)	-	osowoso
+dux-shell	osowoso	https://repo.osowoso.org/x86_64	Dux Shell — Material 3 desktop shell for Wayland	-	osowoso
+dwl	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Compact, hackable compositor for Wayland based on wlroots	-	d77void
+easybashgui	osowoso	https://repo.osowoso.org/x86_64	Bash functions library that aims to give simple GUI functions	-	osowoso
+edit	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Microsoft edit - We all edit	-	d77void
+edit	osowoso	https://repo.osowoso.org/x86_64	Simple editor for simple needs	-	osowoso
+effectcraft	brgvos	https://repository.brgv-os.ro/x86_64-current	Open-source motion graphics and visual effects compositor built in pure Rust	-	brgvos
+euro-office-desktopeditors	brgvos	https://repository.brgv-os.ro/x86_64-current	Euro-Office Desktop Editors office suite	-	brgvos
+euro-office-help	brgvos	https://repository.brgv-os.ro/x86_64-current	Help for Euro-Office Desktop Editors	-	brgvos
+fabric	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Desktop Widgets System you can customize using Python	-	d77void
+fabric-cli	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Alternative super-charged CLI for Fabric	-	d77void
+fabric-d77	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	GTK desktop shell for Wayland compositors, built on Fabric	-	d77void
+facetimehd-dkms	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	FaceTime HD (Broadcom 1570 PCIe) webcam driver for Intel Macs (DKMS)	-	odyssey
+facetimehd-firmware	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	FaceTime HD webcam firmware downloader/extractor for facetimehd-dkms	-	odyssey
+fast_float	osowoso	https://repo.osowoso.org/x86_64	Fast and exact C++ from_chars for floating-point numbers	-	osowoso
+faugus-launcher	osowoso	https://repo.osowoso.org/x86_64	Simple and lightweight app for running Windows games using UMU-Launcher	-	osowoso
+fcitx5-lotus	osowoso	https://repo.osowoso.org/x86_64	Fcitx5 - Vietnamese IME	-	osowoso
+fcitx5-lotus-settings	osowoso	https://repo.osowoso.org/x86_64	Fcitx5 - Vietnamese IME - Settings	-	osowoso
+ferdium	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	All-in-one messaging browser for multiple services	-	odyssey
+ffmpeg-ladybird	osowoso	https://repo.osowoso.org/x86_64	Private FFmpeg libraries for the Ladybird web browser	-	osowoso
+ffmpeg-ladybird-devel	osowoso	https://repo.osowoso.org/x86_64	Private FFmpeg libraries for the Ladybird web browser - development files	-	osowoso
+fftw	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Library for computing the discrete Fourier transform (DFT)	-	odyssey
+fftw-devel	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Library for computing the discrete Fourier transform (DFT) - Development files	-	odyssey
+figcraft	brgvos	https://repository.brgv-os.ro/x86_64-current	Open-source UI/UX interface design and prototyping tool in pure Rust	-	brgvos
+fiji-bin	brgvos	https://repository.brgv-os.ro/x86_64-current	ImageJ distribution with batteries included for scientific image analysis	-	brgvos
+file	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	File type identification utility	-	odyssey
+file-devel	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	File type identification library - development files	-	odyssey
+filmcraft	brgvos	https://repository.brgv-os.ro/x86_64-current	Professional, open-source video editing software built in pure Rust	-	brgvos
+flac	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Free Lossless Audio Codec	-	odyssey
+floorp	brgvos	https://repository.brgv-os.ro/x86_64-current	Floorp is an open source browser built on Firefox, with workspaces, split view, web panels, and more.	-	brgvos
+floorp-bin	osowoso	https://repo.osowoso.org/x86_64	Browser built for keeping the Open, Private and Sustainable Web alive	-	osowoso
+flyline	osowoso	https://repo.osowoso.org/x86_64	Bash plugin to replace readline for a modern line editing experience	-	osowoso
+fnt	osowoso	https://repo.osowoso.org/x86_64	Apt for fonts, the missing font manager for linux	-	osowoso
+font-JetBrainsMono	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	JetBrainsMono Nerd Font	-	d77void
+font-alias	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Standard aliases for X11 PCF fonts	-	odyssey
+font-awesome	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	An iconic font	-	odyssey
+font-awesome7	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Iconic SVG, font, and CSS toolkit - desktop fonts	-	d77void
+font-hack-ttf	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Typeface designed for source code	-	odyssey
+font-util	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Tools for truncating and subseting of ISO10646-1 BDF fonts	-	odyssey
+foo2zjs-bin	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Printer driver for ZjStream/QPDL printers, incl. Oki C301dn (Debian binary repack)	-	odyssey
+forgejo-runner	osowoso	https://repo.osowoso.org/x86_64	Continuous integration for Forgejo	-	osowoso
+freedv-gui	brgvos	https://repository.brgv-os.ro/x86_64-current	GUI for FreeDV, an open source digital voice mode for HF radio	-	brgvos
+fresh	osowoso	https://repo.osowoso.org/x86_64	Terminal based IDE & text editor: easy, powerful and fast	-	osowoso
+fresh-editor	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Terminal text editor you can just use	-	d77void
+frost-d77	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Wayland desktop shell and session locker written in Rust	-	d77void
+ftxui	osowoso	https://repo.osowoso.org/x86_64	C++ Functional Terminal User Interface	-	osowoso
+ftxui-devel	osowoso	https://repo.osowoso.org/x86_64	C++ Functional Terminal User Interface - development files	-	osowoso
+fvs2	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	FVS v2 standalone CLI for filesystem versioning	-	odyssey
+fvs2	osowoso	https://repo.osowoso.org/x86_64	Fused Versioned Storage	-	osowoso
+gama	osowoso	https://repo.osowoso.org/x86_64	Manage your GitHub Actions from Terminal with great UI	-	osowoso
+gh-dash	osowoso	https://repo.osowoso.org/x86_64	Rich terminal UI for GitHub that doesn't break your flow	-	osowoso
+gh-lazy	osowoso	https://repo.osowoso.org/x86_64	Terminal UI for interacting with GitHub	-	osowoso
+ghgrab	osowoso	https://repo.osowoso.org/x86_64	Terminal tool to browse and download files in git forges	-	osowoso
+glaze	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	Extremely fast, in memory, JSON and interface library for modern C++	-	hyprland
+glaze	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Extremely fast, in memory, JSON and interface library for modern C++	-	odyssey
+glaze	osowoso	https://repo.osowoso.org/x86_64	Extremely fast, in memory, JSON and interface library for modern C++	-	osowoso
+glaze7	osowoso	https://repo.osowoso.org/x86_64	Extremely fast, in memory, JSON and interface library for modern C++	-	osowoso
+gnome-shell-extension-accent-gtk-theme	brgvos	https://repository.brgv-os.ro/x86_64-current	Makes GTK theme to follow system accent color and color scheme Light or Dark	-	brgvos
+gnome-shell-extension-accent-icons-theme	brgvos	https://repository.brgv-os.ro/x86_64-current	Makes icons follow system accent color and color scheme Light or Dark	-	brgvos
+gnome-shell-extension-accent-user-theme	brgvos	https://repository.brgv-os.ro/x86_64-current	Makes user themes to follow system accent color and color scheme Light or Dark	-	brgvos
+gnome-shell-extension-app-indicator	brgvos	https://repository.brgv-os.ro/x86_64-current	Adds AppIndicator, KStatusNotifierItem and legacy Tray icons support to the Shell	-	brgvos
+gnome-shell-extension-arc-menu	brgvos	https://repository.brgv-os.ro/x86_64-current	Application menu for GNOME Shell	-	brgvos
+gnome-shell-extension-blur-my-shell	brgvos	https://repository.brgv-os.ro/x86_64-current	Adds a blur look to different parts of the GNOME Shell, including the top panel, dash and overview	-	brgvos
+gnome-shell-extension-caffeine	brgvos	https://repository.brgv-os.ro/x86_64-current	Disable the screensaver and auto suspend	-	brgvos
+gnome-shell-extension-clipboard-indicator	brgvos	https://repository.brgv-os.ro/x86_64-current	The most popular clipboard manager for GNOME	-	brgvos
+gnome-shell-extension-customize-ibus	brgvos	https://repository.brgv-os.ro/x86_64-current	Full customization of appearance, behavior, system tray and input source indicator	-	brgvos
+gnome-shell-extension-dash-to-dock	brgvos	https://repository.brgv-os.ro/x86_64-current	A dock for the Gnome Shell	-	brgvos
+gnome-shell-extension-dash-to-panel	brgvos	https://repository.brgv-os.ro/x86_64-current	An icon taskbar for the Gnome Shell	-	brgvos
+gnome-shell-extension-desktop-icons-ng	brgvos	https://repository.brgv-os.ro/x86_64-current	Adds icons to the desktop. Fork of the original Desktop Icons extension, with several enhancements	-	brgvos
+gnome-shell-extension-light-dark-cursor-theme	brgvos	https://repository.brgv-os.ro/x86_64-current	Makes cursor theme follow system color scheme	-	brgvos
+gnome-shell-extension-lockkeys	brgvos	https://repository.brgv-os.ro/x86_64-current	Numlock & Capslock status on the panel	-	brgvos
+gnome-shell-extension-logo-menu	brgvos	https://repository.brgv-os.ro/x86_64-current	Logo Menu - Menu similar to Apple's macOS menu for the GNOME Desktop	-	brgvos
+gnome-shell-extension-media-controls	brgvos	https://repository.brgv-os.ro/x86_64-current	Show controls and information of the currently playing media in the panel	-	brgvos
+gnome-shell-extension-proxy-switcher	brgvos	https://repository.brgv-os.ro/x86_64-current	Switches between the system proxy settings profiles defined in Network Settings	-	brgvos
+gnome-shell-extension-radiokayra	brgvos	https://repository.brgv-os.ro/x86_64-current	A tray radio extension to listen, search and manage radio stations, Youtube videos	-	brgvos
+gnome-shell-extension-set-notification-position	brgvos	https://repository.brgv-os.ro/x86_64-current	Changes position of the notification banner	-	brgvos
+gnome-shell-extension-simple-weather	brgvos	https://repository.brgv-os.ro/x86_64-current	A highly configurable weather indicator	-	brgvos
+gnome-shell-extension-space-bar	brgvos	https://repository.brgv-os.ro/x86_64-current	Replaces the top-panel workspace indicator with an i3-like workspaces bar	-	brgvos
+gnome-shell-extension-tiling-assistant	brgvos	https://repository.brgv-os.ro/x86_64-current	Expand GNOME's 2 column tiling and add a Windows-snap-assist-inspired popup...	-	brgvos
+gnome-shell-extension-tiling-shell	brgvos	https://repository.brgv-os.ro/x86_64-current	Extend Gnome Shell with advanced tiling window management. Supports multiple monitors, Windows 11 Snap Assistant, Fancy Zones, automatic tiling, keyboard shortcuts, customised tiling layouts and more!	-	brgvos
+gnome-shell-extension-vitals-core-coding	brgvos	https://repository.brgv-os.ro/x86_64-current	A glimpse into your computer's temperature, voltage, fan speed, memory usage, processor load, system resources, network speed and storage stats	-	brgvos
+godbf2pg	brgvos	https://repository.brgv-os.ro/x86_64-current	Blazing fast pure Go CLI to convert dBase/FoxPro DBF files to PostgreSQL	-	brgvos
+gofer	osowoso	https://repo.osowoso.org/x86_64	Fast, minimal application launcher written in pure Go. Supports both Way	-	osowoso
+gradle9	osowoso	https://repo.osowoso.org/x86_64	Build system for Java/C/C++ software	-	osowoso
+graphite-gtk-theme	osowoso	https://repo.osowoso.org/x86_64	Material design inspired GTK theme with light and dark variants	-	osowoso
+graphite-gtk-theme-all	osowoso	https://repo.osowoso.org/x86_64	Material design inspired GTK theme with light and dark variants - all variants	-	osowoso
+graphite-gtk-theme-black	osowoso	https://repo.osowoso.org/x86_64	Material design inspired GTK theme with light and dark variants - black variant	-	osowoso
+graphite-gtk-theme-black-compact	osowoso	https://repo.osowoso.org/x86_64	Material design inspired GTK theme with light and dark variants - black compact variant	-	osowoso
+graphite-gtk-theme-compact	osowoso	https://repo.osowoso.org/x86_64	Material design inspired GTK theme with light and dark variants - compact variant	-	osowoso
+graphite-gtk-theme-compact-all	osowoso	https://repo.osowoso.org/x86_64	Material design inspired GTK theme with light and dark variants - all compact variants	-	osowoso
+graphite-gtk-theme-dark	osowoso	https://repo.osowoso.org/x86_64	Material design inspired GTK theme with light and dark variants - dark variant	-	osowoso
+graphite-gtk-theme-dark-compact	osowoso	https://repo.osowoso.org/x86_64	Material design inspired GTK theme with light and dark variants - dark compact variant	-	osowoso
+graphite-gtk-theme-light	osowoso	https://repo.osowoso.org/x86_64	Material design inspired GTK theme with light and dark variants - dark variant	-	osowoso
+graphite-gtk-theme-light-compact	osowoso	https://repo.osowoso.org/x86_64	Material design inspired GTK theme with light and dark variants - light compact variant	-	osowoso
+graphite-gtk-theme-nord	osowoso	https://repo.osowoso.org/x86_64	Material design inspired GTK theme with light and dark variants - nord variant	-	osowoso
+graphite-gtk-theme-nord-compact	osowoso	https://repo.osowoso.org/x86_64	Material design inspired GTK theme with light and dark variants - nord compact variant	-	osowoso
+graphite-gtk-theme-nord-dark	osowoso	https://repo.osowoso.org/x86_64	Material design inspired GTK theme with light and dark variants - nord dark variant	-	osowoso
+graphite-gtk-theme-nord-dark-compact	osowoso	https://repo.osowoso.org/x86_64	Material design inspired GTK theme with light and dark variants - nord dark compact variant	-	osowoso
+graphite-gtk-theme-nord-light	osowoso	https://repo.osowoso.org/x86_64	Material design inspired GTK theme with light and dark variants - nord light variant	-	osowoso
+graphite-gtk-theme-nord-light-compact	osowoso	https://repo.osowoso.org/x86_64	Material design inspired GTK theme with light and dark variants - nord light compact variant	-	osowoso
+gridcraft	brgvos	https://repository.brgv-os.ro/x86_64-current	Fast, open-source spreadsheet and data analysis app built in pure Rust	-	brgvos
+gridtracker2	brgvos	https://repository.brgv-os.ro/x86_64-current	Amateur Radio companion app for WSJT-X, JTDX and MSHV	-	brgvos
+gum-panel	osowoso	https://repo.osowoso.org/x86_64	Multi-panel terminal interface for your shell scripts (transitional dummy package)	-	osowoso
+helium-browser-bin	osowoso	https://repo.osowoso.org/x86_64	Private, fast, and honest web browser based on Chromium (binary build)	-	osowoso
+helium-d77	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Wayland shell built with the Helium shell framework	-	d77void
+heroic	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Open-source game launcher for Epic, GOG and Amazon Games (binary)	-	odyssey
+hister	osowoso	https://repo.osowoso.org/x86_64	Your own search engine (transitional dummy package)	-	osowoso
+hyprcursor	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	Hyprland cursor format, library and utilities	-	hyprland
+hyprcursor	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Hyprland cursor format, library and utilities	-	odyssey
+hyprcursor	osowoso	https://repo.osowoso.org/x86_64	Hyprland cursor format, library and utilities	-	osowoso
+hyprgraphics	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	Hyprland graphics resources and utilities	-	hyprland
+hyprgraphics	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	hyprland graphics resources and utilities	-	odyssey
+hyprgraphics	osowoso	https://repo.osowoso.org/x86_64	Hyprland graphics resources and utilities	-	osowoso
+hypridle	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	Hyprland's idle daemon	-	hyprland
+hypridle	osowoso	https://repo.osowoso.org/x86_64	Hyprland's idle daemon	-	osowoso
+hyprland	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	Dynamic tiling Wayland compositor that doesn't sacrifice on its looks	-	hyprland
+hyprland	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Dynamic tiling Wayland compositor that doesn't sacrifice on its looks	-	odyssey
+hyprland	osowoso	https://repo.osowoso.org/x86_64	Dynamic tiling Wayland compositor that doesn't sacrifice on its looks	-	osowoso
+hyprland-devel	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	Dynamic tiling Wayland compositor - development files	-	hyprland
+hyprland-devel	osowoso	https://repo.osowoso.org/x86_64	Dynamic tiling Wayland compositor - development files	-	osowoso
+hyprland-guiutils	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	Hyprland GUI utilities (successor to hyprland-qtutils)	-	hyprland
+hyprland-guiutils	osowoso	https://repo.osowoso.org/x86_64	Qt/QML utility apps for Hyprland	-	osowoso
+hyprland-protocols	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	Wayland protocol extensions for Hyprland	-	hyprland
+hyprland-protocols	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Wayland protocol extensions for Hyprland	-	odyssey
+hyprland-protocols	osowoso	https://repo.osowoso.org/x86_64	Wayland protocol extensions for Hyprland	-	osowoso
+hyprland-qt-support	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	QML style provider for Hypr* QT apps	-	hyprland
+hyprland-qt-support	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	QML style provider for Hypr* QT apps	-	odyssey
+hyprland-qt-support	osowoso	https://repo.osowoso.org/x86_64	QML style provider for Hypr* QT apps	-	osowoso
+hyprland-qtutils	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Qt/QML utility apps for Hyprland	-	odyssey
+hyprland-repo	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	Binary repositories for installing Hyprland on Void Linux	-	hyprland
+hyprlang	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	Official implementation library for the hypr config language	-	hyprland
+hyprlang	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Official implementation library for the hypr config language	-	odyssey
+hyprlang	osowoso	https://repo.osowoso.org/x86_64	Official implementation library for the hypr config language	-	osowoso
+hyprlauncher	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	Multipurpose and versatile launcher / picker for Hyprland	-	hyprland
+hyprlock	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	Hyprland's GPU-accelerated screen locking utility	-	hyprland
+hyprlock	osowoso	https://repo.osowoso.org/x86_64	Hyprland's GPU-accelerated screen locking utility	-	osowoso
+hyprmoncfg	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	Terminal-first monitor configurator and daemon for Hyprland	-	hyprland
+hyprmoncfg	osowoso	https://repo.osowoso.org/x86_64	Terminal-first monitor configurator and daemon for Hyprland	-	osowoso
+hyprpaper	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	Fast wallpaper utility for wlroots compositors with IPC controls	-	hyprland
+hyprpaper	osowoso	https://repo.osowoso.org/x86_64	Fast wallpaper utility for wlroots compositors with IPC controls	-	osowoso
+hyprpicker	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	Wlroots-compatible Wayland color picker that does not suck	-	hyprland
+hyprpicker	osowoso	https://repo.osowoso.org/x86_64	Wlroots-compatible Wayland color picker that does not suck	-	osowoso
+hyprpolkitagent	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	Simple polkit authentication agent for Hyprland, written in QT/QML	-	hyprland
+hyprpolkitagent	osowoso	https://repo.osowoso.org/x86_64	Simple polkit authentication agent for Hyprland, written in QT/QML	-	osowoso
+hyprpwcenter	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	GUI Pipewire control center	-	hyprland
+hyprshade	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	Hyprland shade configuration tool	-	hyprland
+hyprshot	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	Utility to easily take screenshots in Hyprland using your mouse	-	hyprland
+hyprshot	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Utility to easily take screenshots in Hyprland using your mouse	-	odyssey
+hyprshutdown	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	Graceful shutdown/logout utility for Hyprland	-	hyprland
+hyprsunset	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	Application to enable a blue-light filter on Hyprland	-	hyprland
+hyprsunset	osowoso	https://repo.osowoso.org/x86_64	Application to enable a blue-light filter on Hyprland	-	osowoso
+hyprsysteminfo	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	Tiny application to display information about the running system	-	hyprland
+hyprsysteminfo	osowoso	https://repo.osowoso.org/x86_64	Tiny qt6/qml application to display system informations	-	osowoso
+hyprtoolkit	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	Modern C++ Wayland-native GUI toolkit	-	hyprland
+hyprtoolkit	osowoso	https://repo.osowoso.org/x86_64	Modern C++ Wayland-native GUI toolkit	-	osowoso
+hyprtoolkit-devel	osowoso	https://repo.osowoso.org/x86_64	Modern C++ Wayland-native GUI toolkit - development files	-	osowoso
+hyprutils	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	Hyprland utilities library used across the ecosystem	-	hyprland
+hyprutils	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	A small C++ library used across the Hypr* ecosystem	-	odyssey
+hyprutils	osowoso	https://repo.osowoso.org/x86_64	Hyprland utilities library used across the ecosystem	-	osowoso
+hyprutils-devel	osowoso	https://repo.osowoso.org/x86_64	Hyprland utilities library used across the ecosystem - development files	-	osowoso
+hyprwayland-scanner	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	Hyprland's implementation of wayland-scanner in/for C++	-	hyprland
+hyprwayland-scanner	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Hyprland's implementation of wayland-scanner in/for C++	-	odyssey
+hyprwayland-scanner	osowoso	https://repo.osowoso.org/x86_64	Hyprland's implementation of wayland-scanner	-	osowoso
+hyprwire	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	A fast and consistent wire protocol for IPC	-	hyprland
+hyprwire	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Wire protocol library for the Hypr* ecosystem	-	odyssey
+hyprwire	osowoso	https://repo.osowoso.org/x86_64	Fast and consistent wire protocol for IPC	-	osowoso
+hyprwire-devel	osowoso	https://repo.osowoso.org/x86_64	Fast and consistent wire protocol for IPC - development files	-	osowoso
+iceauth	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	ICE protocol utility	-	odyssey
+ingecad	brgvos	https://repository.brgv-os.ro/x86_64-current	Open-source 2D drafting architecture in the style of classic AutoCAD	-	brgvos
+ingetrazo	brgvos	https://repository.brgv-os.ro/x86_64-current	Free 3D CAD/BIM modeler for architecture and engineering (with Rust core acceleration)	-	brgvos
+insomnia	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Open-source cross-platform API client (REST/GraphQL/gRPC) (binary)	-	odyssey
+ipscan	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Fast and friendly network scanner	-	d77void
+iptrafvol	brgvos	https://repository.brgv-os.ro/x86_64-current	IP Traffic Volume monitor based on iptables	-	brgvos
+iruka-xbps	brgvos	https://repository.brgv-os.ro/x86_64-current	Graphical front-end for the XBPS package manager	-	brgvos
+iruka-xbps	osowoso	https://repo.osowoso.org/x86_64	Graphical front-end for the XBPS package manager	-	osowoso
+iso-codes	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	List of country, language and currency names	-	odyssey
+joplin	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Privacy-focused open-source note-taking app with E2E sync (binary)	-	odyssey
+joshuto	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Ranger-like terminal file manager written in Rust	-	d77void
+js8call	brgvos	https://repository.brgv-os.ro/x86_64-current	Weak-signal amateur radio keyboard-to-keyboard messaging	-	brgvos
+kairo	osowoso	https://repo.osowoso.org/x86_64	Fast, keyboard-first terminal task manager	-	osowoso
+kando	osowoso	https://repo.osowoso.org/x86_64	Do things with utmost efficiency	-	osowoso
+kantele	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Settings GUI for the d77 window managers (pwm, wmd77, wasp, spitfire)	-	d77void
+kernwatch	osowoso	https://repo.osowoso.org/x86_64	Linux kernel observability in your terminal	-	osowoso
+kitty	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Modern, hackable, featureful, OpenGL based terminal emulator	-	odyssey
+kitty-kitten	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Modern, hackable, featureful, OpenGL based terminal emulator - kitten client	-	odyssey
+kitty-shell-integration	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Modern, hackable, featureful, OpenGL based terminal emulator - shell integration scripts	-	odyssey
+kitty-terminfo	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Modern, hackable, featureful, OpenGL based terminal emulator - terminfo data	-	odyssey
+kmscon	osowoso	https://repo.osowoso.org/x86_64	Linux KMS/DRM based virtual Console Emulator	-	osowoso
+kxbps	osowoso	https://repo.osowoso.org/x86_64	Native KDE Plasma front end for the xbps package manager	-	osowoso
+labwc-menu-generator	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Menu generator for Labwc	-	d77void
+labwc-odyssey	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Wayland window-stacking compositor (Odyssey Linux build)	-	odyssey
+labwc-tweaks-gtk	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Tweak tool to labwc	-	d77void
+labwc-tweaks-qt	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Tweak tool to labwc	-	d77void
+ladybird	osowoso	https://repo.osowoso.org/x86_64	Truly independent web browser	-	osowoso
+lazymake	osowoso	https://repo.osowoso.org/x86_64	Interactive TUI for Makefiles	-	osowoso
+lazyrsync	osowoso	https://repo.osowoso.org/x86_64	Friendly terminal UI for rsync	-	osowoso
+leftwm-theme	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Theme manager for LeftWM	-	d77void
+lemonade-desktop	brgvos	https://repository.brgv-os.ro/x86_64-current	AI-powered omni-modal platform featuring LMX-Omni models (Desktop Client)	-	brgvos
+lemonade-server	brgvos	https://repository.brgv-os.ro/x86_64-current	Local LLM Serving with GPU and NPU acceleration using FastFlowLM and builtin backend (Server)	-	brgvos
+lemonade-server	osowoso	https://repo.osowoso.org/x86_64	Local LLM Serving with GPU and NPU acceleration (Server)	-	osowoso
+less	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Pager program similar to more(1)	-	odyssey
+lgogdownloader	osowoso	https://repo.osowoso.org/x86_64	Unofficial downloader to GOG.com for Linux users	-	osowoso
+libaspell	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Spell checker with good multi-language support - library	-	odyssey
+libavcodec-ladybird	osowoso	https://repo.osowoso.org/x86_64	Ladybird FFmpeg codec library	-	osowoso
+libavutil-ladybird	osowoso	https://repo.osowoso.org/x86_64	Ladybird FFmpeg utility library	-	osowoso
+libbgcode	brgvos	https://repository.brgv-os.ro/x86_64-current	Prusa Block & Binary G-code reader, writer, and converter	-	brgvos
+libbgcode-devel	brgvos	https://repository.brgv-os.ro/x86_64-current	Prusa Block & Binary G-code reader, writer, and converter - development files	-	brgvos
+libcprime	osowoso	https://repo.osowoso.org/x86_64	Library for bookmarking, saving activities, sharing files and more	-	osowoso
+libdav1d	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Small and fast AV1 Decoder - runtime library	-	odyssey
+libdav1d-devel	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Small and fast AV1 Decoder - development files	-	odyssey
+libdav1d6	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Small and fast AV1 Decoder - runtime library (transitional dummy package)	-	odyssey
+libdjvulibre	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Utilities for the DjVu image format - runtime libraries	-	odyssey
+libfftw	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Library for computing the discrete Fourier transform (DFT) - runtime libraries	-	odyssey
+libflac	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Free Lossless Audio Codec - shared libraries	-	odyssey
+libflac-devel	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Free Lossless Audio Codec - development files	-	odyssey
+libmagic	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	File type identification library	-	odyssey
+libredwg-git	brgvos	https://repository.brgv-os.ro/x86_64-current	GNU library for handling DWG files (Git cutting-edge development build)	-	brgvos
+libredwg-git-devel	brgvos	https://repository.brgv-os.ro/x86_64-current	GNU library for handling DWG files (Git cutting-edge development build) - development files	-	brgvos
+libredwg-tools-git	brgvos	https://repository.brgv-os.ro/x86_64-current	GNU library for handling DWG files - utilities (Git build)	-	brgvos
+librewolf	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Firefox fork focused on privacy, security and freedom	-	d77void
+librewolf	librewolf	https://github.com/index-0/librewolf-void/releases/latest/download	LibreWolf web browser	-	librewolf
+librewolf-bin	brgvos	https://repository.brgv-os.ro/x86_64-current	Librewolf is a custom and independent version of Firefox, with the primary goals of privacy, security and user freedom.	-	brgvos
+librewolf-bin	osowoso	https://repo.osowoso.org/x86_64	Community-maintained fork of Firefox focused on privacy and security	-	osowoso
+libslimbook	brgvos	https://repository.brgv-os.ro/x86_64-current	Core library for Slimbook hardware integration	-	brgvos
+libslimbook-devel	brgvos	https://repository.brgv-os.ro/x86_64-current	Core library for Slimbook hardware integration - development files	-	brgvos
+libslimbook-devel-git	brgvos	https://repository.brgv-os.ro/x86_64-current	Core library for Slimbook hardware integration - development files	-	brgvos
+libslimbook-git	brgvos	https://repository.brgv-os.ro/x86_64-current	Core library for Slimbook hardware integration	-	brgvos
+libsoup	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	HTTP library implementation in C	-	d77void
+libsoup-devel	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	HTTP library implementation in C - development files	-	d77void
+libsoup-gnome	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	HTTP library implementation in C - GNOME libraries	-	d77void
+libsoup-gnome-devel	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	HTTP library implementation in C - GNOME development files	-	d77void
+libspng	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	Simple, modern libpng alternative	-	hyprland
+libspng	osowoso	https://repo.osowoso.org/x86_64	Simple, modern libpng alternative	-	osowoso
+libswresample-ladybird	osowoso	https://repo.osowoso.org/x86_64	Ladybird FFmpeg audio resampling library	-	osowoso
+libtsm	osowoso	https://repo.osowoso.org/x86_64	Terminal-emulator State Machine	-	osowoso
+libtsm-devel	osowoso	https://repo.osowoso.org/x86_64	Terminal-emulator State Machine - development files	-	osowoso
+lightcraft	brgvos	https://repository.brgv-os.ro/x86_64-current	Open-source photo library manager and RAW image developer	-	brgvos
+linux-ether	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Odyssey Linux optimized kernel (6.12 series)	-	odyssey
+linux-ether-headers	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Odyssey Linux optimized kernel (6.12 series) - source headers for 3rd party modules	-	odyssey
+linux6.18-tkg-bore	brgvos	https://repository.brgv-os.ro/x86_64-current	Linux kernel and modules (6.18 series) with TKG patches	-	brgvos
+linux6.18-tkg-bore-headers	brgvos	https://repository.brgv-os.ro/x86_64-current	Linux kernel and modules (6.18 series) with TKG patches - source headers for 3rd party modules	-	brgvos
+linux6.18-tkg-bore-lto-v3	brgvos	https://repository.brgv-os.ro/x86_64-current	Linux kernel and modules (6.18 series) with TKG patches, FULL LTO with optimization v3	-	brgvos
+linux6.18-tkg-bore-lto-v3-headers	brgvos	https://repository.brgv-os.ro/x86_64-current	Linux kernel and modules (6.18 series) with TKG patches, FULL LTO with optimization v3 - source headers for 3rd party modules	-	brgvos
+linux6.18-tkg-bore-lto-zen2	brgvos	https://repository.brgv-os.ro/x86_64-current	Linux kernel and modules (6.18 series) with TKG patches, Full LTO with optimization Zen 2	-	brgvos
+linux6.18-tkg-bore-lto-zen2-headers	brgvos	https://repository.brgv-os.ro/x86_64-current	Linux kernel and modules (6.18 series) with TKG patches, Full LTO with optimization Zen 2 - source headers for 3rd party modules	-	brgvos
+linux6.18-tkg-bore-lto-zen5	brgvos	https://repository.brgv-os.ro/x86_64-current	Linux kernel and modules (6.18 series) with TKG patches, Full LTO with optimization Zen 2	-	brgvos
+linux6.18-tkg-bore-lto-zen5-headers	brgvos	https://repository.brgv-os.ro/x86_64-current	Linux kernel and modules (6.18 series) with TKG patches, Full LTO with optimization Zen 2 - source headers for 3rd party modules	-	brgvos
+linux6.18-tkg-bore-v2	brgvos	https://repository.brgv-os.ro/x86_64-current	Linux kernel and modules (6.18 series) with TKG patches optimization v2	-	brgvos
+linux6.18-tkg-bore-v2-headers	brgvos	https://repository.brgv-os.ro/x86_64-current	Linux kernel and modules (6.18 series) with TKG patches optimization v2 - source headers for 3rd party modules	-	brgvos
+linux6.18-tkg-bore-v3	brgvos	https://repository.brgv-os.ro/x86_64-current	Linux kernel and modules (6.18 series) with TKG patches optimization v3	-	brgvos
+linux6.18-tkg-bore-v3-headers	brgvos	https://repository.brgv-os.ro/x86_64-current	Linux kernel and modules (6.18 series) with TKG patches optimization v3 - source headers for 3rd party modules	-	brgvos
+linux7.1-tkg-bore-lto	brgvos	https://repository.brgv-os.ro/x86_64-current	Linux kernel and modules (7.1 series), with TKG patches, with the Burst-Oriented Response Enhancer (BORE) CPU scheduler and Full LTO with optimization -O3	-	brgvos
+linux7.1-tkg-bore-lto-headers	brgvos	https://repository.brgv-os.ro/x86_64-current	Linux kernel and modules (7.1 series), with TKG patches, with the Burst-Oriented Response Enhancer (BORE) CPU scheduler and Full LTO with optimization -O3 - source headers for 3rd party modules	-	brgvos
+linux7.2-tkg-bore-lto	brgvos	https://repository.brgv-os.ro/x86_64-current	Linux kernel and modules (7.2 series), with TKG patches, with the Burst-Oriented Response Enhancer (BORE) CPU scheduler and Full LTO with optimization -O3	-	brgvos
+linux7.2-tkg-bore-lto-headers	brgvos	https://repository.brgv-os.ro/x86_64-current	Linux kernel and modules (7.2 series), with TKG patches, with the Burst-Oriented Response Enhancer (BORE) CPU scheduler and Full LTO with optimization -O3 - source headers for 3rd party modules	-	brgvos
+linux7.3-tkg-bore-lto	brgvos	https://repository.brgv-os.ro/x86_64-current	Linux kernel and modules (7.3 series), with TKG patches, with the Burst-Oriented Response Enhancer (BORE) CPU scheduler and Full LTO with optimization -O3	-	brgvos
+linux7.3-tkg-bore-lto-headers	brgvos	https://repository.brgv-os.ro/x86_64-current	Linux kernel and modules (7.3 series), with TKG patches, with the Burst-Oriented Response Enhancer (BORE) CPU scheduler and Full LTO with optimization -O3 - source headers for 3rd party modules	-	brgvos
+linuxcommandlibrary	osowoso	https://repo.osowoso.org/x86_64	Linux reference app with basics, tips and formatted man pages	-	osowoso
+linuxcommandlibrary-desktop	osowoso	https://repo.osowoso.org/x86_64	Linux reference app with basics, tips and formatted man pages - desktop application	-	osowoso
+llama.cpp	osowoso	https://repo.osowoso.org/x86_64	LLM inference in C/C++	-	osowoso
+llamacpp	brgvos	https://repository.brgv-os.ro/x86_64-current	LLM inference in C/C++ with Vulkan backend and OpenBLAS CPU Acceleration	-	brgvos
+llamacpp-devel	brgvos	https://repository.brgv-os.ro/x86_64-current	LLM inference in C/C++ with Vulkan backend and OpenBLAS CPU Acceleration - development files	-	brgvos
+llmfit	osowoso	https://repo.osowoso.org/x86_64	Hundreds of models & providers, easy to find what fits your hardware	-	osowoso
+localsend	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Open-source cross-platform alternative to AirDrop (binary)	-	odyssey
+logseq	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Privacy-first, open-source knowledge management platform (binary)	-	odyssey
+logseq	osowoso	https://repo.osowoso.org/x86_64	Privacy-first, open-source knowledge management platform	-	osowoso
+lshwtui	osowoso	https://repo.osowoso.org/x86_64	VIM motion inspired detailed hardware details explorer	-	osowoso
+lua55	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	Powerful, fast, lightweight, embeddable scripting language (5.5.x)	-	hyprland
+lua55	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Powerful, fast, lightweight, embeddable scripting language (5.5.x)	-	odyssey
+lua55-devel	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	Powerful, fast, lightweight, embeddable scripting language (5.5.x) - development files	-	hyprland
+luciole	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Native Wayland file manager with previews, tabs and Miller columns	-	d77void
+luciole	osowoso	https://repo.osowoso.org/x86_64	Native Wayland file manager using Noctalia rendering and controls	-	osowoso
+lunasvg	osowoso	https://repo.osowoso.org/x86_64	SVG rendering and manipulation library in C++	-	osowoso
+lunasvg-devel	osowoso	https://repo.osowoso.org/x86_64	SVG rendering and manipulation library in C++ - development files	-	osowoso
+ly	osowoso	https://repo.osowoso.org/x86_64	Lightweight TUI (ncurses-like) display manager for Linux and BSD	-	osowoso
+lycan	osowoso	https://repo.osowoso.org/x86_64	Lightweight PWA manager for Linux	-	osowoso
+mailcraft	brgvos	https://repository.brgv-os.ro/x86_64-current	An open-source, clean-room mail, calendar and contacts program built in pure Rust	-	brgvos
+man-pages	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Linux Documentation Project (LDP) manual pages	-	odyssey
+mango	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Dwl-based wayland compositor using scenefx	-	d77void
+materialcraft	brgvos	https://repository.brgv-os.ro/x86_64-current	Fast, open-source node-based material designer app built in pure Rust	-	brgvos
+menu-themes	osowoso	https://repo.osowoso.org/x86_64	Collection of menu themes for Kando	-	osowoso
+mesa-amber	osowoso	https://repo.osowoso.org/x86_64	Mesa for older hardware (legacy driver build)	-	osowoso
+mitcad	brgvos	https://repository.brgv-os.ro/x86_64-current	Open-source parametric 3D CAD. Imports many formats	-	brgvos
+morgenwm	osowoso	https://repo.osowoso.org/x86_64	Scrolling window manager with subframes for the River compositor	-	osowoso
+msedit	osowoso	https://repo.osowoso.org/x86_64	Simple editor for simple needs (transitional dummy package)	-	osowoso
+mshv	brgvos	https://repository.brgv-os.ro/x86_64-current	Amateur Radio Software for FT8, FT4, FT2, MSK144, JT65, Q65 and FSK modes	-	brgvos
+mullvad-browser	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Privacy-focused browser	-	d77void
+mullvadvpn	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Mullvad VPN client	-	d77void
+nano-syntax-highlighting	osowoso	https://repo.osowoso.org/x86_64	Improved nano syntax highlighting files	-	osowoso
+ncspot	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Cross-platform ncurses Spotify client	-	d77void
+nebula-gtk	brgvos	https://repository.brgv-os.ro/x86_64-current	GTK4/Libadwaita software center frontend for XBPS	-	brgvos
+nebula-gtk	osowoso	https://repo.osowoso.org/x86_64	GTK frontend for Void Linux's XBPS tooling	-	osowoso
+neofetch	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Simple system information script	-	d77void
+nightcap	osowoso	https://repo.osowoso.org/x86_64	Android x86-64 Roblox compatibility runtime for Linux	-	osowoso
+niri	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Scrollable-tiling Wayland compositor	-	odyssey
+niri-d77	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Scrollable-tiling Wayland compositor	-	d77void
+niri-odyssey	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Scrollable-tiling Wayland compositor (Odyssey Linux build)	-	odyssey
+niri-settings	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Configuration GUI for the niri Wayland compositor	-	d77void
+noctalia	osowoso	https://repo.osowoso.org/x86_64	Sleek, customizable desktop shell crafted for Wayland	-	osowoso
+noctalia-qs	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Custom fork of Quickshell powering Noctalia Shell	-	odyssey
+noctalia-shell	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Sleek and minimal desktop shell	-	d77void
+noctalia-shell	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	A sleek and minimal desktop shell crafted for Wayland	-	odyssey
+nogon	osowoso	https://repo.osowoso.org/x86_64	Your own search engine	-	osowoso
+norisk-client	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	NoRisk Client - Minecraft launcher with built-in mods and cosmetics	-	odyssey
+notesnook	osowoso	https://repo.osowoso.org/x86_64	End-to-end encrypted note taking alternative to Evernote	-	osowoso
+nvchecker	osowoso	https://repo.osowoso.org/x86_64	New version checker for software releases	-	osowoso
+nwg-bar	osowoso	https://repo.osowoso.org/x86_64	GTK3-based button bar for wlroots-based compositors	-	osowoso
+nwg-clipman	osowoso	https://repo.osowoso.org/x86_64	GTK based GUI for cliphist - nwg-shell clipboard manager	-	osowoso
+nwg-displays	osowoso	https://repo.osowoso.org/x86_64	Intuitive GUI to manage multiple displays for wayland	-	osowoso
+nwg-dock	osowoso	https://repo.osowoso.org/x86_64	GTK based dock for sway	-	osowoso
+nwg-dock-hyprland	osowoso	https://repo.osowoso.org/x86_64	GTK3-based dock for Hyprland	-	osowoso
+nwg-drawer	osowoso	https://repo.osowoso.org/x86_64	Application drawer for wlroots-based Wayland compositors	-	osowoso
+nwg-hello	osowoso	https://repo.osowoso.org/x86_64	GTK based greeter for greetd written in python	-	osowoso
+nwg-menu	osowoso	https://repo.osowoso.org/x86_64	MenuStart plugin to nwg-panel, also capable of working standalone	-	osowoso
+nwg-panel	osowoso	https://repo.osowoso.org/x86_64	GTK based panel for sway and Hyprland Wayland compositors	-	osowoso
+nwg-readme-browser	osowoso	https://repo.osowoso.org/x86_64	WebKitGTK based README file browser	-	osowoso
+nwg-shell	osowoso	https://repo.osowoso.org/x86_64	GTK based shell for sway and Hyprland Wayland compositors	-	osowoso
+nwg-shell-config	osowoso	https://repo.osowoso.org/x86_64	Graphical user interface for configuring sway and Hyprland	-	osowoso
+nwg-shell-wallpapers	osowoso	https://repo.osowoso.org/x86_64	Selection of wallpapers contributed to the nwg-shell project	-	osowoso
+nyala	osowoso	https://repo.osowoso.org/x86_64	Browser for the terminal	-	osowoso
+obsidian	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Powerful knowledge base on top of local Markdown files (binary)	-	odyssey
+oco-removed-packages	osowoso	https://repo.osowoso.org/x86_64	Uninstalls packages removed from OCO repository	-	osowoso
+odin2	osowoso	https://repo.osowoso.org/x86_64	24 voice polyphinic synthesizer with modulation and FX	-	osowoso
+odyssey-base-config	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Odyssey Linux base system configuration	-	odyssey
+odyssey-browser-ram	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Run the Zen browser profile in RAM (/dev/shm) for Odyssey Linux	-	odyssey
+odyssey-challenge	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Verify and rebuild Odyssey packages, and publish the result	-	odyssey
+odyssey-controlcenter	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Odyssey Linux system control center	-	odyssey
+odyssey-guinit	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Odyssey Linux runit service manager GUI	-	odyssey
+odyssey-hyprland	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Odyssey Linux Hyprland + Noctalia configuration	-	odyssey
+odyssey-icon-theme	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Odyssey Linux icon theme - Boston-derived, dark red on black	-	odyssey
+odyssey-kitty	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Odyssey Linux — kitty terminal default configuration	-	odyssey
+odyssey-labwc	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Odyssey Linux — labwc Wayland session	-	odyssey
+odyssey-mango	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Odyssey Linux — MangoWM Wayland session	-	odyssey
+odyssey-niri	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Odyssey Linux Niri + Noctalia configuration	-	odyssey
+odyssey-pkg	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	xbps+ — friendly command grammar and parallel downloads for xbps	-	odyssey
+odyssey-plasma	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Odyssey Linux KDE Plasma theme, look-and-feel and defaults	-	odyssey
+odyssey-portal-config	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Odyssey system config for xdg-desktop-portal-wlr (slurp chooser)	-	odyssey
+odyssey-welcome	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	First-boot welcome app for Odyssey Linux	-	odyssey
+odyssey-xbps-gui	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Odyssey Linux XBPS package manager GUI	-	odyssey
+oficina-cam	brgvos	https://repository.brgv-os.ro/x86_64-current	Modern 2.5D and 3D CAM software for CNC machining	-	brgvos
+oh-my-posh	brgvos	https://repository.brgv-os.ro/x86_64-current	Prompt theme engine for any shell written in Go	-	brgvos
+ollama	brgvos	https://repository.brgv-os.ro/x86_64-current	Transitional dummy package for ollama-bin	-	brgvos
+ollama	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Get up and running with large language models, locally	-	d77void
+ollama	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Run large language models locally (CLI + API server)	-	odyssey
+ollama-bin	brgvos	https://repository.brgv-os.ro/x86_64-current	Get up and running with large language models locally (binary layout)	-	brgvos
+ollama-rocm	brgvos	https://repository.brgv-os.ro/x86_64-current	Transitional dummy package for AMD ROCm acceleration	-	brgvos
+ollama-rocm-bin	brgvos	https://repository.brgv-os.ro/x86_64-current	AMD ROCm v7.2 acceleration runtime for Ollama	-	brgvos
+omniroute	osowoso	https://repo.osowoso.org/x86_64	Universal AI gateway with smart routing for multiple LLM providers	-	osowoso
+onlykey	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	OnlyKey App	-	d77void
+onlyoffice-desktopeditors	brgvos	https://repository.brgv-os.ro/x86_64-current	ONLYOFFICE Desktop Editors office suite	-	brgvos
+onlyoffice-desktopeditors	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Office suite: documents, spreadsheets, presentations (MS Office compatible)	-	odyssey
+open-code-review	osowoso	https://repo.osowoso.org/x86_64	Hybrid architecture code review tool	-	osowoso
+open-pdf-studio-git	brgvos	https://repository.brgv-os.ro/x86_64-current	Professional open-source PDF editor and annotator with CAD tools and MCP AI support	-	brgvos
+opencode	osowoso	https://repo.osowoso.org/x86_64	Open source AI coding agent	-	osowoso
+opencode2	osowoso	https://repo.osowoso.org/x86_64	Open source AI coding agent	-	osowoso
+opencode2-desktop	osowoso	https://repo.osowoso.org/x86_64	Open source AI coding agent - desktop application	-	osowoso
+openrazer-meta	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Meta package for installing all required OpenRazer packages	-	odyssey
+oranchelo-icon-theme	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Oranchelo is a flat-design icon theme	-	d77void
+orcaslicer	brgvos	https://repository.brgv-os.ro/x86_64-current	G-code generator for 3D printers (Bambu, Prusa, Voron, etc.)	-	brgvos
+oxwm	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Dynamic window manager written in Rust	-	d77void
+palemoon	brgvos	https://repository.brgv-os.ro/x86_64-current	The Private, Secure and Fully Customizable Open Source Web Browser	-	brgvos
+panel	osowoso	https://repo.osowoso.org/x86_64	Multi-panel terminal interface for your shell scripts	-	osowoso
+pat	brgvos	https://repository.brgv-os.ro/x86_64-current	Cross platform Winlink client with basic messaging capabilities	-	brgvos
+patchance	osowoso	https://repo.osowoso.org/x86_64	Jack patchbay GUI	-	osowoso
+pdfcraft	brgvos	https://repository.brgv-os.ro/x86_64-current	Open-source, clean-room PDF reader and management utility built in pure Rust	-	brgvos
+peazip-bin	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Cross-platform archive manager (Qt6, binary repackage)	-	odyssey
+pgdbf	brgvos	https://repository.brgv-os.ro/x86_64-current	Convert XBase / FoxPro databases to PostgreSQL	-	brgvos
+photocraft	brgvos	https://repository.brgv-os.ro/x86_64-current	Open-source image editor with advanced layers and masks support	-	brgvos
+pi	osowoso	https://repo.osowoso.org/x86_64	AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI	-	osowoso
+pinguintv-installer-git	osowoso	https://repo.osowoso.org/x86_64	New GUI Installer for void	-	osowoso
+plan9port	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Port of many Plan 9 programs to Unix-like operating systems	-	odyssey
+plancraft	brgvos	https://repository.brgv-os.ro/x86_64-current	Desktop project planner and scheduler in Rust with built-in MCP server	-	brgvos
+pmmac	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	A macOS-inspired desktop shell for Niri or spitfire, built with Quickshell	-	d77void
+pop-fonts	osowoso	https://repo.osowoso.org/x86_64	Pop Fonts	-	osowoso
+pop-icons	osowoso	https://repo.osowoso.org/x86_64	TODO: pop-icons short_desc	-	osowoso
+pop-launcher	osowoso	https://repo.osowoso.org/x86_64	Modular IPC-based desktop launcher service	-	osowoso
+pop-sounds-theme	osowoso	https://repo.osowoso.org/x86_64	Pop sounds theme	-	osowoso
+protonplus	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Simple Wine and Proton-based compatibility tools manager	-	odyssey
+proxelar	osowoso	https://repo.osowoso.org/x86_64	Scriptable local traffic workbench	-	osowoso
+prusaslicer	brgvos	https://repository.brgv-os.ro/x86_64-current	G-code generator for 3D printers (RepRap, Makerbot, Ultimaker etc.)	-	brgvos
+pspp	brgvos	https://repository.brgv-os.ro/x86_64-current	Statistical analysis program and free replacement for SPSS	-	brgvos
+pwm	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	PipaWindowManager, a Penrose Lib Tiling Window Manager	-	d77void
+python3-FVS	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Fast Versioning System - lightweight file versioning library	-	odyssey
+python3-Flask-Admin	brgvos	https://repository.brgv-os.ro/x86_64-current	Simple and extensible admin interface framework for Flask	-	brgvos
+python3-PyGithub	osowoso	https://repo.osowoso.org/x86_64	Python library to access the GitHub API v3	-	osowoso
+python3-antlr4-python3-runtime	brgvos	https://repository.brgv-os.ro/x86_64-current	ANTLR 4 Python 3 Runtime	-	brgvos
+python3-anysqlite	osowoso	https://repo.osowoso.org/x86_64	Provides interface to sqlite3 library and supports trio and asyncio	-	osowoso
+python3-atopile-easyeda2kicad	brgvos	https://repository.brgv-os.ro/x86_64-current	Convert EasyEDA parts to KiCad symbols	-	brgvos
+python3-cadquery-ocp	brgvos	https://repository.brgv-os.ro/x86_64-current	Python wrapper for OpenCASCADE Technology (OCCT) using pybind11	-	brgvos
+python3-cadquery-ocp-proxy	brgvos	https://repository.brgv-os.ro/x86_64-current	Proxy package for CadQuery OCP	-	brgvos
+python3-case-converter	brgvos	https://repository.brgv-os.ro/x86_64-current	Convert strings between various cases	-	brgvos
+python3-cymbal	brgvos	https://repository.brgv-os.ro/x86_64-current	Monkey-patch libclang bindings with missing functions	-	brgvos
+python3-dataclasses-json	brgvos	https://repository.brgv-os.ro/x86_64-current	JSON marshalling for dataclasses	-	brgvos
+python3-dirty-equals	osowoso	https://repo.osowoso.org/x86_64	Doing dirty (but extremely useful) things with equals	-	osowoso
+python3-ezdxf	brgvos	https://repository.brgv-os.ro/x86_64-current	Python package to create and modify DXF drawings	-	brgvos
+python3-fake-useragent	brgvos	https://repository.brgv-os.ro/x86_64-current	Up-to-date simple useragent faker with real world database	-	brgvos
+python3-fakeredis	osowoso	https://repo.osowoso.org/x86_64	Python implementation of redis API for testing purposes	-	osowoso
+python3-fastapi-github-oidc	brgvos	https://repository.brgv-os.ro/x86_64-current	GitHub OIDC for FastAPI	-	brgvos
+python3-flexcache	brgvos	https://repository.brgv-os.ro/x86_64-current	Cached dictionary with flexible key computation	-	brgvos
+python3-flexparser	brgvos	https://repository.brgv-os.ro/x86_64-current	Flexible expression parser with caching	-	brgvos
+python3-freetype-py	brgvos	https://repository.brgv-os.ro/x86_64-current	Modern Python bindings to FreeType	-	brgvos
+python3-geographiclib	osowoso	https://repo.osowoso.org/x86_64	Python implementation of the geodesic routines	-	osowoso
+python3-geopy	osowoso	https://repo.osowoso.org/x86_64	Geocoding library for Python	-	osowoso
+python3-hishel	osowoso	https://repo.osowoso.org/x86_64	Elegant HTTP Caching for Python	-	osowoso
+python3-httpx-sse	brgvos	https://repository.brgv-os.ro/x86_64-current	Consume Server-Sent Event (SSE) messages with HTTPX	-	brgvos
+python3-inline-snapshot	osowoso	https://repo.osowoso.org/x86_64	Boosts efficiency when writing tests	-	osowoso
+python3-kicad-python	brgvos	https://repository.brgv-os.ro/x86_64-current	Python bindings for KiCad (kicad-python package)	-	brgvos
+python3-kicadcliwrapper	brgvos	https://repository.brgv-os.ro/x86_64-current	Python wrapper for the KiCad CLI	-	brgvos
+python3-libclang	brgvos	https://repository.brgv-os.ro/x86_64-current	Official LLVM Python bindings for libclang	-	brgvos
+python3-lief	brgvos	https://repository.brgv-os.ro/x86_64-current	Library to Instrument Executable Formats (Python bindings)	-	brgvos
+python3-linkify-it-py	osowoso	https://repo.osowoso.org/x86_64	Linkify plugin for markdown-it-py	-	osowoso
+python3-logzero	brgvos	https://repository.brgv-os.ro/x86_64-current	Robust and effective logging for Python	-	brgvos
+python3-manifold3d	brgvos	https://repository.brgv-os.ro/x86_64-current	Python bindings for Manifold robust 3D boolean operations kernel	-	brgvos
+python3-mapbox-earcut	brgvos	https://repository.brgv-os.ro/x86_64-current	Python bindings for the Mapbox Earcut polygon triangulation library	-	brgvos
+python3-mcp	brgvos	https://repository.brgv-os.ro/x86_64-current	Model Context Protocol Python SDK	-	brgvos
+python3-mcp-types	brgvos	https://repository.brgv-os.ro/x86_64-current	Model Context Protocol schema types for Python	-	brgvos
+python3-openskp	brgvos	https://repository.brgv-os.ro/x86_64-current	Open reader library for SketchUp (.skp) files	-	brgvos
+python3-opentelemetry-api	brgvos	https://repository.brgv-os.ro/x86_64-current	OpenTelemetry Python API	-	brgvos
+python3-ordered-set	brgvos	https://repository.brgv-os.ro/x86_64-current	MutableSet that remembers its order, so that every entry has an index	-	brgvos
+python3-patool	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Portable command line archive file manager (patoolib)	-	odyssey
+python3-patool	osowoso	https://repo.osowoso.org/x86_64	Patool is a portable command line archive file manager	-	osowoso
+python3-pint	brgvos	https://repository.brgv-os.ro/x86_64-current	Python Units Library	-	brgvos
+python3-poetry-dynamic-versioning	brgvos	https://repository.brgv-os.ro/x86_64-current	Plugin for Poetry to enable dynamic versioning based on VCS tags	-	brgvos
+python3-posthog	brgvos	https://repository.brgv-os.ro/x86_64-current	Python client for PostHog	-	brgvos
+python3-pydantic-settings	brgvos	https://repository.brgv-os.ro/x86_64-current	Settings management for pydantic	-	brgvos
+python3-pye57	brgvos	https://repository.brgv-os.ro/x86_64-current	Python bindings for libE57Format to read and write .e57 point cloud files	-	brgvos
+python3-pynng	brgvos	https://repository.brgv-os.ro/x86_64-current	Python bindings for the NNG (Nanomsg) messaging library	-	brgvos
+python3-pyquaternion	brgvos	https://repository.brgv-os.ro/x86_64-current	Fully featured, pythonic Quaternion representation	-	brgvos
+python3-qtile-extras	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Extra features and additions to qtile window manager	-	d77void
+python3-questionary	brgvos	https://repository.brgv-os.ro/x86_64-current	Interactive shell prompts for Python	-	brgvos
+python3-rhino3dm	brgvos	https://repository.brgv-os.ro/x86_64-current	Python bindings for openNURBS (Rhino3dm)	-	brgvos
+python3-schema	brgvos	https://repository.brgv-os.ro/x86_64-current	Simple data validation library	-	brgvos
+python3-sexpdata	brgvos	https://repository.brgv-os.ro/x86_64-current	Small library for parsing s-expressions	-	brgvos
+python3-slimbook	brgvos	https://repository.brgv-os.ro/x86_64-current	Python bindings for libslimbook	-	brgvos
+python3-slimbook-git	brgvos	https://repository.brgv-os.ro/x86_64-current	Python bindings for libslimbook	-	brgvos
+python3-sse-starlette	brgvos	https://repository.brgv-os.ro/x86_64-current	Server Sent Events (SSE) for Starlette and FastAPI	-	brgvos
+python3-structlog	osowoso	https://repo.osowoso.org/x86_64	Simple, powerful, and fast logging for Python	-	osowoso
+python3-textual	osowoso	https://repo.osowoso.org/x86_64	Modern Text User Interface framework	-	osowoso
+python3-toposort	brgvos	https://repository.brgv-os.ro/x86_64-current	Implements a topological sort algorithm	-	brgvos
+python3-typing-inspect	brgvos	https://repository.brgv-os.ro/x86_64-current	Runtime inspection utilities for typing module	-	brgvos
+python3-uc-micro-py	osowoso	https://repo.osowoso.org/x86_64	Unicode category micro library	-	osowoso
+python3-zstd	brgvos	https://repository.brgv-os.ro/x86_64-current	Python bindings for the zstd compression library	-	brgvos
+qelectrotech-git	brgvos	https://repository.brgv-os.ro/x86_64-current	Electric diagrams and schematics CAD/CAE editor (Git Verified Qt6/KF6)	-	brgvos
+qrunsvmgr	osowoso	https://repo.osowoso.org/x86_64	Service manager GUI (Qt6), supporting Runit and Dinit	-	osowoso
+qsd77	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Cli bridge for Utumno	-	d77void
+qucs-s	brgvos	https://repository.brgv-os.ro/x86_64-current	Interactive schematic capture and SPICE frontend	-	brgvos
+quickbox-gtk4	osowoso	https://repo.osowoso.org/x86_64	GTK4 UI for managing quickemu VMs	-	osowoso
+quickbox-qt	osowoso	https://repo.osowoso.org/x86_64	QT6 UI for managing Quickemu VMs	-	osowoso
+quickemu	osowoso	https://repo.osowoso.org/x86_64	Quickly create and run optimised virtual machines	-	osowoso
+quickosdl	osowoso	https://repo.osowoso.org/x86_64	Tool to quickly find URLs to images and download them	-	osowoso
+quickshell	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Flexible QtQuick-based desktop shell toolkit	-	odyssey
+quickshell+	osowoso	https://repo.osowoso.org/x86_64	Flexible QtQuick-based desktop shell toolkit. Hyprland-enabled	-	osowoso
+radicle	osowoso	https://repo.osowoso.org/x86_64	Peer-to-peer code collaboration stack built on Git	-	osowoso
+raptor	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Raptor RDF Syntax Library	-	odyssey
+raysession	osowoso	https://repo.osowoso.org/x86_64	Session manager for audio programs using the NSM API	-	osowoso
+rebos	osowoso	https://repo.osowoso.org/x86_64	NixOS like repeatability for any Linux distribution	-	osowoso
+rei3	brgvos	https://repository.brgv-os.ro/x86_64-current	Free and open-source low-code application platform	-	brgvos
+rgc	osowoso	https://repo.osowoso.org/x86_64	Rust alternative of grc	-	osowoso
+river-compositor	osowoso	https://repo.osowoso.org/x86_64	Non-monolithic tiling Wayland compositor	-	osowoso
+rstudio-desktop-bin	brgvos	https://repository.brgv-os.ro/x86_64-current	Powerful integrated development environment (IDE) for R	-	brgvos
+run-parts	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Run scripts or programs in a directory	-	odyssey
+runkit	brgvos	https://repository.brgv-os.ro/x86_64-current	Graphical manager for runit services	-	brgvos
+runkit	osowoso	https://repo.osowoso.org/x86_64	Graphical manager for runit services	-	osowoso
+rustdesk	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Open source remote desktop, alternative to TeamViewer/AnyDesk	-	odyssey
+rustdesk	osowoso	https://repo.osowoso.org/x86_64	Alternative to AnyDesk	-	osowoso
+rustgis	brgvos	https://repository.brgv-os.ro/x86_64-current	Fast, open-source GIS app built in pure Rust	-	brgvos
+ryzen-smu-dkms	brgvos	https://repository.brgv-os.ro/x86_64-current	SMU Driver for AMD Ryzen Processors (DKMS)	-	brgvos
+scenefx0.5	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Drop-in replacement for the wlroots scene API (0.5 series)	-	d77void
+scenefx0.5-devel	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Drop-in replacement for the wlroots scene API (0.5 series) - development files	-	d77void
+scroll	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	I3-compatible Wayland compositor with a PaperWM layout	-	d77void
+sdbus-cpp	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	High-level C++ D-Bus library to provide API in modern C++	-	hyprland
+sdkmanager	osowoso	https://repo.osowoso.org/x86_64	Drop-in replacement for Android sdkmanager written in Python	-	osowoso
+sdrangel	brgvos	https://repository.brgv-os.ro/x86_64-current	SDR transceiver software for various SDR devices	-	brgvos
+seamonkey-bin	osowoso	https://repo.osowoso.org/x86_64	All-in-one internet application suite	-	osowoso
+semaphore	osowoso	https://repo.osowoso.org/x86_64	Modern UI and powerful API for your tools	-	osowoso
+serd	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Lightweight C library for RDF syntax	-	odyssey
+serial-studio	brgvos	https://repository.brgv-os.ro/x86_64-current	Multi-purpose serial data visualization software	-	brgvos
+serpentine3d	brgvos	https://repository.brgv-os.ro/x86_64-current	Open-source NURBS surface modeller for Linux with MCP integration	-	brgvos
+sfizz-git	osowoso	https://repo.osowoso.org/x86_64	SFZ sampler	-	osowoso
+sfwbar	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Flexible taskbar application for wayland	-	d77void
+shaderc	osowoso	https://repo.osowoso.org/x86_64	Collection of tools, libraries and tests for shader compilation	-	osowoso
+shattered-pixel-dungeon	osowoso	https://repo.osowoso.org/x86_64	Open-source roguelike dungeon crawler with randomized levels and enemies	-	osowoso
+simdjson	osowoso	https://repo.osowoso.org/x86_64	High-performance JSON parser for C++	-	osowoso
+simdjson-devel	osowoso	https://repo.osowoso.org/x86_64	High-performance JSON parser for C++ - development files	-	osowoso
+simdutf	osowoso	https://repo.osowoso.org/x86_64	SIMD-accelerated Unicode and Base64 routines	-	osowoso
+simdutf-devel	osowoso	https://repo.osowoso.org/x86_64	SIMD-accelerated Unicode and Base64 routines - development files	-	osowoso
+simple-sound-theme	osowoso	https://repo.osowoso.org/x86_64	Freedesktop sound theme with 60+ event sounds	-	osowoso
+simplex-chat	osowoso	https://repo.osowoso.org/x86_64	Private and secure messaging application (CLI)	-	osowoso
+simulide1	brgvos	https://repository.brgv-os.ro/x86_64-current	Real Time Electronic Circuit Simulator (1.1.0 stable series)	-	brgvos
+skia-ladybird	osowoso	https://repo.osowoso.org/x86_64	Skia graphics library built for Ladybird	-	osowoso
+skia-ladybird-devel	osowoso	https://repo.osowoso.org/x86_64	Skia graphics library built for Ladybird - development files	-	osowoso
+slimbook-backlight	brgvos	https://repository.brgv-os.ro/x86_64-current	Save and restore backlight brightness for Slimbook laptops	-	brgvos
+slimbook-evo-grub-fix	brgvos	https://repository.brgv-os.ro/x86_64-current	Comprehensive GRUB hardware fixes for Slimbook EVO laptops (EC, Plymouth and PSR fixes)	-	brgvos
+slimbook-keyboard-dkms	brgvos	https://repository.brgv-os.ro/x86_64-current	Slimbook keyboard kernel driver (DKMS)	-	brgvos
+slimbook-kms-fix	brgvos	https://repository.brgv-os.ro/x86_64-current	Force Early KMS for amdgpu to ensure smooth Plymouth transition and load module necessary for keyboard	-	brgvos
+slimbook-meta-evo	brgvos	https://repository.brgv-os.ro/x86_64-current	Meta-package for complet support Slimbook EVO (Ryzen AI 9)	-	brgvos
+slimbook-qc71-dkms	brgvos	https://repository.brgv-os.ro/x86_64-current	Slimbook QC71 kernel driver (DKMS)	-	brgvos
+slimbook-quirk	brgvos	https://repository.brgv-os.ro/x86_64-current	Slimbook hardware quirks for i8042 (keyboard/s2idle fix)	-	brgvos
+slimbook-service	brgvos	https://repository.brgv-os.ro/x86_64-current	Slimbook background service for notifications and events	-	brgvos
+slimbook-yt6801-dkms	brgvos	https://repository.brgv-os.ro/x86_64-current	Motorcomm YT6801 Ethernet driver (DKMS)	-	brgvos
+sniffnet	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Cross-platform application to monitor network traffic	-	odyssey
+solaar	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Linux device manager for Logitech Unifying receivers and devices	-	odyssey
+solidcraft	brgvos	https://repository.brgv-os.ro/x86_64-current	Open-source parametric 3D CAD application written in Rust	-	brgvos
+somewm	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Not quite awesome...just some	-	d77void
+soundcraft	brgvos	https://repository.brgv-os.ro/x86_64-current	Professional digital audio workstation for multitrack recording and mixing	-	brgvos
+spice-up	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Create simple and beautiful presentations	-	d77void
+spice-vdagent	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Spice agent for Linux	-	odyssey
+spitfire	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Tiling Wayland compositor with a live-reloadable Lua config, in the spirit of dwm	-	d77void
+splogbook	brgvos	https://repository.brgv-os.ro/x86_64-current	Offline-first amateur radio logbook and station operating console	-	brgvos
+spread-sheet-widget	brgvos	https://repository.brgv-os.ro/x86_64-current	GTK+ widget for viewing and editing 2D tabular data	-	brgvos
+spread-sheet-widget-devel	brgvos	https://repository.brgv-os.ro/x86_64-current	GTK+ widget for viewing and editing 2D tabular data - development files	-	brgvos
+strata	brgvos	https://repository.brgv-os.ro/x86_64-current	Fast, keyboard-first file manager for modern desktops written in Rust	-	brgvos
+strata	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Fast, keyboard-first file manager for Linux	-	d77void
+surfer-cli	osowoso	https://repo.osowoso.org/x86_64	Command line interface for surfer	-	osowoso
+surfer-server	osowoso	https://repo.osowoso.org/x86_64	Simple static file server with web interface and resumable uploads	-	osowoso
+surge-xt	osowoso	https://repo.osowoso.org/x86_64	Subtractive hybrid synthesizer	-	osowoso
+sv-helper	osowoso	https://repo.osowoso.org/x86_64	Utilities to help administer a runit-as-pid1 system	-	osowoso
+svi	osowoso	https://repo.osowoso.org/x86_64	Graphical installer for Void Linux, built with GTK4 and Python	-	osowoso
+svlog	osowoso	https://repo.osowoso.org/x86_64	Display, filter and follow socklog log files on Void Linux	-	osowoso
+sxbar	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Simple, yet powerful, status bar for Xorg	-	d77void
+syswatch	osowoso	https://repo.osowoso.org/x86_64	Single-host system diagnostics TUI	-	osowoso
+tdf	osowoso	https://repo.osowoso.org/x86_64	TUI PDF viewer	-	osowoso
+texturecraft	brgvos	https://repository.brgv-os.ro/x86_64-current	Fast, open-source 3D texture painting workflow app built in pure Rust	-	brgvos
+tiki	osowoso	https://repo.osowoso.org/x86_64	Terminal Markdown-based shapeless workflow builder	-	osowoso
+tls-client	osowoso	https://repo.osowoso.org/x86_64	Net/http.Client like HTTP Client	-	osowoso
+tracedraw	brgvos	https://repository.brgv-os.ro/x86_64-current	Vector illustration, page layout and print; an open-source, clean-room vector editor rebuilt from scratch in pure Rust.	-	brgvos
+tty0tty	brgvos	https://repository.brgv-os.ro/x86_64-current	Linux null modem emulator (pts utility and udev rules)	-	brgvos
+tty0tty-dkms	brgvos	https://repository.brgv-os.ro/x86_64-current	Linux null modem emulator (pts utility and udev rules) - DKMS kernel module	-	brgvos
+tufw	osowoso	https://repo.osowoso.org/x86_64	Terminal UI for ufw	-	osowoso
+tuios	osowoso	https://repo.osowoso.org/x86_64	Terminal UI OS (Terminal Multiplexer)	-	osowoso
+tuisic	osowoso	https://repo.osowoso.org/x86_64	TUI online music streaming application	-	osowoso
+typobuster	osowoso	https://repo.osowoso.org/x86_64	Lightweight editor with text transformations and auto-correction	-	osowoso
+ugene	brgvos	https://repository.brgv-os.ro/x86_64-current	Integrated bioinformatics suite for sequence analysis	-	brgvos
+umu-launcher	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Unified launcher for Windows games on Linux (Proton via UMU)	-	odyssey
+umu-launcher	osowoso	https://repo.osowoso.org/x86_64	Unified launcher for Windows games on Linux (Proton via UMU)	-	osowoso
+undelete-btrfs	osowoso	https://repo.osowoso.org/x86_64	Undelete files in a BTRFS file system	-	osowoso
+upscayl	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Free and open source AI image upscaler	-	odyssey
+utumno	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Quickshell desktop shell for wayland compositors	-	d77void
+vbm	osowoso	https://repo.osowoso.org/x86_64	XBPS package management helper for VoidLinux	-	osowoso
+vectorcraft	brgvos	https://repository.brgv-os.ro/x86_64-current	Fast, open-source vector illustration application built in pure Rust	-	brgvos
+vesktop	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Custom Discord desktop app with Vencord preinstalled (binary)	-	odyssey
+vibepanel	osowoso	https://repo.osowoso.org/x86_64	GTK4 panel for Wayland with notifications, OSD, and quick settings	-	osowoso
+vicinae	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Focused launcher for your desktop	-	d77void
+vkbasalt-cli	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Command-line utility for vkBasalt configuration	-	odyssey
+vkbasalt-cli	osowoso	https://repo.osowoso.org/x86_64	Command-line utility for vkBasalt	-	osowoso
+vm-curator	osowoso	https://repo.osowoso.org/x86_64	TUI to build and manage QEMU/KVM virtual machines	-	osowoso
+void-artwork	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Void Linux artwork	-	odyssey
+void-hardwaremanager-git	osowoso	https://repo.osowoso.org/x86_64	Modern GTK4 setup tool for Void Linux	-	osowoso
+void-live-creator-git	osowoso	https://repo.osowoso.org/x86_64	Create a live ISO from a running system	-	osowoso
+void-software-store	osowoso	https://repo.osowoso.org/x86_64	GUI Software Management	-	osowoso
+void-software-store-git	osowoso	https://repo.osowoso.org/x86_64	GUI Software Management	-	osowoso
+void-src-builder-git	osowoso	https://repo.osowoso.org/x86_64	Build packages from the Void source code	-	osowoso
+void-user-manager-git	osowoso	https://repo.osowoso.org/x86_64	Modern, lightweight user and service management application	-	osowoso
+vote	osowoso	https://repo.osowoso.org/x86_64	XBPS package management helper for VoidLinux	-	osowoso
+vscodium	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Community build of VS Code without Microsoft telemetry (binary)	-	odyssey
+vtm	osowoso	https://repo.osowoso.org/x86_64	Text-based desktop environment	-	osowoso
+vuurmuur	brgvos	https://repository.brgv-os.ro/x86_64-current	Powerful firewall manager built on top of iptables	-	brgvos
+wails	osowoso	https://repo.osowoso.org/x86_64	Create beautiful applications using Go	-	osowoso
+wasp	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Lua-configurable Wayland compositor based on dwl/wlroots	-	d77void
+waterfox	brgvos	https://repository.brgv-os.ro/x86_64-current	Web browser focused on privacy out of the box and customisation to your taste	-	brgvos
+waterfox	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Privacy-focused Firefox-based browser (upstream binary)	-	odyssey
+waterfox-bin	osowoso	https://repo.osowoso.org/x86_64	Fast and private web browser	-	osowoso
+wayle	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Wayland desktop shell written in Rust with GTK4 and Relm4	-	d77void
+whiplash	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Xmonad-style Wayland compositor and X11 WM with a Haskell brain	-	d77void
+wmd77	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Penrose Lib Tiling Window Manager	-	d77void
+wordcraft	brgvos	https://repository.brgv-os.ro/x86_64-current	Fast, open-source word processor built in pure Rust	-	brgvos
+wpa_supplicant	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	WPA/WPA2/IEEE 802.1X Supplicant	-	odyssey
+wpgtk	osowoso	https://repo.osowoso.org/x86_64	Colorscheme, wallpaper and template manager for *nix	-	osowoso
+wuffs	osowoso	https://repo.osowoso.org/x86_64	Wuffs single-file C library for parsing and decoding files	-	osowoso
+xdg-desktop-portal-cosmic	osowoso	https://repo.osowoso.org/x86_64	Backend implementation for xdg-desktop-portal for COSMIC	-	osowoso
+xdg-desktop-portal-hyprland	hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	Backend of xdg-desktop-portal for Hyprland	-	hyprland
+xdg-desktop-portal-hyprland	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Backend of xdg-desktop-portal for Hyprland	-	odyssey
+xdg-desktop-portal-hyprland	osowoso	https://repo.osowoso.org/x86_64	Backend of xdg-desktop-portal for Hyprland	-	osowoso
+xdg-desktop-portal-noctalia	osowoso	https://repo.osowoso.org/x86_64	Noctalia portal backend for xdg-desktop-portal	-	osowoso
+xdg-user-dirs	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Tool to help manage user directories	-	d77void
+xdg-user-dirs	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Tool to help manage user directories	-	odyssey
+xdna-driver-git	brgvos	https://repository.brgv-os.ro/x86_64-current	Shim library for AMD Ryzen AI NPU (Using in-tree kernel driver)	-	brgvos
+xdna-driver-xrt-git	brgvos	https://repository.brgv-os.ro/x86_64-current	Xilinx Runtime (XRT) tailored for AMD XDNA NPU native driver	-	brgvos
+xkeyboard-config	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	X Keyboard Configuration Database	-	odyssey
+xlibre	osowoso	https://repo.osowoso.org/x86_64	XLibre meta-package with essential packages	-	osowoso
+xlibre-apps	osowoso	https://repo.osowoso.org/x86_64	Xlibre applications	-	osowoso
+xlibre-input-drivers	osowoso	https://repo.osowoso.org/x86_64	XLibre input drivers meta-package	-	osowoso
+xlibre-minimal	osowoso	https://repo.osowoso.org/x86_64	Xlibre meta-package including xlibre-xserver and needed tools	-	osowoso
+xlibre-util-macros	osowoso	https://repo.osowoso.org/x86_64	Xlibre autotool macros	-	osowoso
+xlibre-video-drivers	osowoso	https://repo.osowoso.org/x86_64	XLibre video drivers meta-package	-	osowoso
+xlibre-xf86-input-elographics	osowoso	https://repo.osowoso.org/x86_64	XLibre fork of X.Org Elographics TouchScreen input driver	-	osowoso
+xlibre-xf86-input-evdev	osowoso	https://repo.osowoso.org/x86_64	Xorg event device input driver	-	osowoso
+xlibre-xf86-input-evdev-devel	osowoso	https://repo.osowoso.org/x86_64	Xorg event device input driver - development files	-	osowoso
+xlibre-xf86-input-joystick	osowoso	https://repo.osowoso.org/x86_64	XLibre fork of Joystick input driver	-	osowoso
+xlibre-xf86-input-joystick-devel	osowoso	https://repo.osowoso.org/x86_64	XLibre fork of Joystick input driver - development files	-	osowoso
+xlibre-xf86-input-libinput	osowoso	https://repo.osowoso.org/x86_64	XLibre generic input driver for X.Org based on libinput	-	osowoso
+xlibre-xf86-input-libinput-devel	osowoso	https://repo.osowoso.org/x86_64	XLibre generic input driver for X.Org based on libinput - development files	-	osowoso
+xlibre-xf86-input-synaptics	osowoso	https://repo.osowoso.org/x86_64	XLibre fork of X.Org Synaptics driver for notebook touchpads	-	osowoso
+xlibre-xf86-input-synaptics-devel	osowoso	https://repo.osowoso.org/x86_64	XLibre fork of X.Org Synaptics driver for notebook touchpads - development files	-	osowoso
+xlibre-xf86-input-vmmouse	osowoso	https://repo.osowoso.org/x86_64	XLibre fork of X.Org VMWare Mouse input driver	-	osowoso
+xlibre-xf86-input-void	osowoso	https://repo.osowoso.org/x86_64	XLibre fork of X.Org void input driver	-	osowoso
+xlibre-xf86-input-wacom	osowoso	https://repo.osowoso.org/x86_64	XLibre fork of X.Org Wacom tablet driver	-	osowoso
+xlibre-xf86-input-wacom-devel	osowoso	https://repo.osowoso.org/x86_64	XLibre fork of X.Org Wacom tablet driver - development files	-	osowoso
+xlibre-xf86-video-amdgpu	osowoso	https://repo.osowoso.org/x86_64	XLibre fork of X.Org amdgpu video driver	-	osowoso
+xlibre-xf86-video-ati	osowoso	https://repo.osowoso.org/x86_64	XLibre ATI Radeon video driver	-	osowoso
+xlibre-xf86-video-cirrus	osowoso	https://repo.osowoso.org/x86_64	XLibre fork of X.Org Cirrus Logic video driver	-	osowoso
+xlibre-xf86-video-dummy	osowoso	https://repo.osowoso.org/x86_64	XLibre dummy video driver	-	osowoso
+xlibre-xf86-video-fbdev	osowoso	https://repo.osowoso.org/x86_64	XLibre fork of framebuffer video driver	-	osowoso
+xlibre-xf86-video-i128	osowoso	https://repo.osowoso.org/x86_64	Xlibre ATI Rage128 video driver	-	osowoso
+xlibre-xf86-video-i740	osowoso	https://repo.osowoso.org/x86_64	Xlibre Intel i740 video driver	-	osowoso
+xlibre-xf86-video-intel	osowoso	https://repo.osowoso.org/x86_64	XLibre Intel video driver	-	osowoso
+xlibre-xf86-video-mach64	osowoso	https://repo.osowoso.org/x86_64	XLibre fork of X.Org ATI Rage Pro video driver	-	osowoso
+xlibre-xf86-video-mga	osowoso	https://repo.osowoso.org/x86_64	XLibre fork of X.Org Matrox Graphics Adapter video driver	-	osowoso
+xlibre-xf86-video-nouveau	osowoso	https://repo.osowoso.org/x86_64	XLibre fork NVIDIA video driver	-	osowoso
+xlibre-xf86-video-nv	osowoso	https://repo.osowoso.org/x86_64	NVIDIA video driver for the XLibre X server	-	osowoso
+xlibre-xf86-video-openchrome	osowoso	https://repo.osowoso.org/x86_64	XLibre fork of X.Org driver for VIA IGPs	-	osowoso
+xlibre-xf86-video-qxl	osowoso	https://repo.osowoso.org/x86_64	XLibre fork of X.Org X11 qxl video driver	-	osowoso
+xlibre-xf86-video-r128	osowoso	https://repo.osowoso.org/x86_64	XLibre fork of X.Org ATI Rage 128 video driver	-	osowoso
+xlibre-xf86-video-s3virge	osowoso	https://repo.osowoso.org/x86_64	XLibre fork of s3virge video driver	-	osowoso
+xlibre-xf86-video-sisusb	osowoso	https://repo.osowoso.org/x86_64	XLibre fork of X.org SiS USB video driver	-	osowoso
+xlibre-xf86-video-vesa	osowoso	https://repo.osowoso.org/x86_64	XLibre fork of X.Org vesa video driver	-	osowoso
+xlibre-xf86-video-vmware	osowoso	https://repo.osowoso.org/x86_64	XLibre fork of X.org vmware video driver	-	osowoso
+xlibre-xf86-video-voodoo	osowoso	https://repo.osowoso.org/x86_64	XLibre fork of X.Org 3dfx Voodoo1/Voodoo2 2D video driver	-	osowoso
+xlibre-xorgproto	osowoso	https://repo.osowoso.org/x86_64	X Window System Unified Protocol	-	osowoso
+xlibre-xserver	osowoso	https://repo.osowoso.org/x86_64	Fork of Xorg with lots of code cleanups and enhanced functionality	-	osowoso
+xlibre-xserver-common	osowoso	https://repo.osowoso.org/x86_64	Fork of Xorg with lots of code cleanups and enhanced functionality- common files	-	osowoso
+xlibre-xserver-devel	osowoso	https://repo.osowoso.org/x86_64	Fork of Xorg with lots of code cleanups and enhanced functionality - development files	-	osowoso
+xlibre-xserver-xephyr	osowoso	https://repo.osowoso.org/x86_64	X server outputting to a window on a pre-existing X display	-	osowoso
+xlibre-xserver-xnest	osowoso	https://repo.osowoso.org/x86_64	Nested X server that runs as an X application	-	osowoso
+xlibre-xserver-xvfb	osowoso	https://repo.osowoso.org/x86_64	Virtual framebuffer X server	-	osowoso
+xmonad	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Tiling window manager written in Haskell	-	d77void
+xut	osowoso	https://repo.osowoso.org/x86_64	Work with templates from unofficial repositories	-	osowoso
+xxtools-git	osowoso	https://repo.osowoso.org/x86_64	Tools to ease packaging tasks for Void Linux	-	osowoso
+yazi	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Blazing fast terminal file manager, based on async I/O	-	odyssey
+yubioath-flutter	d77void	https://sourceforge.net/projects/d77void/files/d77void-repo	Yubico Authenticator for Desktop	-	d77void
+zalos	osowoso	https://repo.osowoso.org/x86_64	Lightweight native Qt 6 client for Zalo on Linux	-	osowoso
+zed	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	High-performance multiplayer code editor (binary)	-	odyssey
+zen-browser	odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	Firefox-based browser focused on privacy and productivity	-	odyssey
+zen-browser-bin	osowoso	https://repo.osowoso.org/x86_64	New Browser based on Firefox	-	osowoso
+zig	osowoso	https://repo.osowoso.org/x86_64	Programming language designed for robustness, optimality, and clarity	-	osowoso
+zig-0.17	osowoso	https://repo.osowoso.org/x86_64	Programming language designed for robustness, optimality, and clarity	-	osowoso
+zmij	osowoso	https://repo.osowoso.org/x86_64	Fast floating-point-to-string conversion library for C and C++	-	osowoso
