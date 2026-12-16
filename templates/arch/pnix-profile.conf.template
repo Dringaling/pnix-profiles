@@ -37,6 +37,9 @@ reinstall it with pnix-install instead.
 # WARNING is shown by pnix-install before importing the profile.
 # WARNING="This profile installs packages from an external source."
 
+# Prerequisite pnix profiles installed as independent metapackages before this profile.
+# PRE_DEP_PROFILES=""
+
 # PRE_DEPS stages are separated by a line containing only "---".
 # Each stage becomes pnix-<token>-<NAME>-r<N> and is installed first.
 # PRE_DEPS="

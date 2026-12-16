@@ -53,6 +53,9 @@ COMPRESSION="zstd"
 # Pre-install warning shown with [WARN] and a [y/N] confirmation prompt.
 # WARNING="Third-party repository or proprietary software notice."
 
+# Prerequisite pnix profiles installed as independent metapackages before this profile.
+# PRE_DEP_PROFILES=""
+
 # Prerequisite packages installed in staged transactions before DEPS (separate stages with '---').
 # PRE_DEPS="
 #   void-repo-nonfree
