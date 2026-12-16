@@ -78,6 +78,11 @@ DEPS="
 # Post-build cleanup mode (none, clean, zap).
 # SRC_CLEAN=clean
 
+# Community packages from Void User Packages (VUP) via vuru (bare names, Void/xbps only).
+# VUP_DEPS=""
+# VUP install/update mode: prebuilt (fast) or build (compile locally from VUP templates).
+# VUP_MODE="prebuilt"
+
 # ------------------------------------------------------------------------------
 # 3. HOOKS & MANAGED PATHS
 # ------------------------------------------------------------------------------
