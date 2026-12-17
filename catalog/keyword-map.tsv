@@ -1,35 +1,39 @@
-# lang	term	en_keywords	note
-vi	van ban	document	-
-vi	soan thao	editor	-
-vi	go tieng viet	unikey	-
-vi	doc pdf	pdf	-
-vi	nghe nhac	music	-
-vi	xem phim	video	-
-vi	trinh duyet	browser	-
-vi	chinh sua anh	image	-
-vi	ve vector	vector	-
-vi	ghi chu	notes	-
-vi	quan ly mat khau	password	-
-vi	tai xuong	download	-
-vi	may ao	virtual machine	-
-vi	lap trinh	editor	-
-vi	terminal	terminal	-
-vi	giam sat	monitor	-
-vi	sao luu	backup	-
-vi	dong bo	sync	-
-vi	phong chu	font	-
-vi	bieu tuong	icon	-
-vi	chup man hinh	screenshot	-
-vi	doc sach	ebook	-
-vi	chat	chat	-
-vi	email	email	-
-vi	mang	network	-
-vi	nen	archive	-
-vi	game	game	-
-vi	van phong	office	-
-fr	bureau	office	-
-de	buro	office	-
-es	oficina	office	-
-ja	日本語	document	-
-vi	thu muc gan day	recent	-
-vi	sao chep anh	image	-
+phrase	expand
+go tieng viet	#input,ime,fcitx5,ibus + #vi,vietnamese
+unikey	fcitx5-unikey,fcitx5-lotus,fcitx5-ngosen,#input + #vi,vietnamese
+ime	#input,ime,fcitx5,ibus
+soan thao	#office,#doc,libreoffice,onlyoffice,wps,writer
+van phong	#office,#doc,libreoffice,onlyoffice,wps
+word	#office,#doc,word,writer,libreoffice,onlyoffice,wps
+excel	#office,#doc,excel,calc,libreoffice,onlyoffice,wps
+wps office	wps-office,wps,#office
+van ban	#doc,#office,document,writer
+doc pdf	#pdf,pdf,viewer,zathura,okular,evince,sioyek
+doc sach	#ebook,ebook,epub,foliate,calibre
+trinh duyet	#browser,#web,browser,firefox,chromium,brave,librewolf
+nghe nhac	#audio,#media,music,audio,mpv,vlc
+xem phim	#video,#media,video,player,vlc,mpv
+chinh sua video	#video,#media,video,ffmpeg
+nhan tin	#chat,chat,telegram,discord
+thu	#email,email,mail,thunderbird
+chinh sua anh	#image,#graphics,image,gimp
+anh	#image,#graphics,image,gimp
+ve vector	#svg,#graphics,vector,svg,inkscape
+ghi chu	#notes,notes,markdown,obsidian
+quan ly mat khau	#password,#security,password,keepassxc
+tai xuong	#network,download,torrent,qbittorrent,transmission
+may ao	#vm,#virtualization,virtual,vm,qemu,virt-manager,virtualbox
+lap trinh	#dev,#editor,dev,editor,code,neovim,micro
+giam sat	#monitor,#system,monitor,htop,btop
+sao luu	#backup,#system,backup,timeshift
+dong bo	#sync,sync,syncthing
+phong chu	#fonts,#font,font,fonts,noto
+bieu tuong	#icon,#theme,icon,papirus
+chup man hinh	#screenshot,screenshot,flameshot,grim
+mang	#network,network
+nen	#archive,#compression,archive,zip,rar,7z,tar
+thu muc gan day	#recent,recent,bookmarks
+sao chep anh	#clipboard,#image,clipboard,image
+bureau	#office,office
+buro	#office,office
+oficina	#office,office

@@ -1,5 +1,5 @@
 repo_id	repo_url	crc_profile	arch	notes
-osowoso	https://repo.osowoso.org/x86_64	-	x86_64	oSoWoSo VUR/OCO community repository (hosts CRC-* packages)
+osowoso	https://repo.osowoso.org/x86_64		x86_64	oSoWoSo VUR/OCO community repository (hosts CRC-* packages)
 brgvos	https://repository.brgv-os.ro/x86_64-current	crc-brgvos	x86_64	BRGV-OS desktop apps and GTK themes (20-CRC-brgvos.conf, lower priority than 00-repository-main.conf)
 odyssey	https://repo.odysseylinux.org/odyssey-repo/x86_64	crc-odyssey	x86_64	Odyssey Linux repo (x86_64-v3, bottles, obsidian, niri, hyprland; 20-CRC-odyssey.conf)
 hyprland	https://raw.githubusercontent.com/sofijacom/hyprland-void/repository-x86_64-glibc	crc-hyprland	x86_64	Hyprland Wayland compositor stack for Void glibc (20-CRC-hyprland.conf)

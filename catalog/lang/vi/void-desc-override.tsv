@@ -1,0 +1,50 @@
+scope	name	desc
+void	libreoffice	Bộ văn phòng đầy đủ, tương thích Word/Excel
+profile	onlyoffice	Bộ văn phòng giao diện hiện đại
+profile	wps-office-src	Bộ văn phòng WPS
+void	fcitx5-unikey	Bộ gõ Unikey cho Fcitx5
+community	fcitx5-lotus	Bộ gõ Lotus cho Fcitx5
+profile	fcitx5-lotus	Bộ gõ Lotus cho Fcitx5
+void	zathura	Trình đọc PDF nhẹ
+void	zathura-pdf-mupdf	Plugin PDF mupdf cho Zathura
+void	okular	Trình đọc PDF của KDE
+void	evince	Trình đọc tài liệu GNOME
+void	foliate	Đọc sách EPUB nhẹ
+void	calibre	Quản lý và đọc sách điện tử
+void	firefox	Trình duyệt Firefox
+void	chromium	Trình duyệt Chromium
+community	brave-bin	Trình duyệt Brave
+void	mpv	Trình phát media nhẹ
+void	vlc	Trình phát media đa năng
+void	ffmpeg	Bộ công cụ xử lý media
+void	telegram-desktop	Ứng dụng chat Telegram
+void	discord	Ứng dụng chat Discord
+void	thunderbird	Ứng dụng email Thunderbird
+void	gimp	Chỉnh sửa ảnh GIMP
+void	inkscape	Vẽ vector Inkscape
+community	obsidian	Ghi chú Markdown
+profile	obsidian	Ghi chú Markdown
+void	keepassxc	Quản lý mật khẩu
+void	qbittorrent	Ứng dụng tải torrent
+void	transmission-gtk	Tải torrent nhẹ
+void	filezilla	Ứng dụng FTP/SFTP
+void	virt-manager	Quản lý máy ảo
+void	qemu	Giả lập máy ảo
+void	docker	Container runtime
+void	podman	Container runtime rootless
+void	code-oss	VS Code bản mã nguồn mở
+void	neovim	Trình soạn thảo Neovim
+void	micro	Trình soạn thảo terminal
+void	zsh	Shell Zsh
+void	fish	Shell Fish
+void	tmux	Terminal multiplexer
+void	htop	Giám sát tiến trình
+void	btop	Giám sát tài nguyên đẹp
+void	timeshift	Sao lưu hệ thống
+void	syncthing	Đồng bộ file ngang hàng
+void	font-awesome	Bộ icon font
+void	papirus-icon-theme	Bộ icon Papirus
+void	libreoffice-i18n-vi	Gói tiếng Việt cho LibreOffice
+void	sioyek	Trình đọc PDF cho tài liệu kỹ thuật
+void	flameshot	Chụp màn hình
+void	grim	Chụp màn hình Wayland
