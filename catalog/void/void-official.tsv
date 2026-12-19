@@ -520,8 +520,8 @@ atomicparsley	Lightweight program for manipulating MPEG-4 metadata	void	media,im
 atomix	GNOME puzzle game where you build molecules	void	game,gui,desktop,toolkit		
 atool	Script for managing file archives of various types	void	archive,cli,file,sys		
 atop	System and process level monitor	void	monitor,sys,tui,cli		
-atril	Simply a document viewer for MATE	void	viewer,gui,doc		
-atril-dvi	Simply a document viewer for MATE - DVI format support	void	viewer,gui,doc,desktop		
+atril	Simply a document viewer, lightweight pdf reader for MATE	void	pdf,viewer,gui,doc		
+atril-dvi	Simply a document viewer, lightweight pdf reader for MATE - DVI format support	void	pdf,viewer,gui,doc,desktop		
 attic	Deduplicating backup program for efficient and secure backups	void	backup,file,sys,cli		
 attr-devel	Extended attribute support library for ACL support - development files	void	sys,devel,dev,file,security		
 attr-progs	Extended attribute support library for ACL support - utilities	void	sys,dev,cli		
