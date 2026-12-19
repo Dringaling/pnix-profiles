@@ -5,7 +5,7 @@ conf.NAME|Tên profile dạng trơn ([a-z0-9+._-], tối đa 45 ký tự); pnix 
 conf.VERSION|Phiên bản gói của profile.
 conf.DESC|Mô tả ngắn trên một dòng (tối đa 80 ký tự).
 conf.LONG_DESC|Mô tả chi tiết hiển thị khi truy vấn thông tin gói.
-conf.TAGS|Nhãn phân loại và tìm kiếm (giữ lại 'pnix').
+conf.TAGS|Nhãn phân loại và tìm kiếm (dùng tag trong taxonomy.toml, vd pkg dev cli).
 conf.ARCH|Kiến trúc gói (metapackage không chứa binary).
 conf.LICENSE|Mã license SPDX cho metadata của metapackage.
 conf.MAINTAINER|Thông tin người duy trì gói.

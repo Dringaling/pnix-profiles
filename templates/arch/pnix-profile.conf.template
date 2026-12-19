@@ -19,7 +19,7 @@ DEPS="
   # Libraries / runtimes
   # python
 "
-TAGS="pnix metapackage"
+TAGS="pkg"
 
 # Architecture used by the generated PKGBUILD.
 ARCH="any"

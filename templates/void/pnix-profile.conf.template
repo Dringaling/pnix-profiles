@@ -23,8 +23,8 @@ Describe what this profile installs and configures.
 Mô tả ngắn gọn các gói và cấu hình mà profile này cài đặt.
 "
 
-# Search and classification tags (keep 'pnix').
-TAGS="pnix"
+# Search and classification tags (use tags from taxonomy.toml, e.g. pkg dev cli).
+TAGS="pkg"
 
 # Target architecture (metapackages ship no binaries; keep 'noarch').
 ARCH="noarch"

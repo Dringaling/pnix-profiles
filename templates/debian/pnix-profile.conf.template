@@ -19,7 +19,7 @@ DEPS="
   # Libraries / runtimes
   # python3
 "
-TAGS="pnix metapackage"
+TAGS="pkg"
 
 # Architecture used by the generated Debian control file.
 ARCH="all"
