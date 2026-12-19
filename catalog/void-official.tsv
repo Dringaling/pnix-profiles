@@ -1,43 +1,43 @@
 pkg	desc	repo_id	tags	repo_url	long_desc
-libreoffice	Productivity suite compatible with Microsoft Office	void	office,doc		Full-featured open-source office suite including Writer, Calc, Impress, and Draw.
+libreoffice	Productivity suite compatible with Microsoft Office	void	office,doc,gui		Full-featured open-source office suite including Writer, Calc, Impress, and Draw.
 fcitx5-unikey	Unikey Vietnamese input method engine for Fcitx5	void	input,vi		Provides Telex, VNI, and VIQR Vietnamese typing methods under Fcitx5.
-zathura	Lightweight keyboard-driven PDF viewer	void	pdf,viewer		
+zathura	Lightweight keyboard-driven PDF viewer	void	pdf,viewer,gui		
 zathura-pdf-mupdf	MuPDF plugin for Zathura PDF viewer	void	pdf,viewer		
-okular	KDE universal document and PDF viewer	void	pdf,viewer		
-evince	GNOME document and PDF viewer	void	pdf,viewer		
-foliate	Simple and modern GTK eBook reader	void	ebook,viewer		
-calibre	E-book library management and reader	void	ebook,viewer		
-firefox	Mozilla Firefox web browser	void	browser,web		
-chromium	Open-source Chromium web browser	void	browser,web		
-mpv	Lightweight command-line media player	void	media,audio,video		
-vlc	Cross-platform multimedia player	void	media,video,audio		
-ffmpeg	Complete cross-platform multimedia processing suite	void	media,video,audio		
-telegram-desktop	Official Telegram Desktop messaging app	void	chat,network		
-discord	Voice, video, and text chat client	void	chat,network		
-thunderbird	Mozilla Thunderbird email client	void	email,network		
-gimp	GNU Image Manipulation Program	void	image,graphics		
-inkscape	Professional vector graphics editor	void	graphics,svg		
-keepassxc	Cross-platform password manager	void	password,security		
-qbittorrent	Feature-rich BitTorrent client	void	qbittorrent,network		
-transmission-gtk	Lightweight GTK BitTorrent client	void	network		
-filezilla	Cross-platform FTP and SFTP client	void	network		
-virt-manager	Desktop user interface for managing virtual machines	void	vm,virtualization		
-qemu	Generic machine emulator and virtualizer	void	vm,virtualization		
-docker	Container runtime platform	void	docker,container		
-podman	Daemonless rootless container engine	void	container		
-code-oss	Open-source build of Visual Studio Code	void	dev,editor		
-neovim	Hyperextensible Vim-based text editor	void	dev,editor		
-micro	Modern and intuitive terminal-based text editor	void	dev,editor		
-zsh	Z shell interactive command interpreter	void	shell,terminal		
-fish	Smart and user-friendly command-line shell	void	shell,terminal		
-tmux	Terminal multiplexer	void	tmux,terminal		
-htop	Interactive process viewer	void	monitor,system		
-btop	Resource monitor with modern TUI	void	monitor,system		
-timeshift	System restore and snapshot utility	void	backup,system		
-syncthing	Continuous peer-to-peer file synchronization	void	sync,network		
-font-awesome	Icon font and CSS toolkit	void	fonts,theme		
-papirus-icon-theme	Free and open-source SVG icon theme	void	theme,icon		
-libreoffice-i18n-vi	Vietnamese language pack for LibreOffice	void	office,doc,vi		
-sioyek	PDF viewer designed for reading research papers and technical books	void	pdf,viewer		
-flameshot	Powerful yet simple to use screenshot software	void	utility,screenshot		
-grim	Wayland screenshot utility	void	utility,screenshot		
+okular	KDE universal document and PDF viewer	void	pdf,viewer,gui		
+evince	GNOME document and PDF viewer	void	pdf,viewer,gui		
+foliate	Simple and modern GTK eBook reader	void	ebook,viewer,gui		
+calibre	E-book library management and reader	void	ebook,viewer,gui		
+firefox	Mozilla Firefox web browser	void	browser,web,gui		
+chromium	Open-source Chromium web browser	void	browser,web,gui		
+mpv	Lightweight command-line media player	void	video,audio,player,cli		
+vlc	Cross-platform multimedia player	void	video,audio,player,gui		
+ffmpeg	Complete cross-platform multimedia processing suite	void	video,audio,codec,cli		
+telegram-desktop	Official Telegram Desktop messaging app	void	chat,net,gui		
+discord	Voice, video, and text chat client	void	chat,net,gui		
+thunderbird	Mozilla Thunderbird email client	void	mail,net,gui		
+gimp	GNU Image Manipulation Program	void	image,editor,gui		
+inkscape	Professional vector graphics editor	void	vector,editor,gui		
+keepassxc	Cross-platform password manager	void	password,security,gui		
+qbittorrent	Feature-rich BitTorrent client	void	download,net,gui		
+transmission-gtk	Lightweight GTK BitTorrent client	void	download,net,gui		
+filezilla	Cross-platform FTP and SFTP client	void	net,gui		
+virt-manager	Desktop user interface for managing virtual machines	void	vm,gui		
+qemu	Generic machine emulator and virtualizer	void	vm,cli		
+docker	Container runtime platform	void	container,cli,daemon		
+podman	Daemonless rootless container engine	void	container,cli		
+code-oss	Open-source build of Visual Studio Code	void	dev,editor,gui		
+neovim	Hyperextensible Vim-based text editor	void	dev,editor,tui		
+micro	Modern and intuitive terminal-based text editor	void	dev,editor,tui		
+zsh	Z shell interactive command interpreter	void	shell,cli		
+fish	Smart and user-friendly command-line shell	void	shell,cli		
+tmux	Terminal multiplexer	void	term,tui		
+htop	Interactive process viewer	void	monitor,sys,tui		
+btop	Resource monitor with modern TUI	void	monitor,sys,tui		
+timeshift	System restore and snapshot utility	void	backup,sys,gui		
+syncthing	Continuous peer-to-peer file synchronization	void	sync,net,daemon		
+font-awesome	Icon font and CSS toolkit	void	font,icon		
+papirus-icon-theme	Free and open-source SVG icon theme	void	icon,theme		
+libreoffice-i18n-vi	Vietnamese language pack for LibreOffice	void	office,doc,i18n,vi		
+sioyek	PDF viewer designed for reading research papers and technical books	void	pdf,viewer,gui		
+flameshot	Powerful yet simple to use screenshot software	void	screenshot,gui		
+grim	Wayland screenshot utility	void	screenshot,cli,wayland		

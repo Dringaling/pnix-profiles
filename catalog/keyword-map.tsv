@@ -2,38 +2,126 @@ phrase	expand
 go tieng viet	#input,ime,fcitx5,ibus + #vi,vietnamese
 unikey	fcitx5-unikey,fcitx5-lotus,fcitx5-ngosen,#input + #vi,vietnamese
 ime	#input,ime,fcitx5,ibus
+tieng viet	#vi,vietnamese
 soan thao	#office,#doc,libreoffice,onlyoffice,wps,writer
 van phong	#office,#doc,libreoffice,onlyoffice,wps
+van ban	#doc,#office,document,writer
 word	#office,#doc,word,writer,libreoffice,onlyoffice,wps
 excel	#office,#doc,excel,calc,libreoffice,onlyoffice,wps
 wps office	wps-office,wps,#office
-van ban	#doc,#office,document,writer
-doc pdf	#pdf,pdf,viewer,zathura,okular,evince,sioyek
-doc sach	#ebook,ebook,epub,foliate,calibre
-trinh duyet	#browser,#web,browser,firefox,chromium,brave,librewolf
-nghe nhac	#audio,#media,music,audio,mpv,vlc
-xem phim	#video,#media,video,player,vlc,mpv
-chinh sua video	#video,#media,video,ffmpeg
-nhan tin	#chat,chat,telegram,discord
-thu	#email,email,mail,thunderbird
-chinh sua anh	#image,#graphics,image,gimp
-anh	#image,#graphics,image,gimp
-ve vector	#svg,#graphics,vector,svg,inkscape
-ghi chu	#notes,notes,markdown,obsidian
-quan ly mat khau	#password,#security,password,keepassxc
-tai xuong	#network,download,torrent,qbittorrent,transmission
-may ao	#vm,#virtualization,virtual,vm,qemu,virt-manager,virtualbox
-lap trinh	#dev,#editor,dev,editor,code,neovim,micro
-giam sat	#monitor,#system,monitor,htop,btop
-sao luu	#backup,#system,backup,timeshift
-dong bo	#sync,sync,syncthing
-phong chu	#fonts,#font,font,fonts,noto
-bieu tuong	#icon,#theme,icon,papirus
-chup man hinh	#screenshot,screenshot,flameshot,grim
-mang	#network,network
-nen	#archive,#compression,archive,zip,rar,7z,tar
-thu muc gan day	#recent,recent,bookmarks
-sao chep anh	#clipboard,#image,clipboard,image
+bang tinh	#office,spreadsheet,calc,excel,gnumeric,libreoffice
+trinh chieu	#office,presentation,impress,powerpoint,libreoffice
 bureau	#office,office
 buro	#office,office
 oficina	#office,office
+doc pdf	#pdf + #viewer,zathura,okular,evince,sioyek,mupdf
+xem pdf	#pdf + #viewer,zathura,okular,evince,sioyek,mupdf
+sua pdf	#pdf + edit,merge,split,pdftk,qpdf,pdfarranger,xournalpp
+doc sach	#ebook + #viewer,epub,foliate,calibre
+ghi chu	#note,#knowledge,markdown,obsidian,logseq,cherrytree
+tri thuc	#knowledge,#note,wiki,obsidian,logseq,zim,kiwix
+lich lam viec	#pim,calendar,todo,task,calcurse
+tai chinh	#finance,accounting,budget,ledger,gnucash
+hoc tap	#edu,anki,flashcard,dictionary,goldendict
+khoa hoc	#science,#edu,octave,gnuplot
+trinh duyet	#browser,firefox,chromium,brave,librewolf
+nhan tin	#chat,telegram,discord,signal,element
+hop truc tuyen	#chat,zoom,jitsi,meet
+gui thu	#mail,thunderbird,neomutt,aerc
+thu dien tu	#mail,thunderbird,neomutt,aerc
+doc tin tuc	#feed,rss,atom,newsboat,liferea
+tai xuong	#download,torrent,yt-dlp,aria2,qbittorrent,transmission
+dieu khien xa	#remote,ssh,vnc,rdp,remmina,rustdesk
+mang ao	#vpn,wireguard,tailscale,openvpn
+bao mat	#security,#privacy,firewall,sandbox,ufw,firejail
+an danh	#privacy,#proxy,tor,librewolf,i2p,mat2
+mat khau	#password,keepassxc,bitwarden,pass
+quan ly mat khau	#password,#security,keepassxc,bitwarden,pass
+ma hoa	#crypto,gpg,openssl,age,veracrypt
+nghe nhac	#audio + #player,music,mpv,vlc,audacious,cmus
+chinh sua nhac	#audio + #editor,audacity,ardour,lmms,mix
+xem phim	#video + #player,mpv,vlc,celluloid,smplayer
+chinh sua video	#video + #editor,kdenlive,shotcut,olive,ffmpeg
+quay man hinh	#record,obs,screencast,wf-recorder,simplescreenrecorder
+chup man hinh	#screenshot,flameshot,grim,scrot,spectacle
+xem anh	#image + #viewer,imv,feh,ristretto,loupe,gwenview
+chinh sua anh	#image + #editor,gimp,krita,darktable,rawtherapee
+ve vector	#vector,svg,inkscape
+do hoa 3d	#3d,blender,freecad,openscad,kicad
+do hoa	#image,#vector,#3d,graphic
+nhan dien chu	#ocr,tesseract
+am thanh	#audio,pipewire,pulseaudio,alsa
+choi game	#game,steam,lutris,retroarch
+tro choi	#game,steam,lutris,retroarch
+mang	#net,network
+he thong	#sys,system
+may ao	#vm,virtual,qemu,virt-manager,virtualbox
+chay windows	#compat,#vm,wine,bottles,proton,qemu
+sao luu	#backup,rsync,borg,restic,timeshift
+dong bo	#sync,syncthing,rclone
+giam sat	#monitor,htop,btop,nvtop,iotop
+o cung	#disk,partition,gparted,smart,mount,ncdu
+phan vung	#disk,gparted,parted,fdisk,cfdisk
+in an	#print,cups,scanner,simple-scan
+may in	#print,cups,hplip
+bluetooth	#hw,bluetooth,bluez,blueman
+thu muc	#file,thunar,nemo,dolphin,pcmanfm,yazi,ranger
+quan ly file	#file,thunar,nemo,dolphin,yazi,ranger
+thu muc gan day	#file,recent,bookmarks
+nen file	#archive,zip,rar,7z,tar,zstd,engrampa
+giai nen	#archive,unzip,unrar,7z,tar,engrampa
+hinh nen	#theme,wallpaper,nitrogen,swww,feh
+giao dien	#wm,#theme,xfce,kde,gnome,hyprland
+bieu tuong	#icon,papirus,breeze-icons
+phong chu	#font,noto,nerd,dejavu
+sao chep anh	#clipboard + #image
+bo nho tam	#clipboard,xclip,xsel,wl-clipboard,copyq
+lap trinh	#editor,#lsp,#vcs,development,neovim,code-oss
+ide	#editor,ide,code-oss,geany
+co so du lieu	#db,sql,sqlite,postgres,mysql,redis
+csdl	#db,sql,sqlite,postgres,mysql,redis
+du lieu	#db,sql,sqlite,postgres,mysql,redis
+tri tue nhan tao	#ai,llm,ollama,llama
+network	#net,network
+system	#sys,system
+terminal	#term,terminal
+email	#mail,email
+gaming	#game,#compat,gaming
+virtualization	#vm,virtual
+compression	#archive,compress
+vietnamese	#vi,vietnam
+database	#db,database
+hardware	#hw,hardware
+development	#dev,development
+document	#doc,document
+graphics	#image,#vector,#3d,graphic
+svg	#vector,svg
+windows	#compat,#vm,windows,wine,bottles
+notes	#note,#knowledge,note
+fonts	#font,font
+themes	#theme,theme
+files	#file,file
+icons	#icon,icon
+games	#game,game
+editors	#editor,editor
+browsers	#browser,browser
+terminals	#term,terminal
+shells	#shell,shell
+drivers	#driver,driver
+servers	#server,server
+backups	#backup,backup
+databases	#db,database
+documents	#doc,document
+images	#image,image
+videos	#video,video
+players	#player,player
+viewers	#viewer,viewer
+passwords	#password,password
+containers	#container,container
+languages	#lang,language
+disks	#disk,disk
+packages	#pkg,package
+proxies	#proxy,proxy
+ebooks	#ebook,ebook
+codecs	#codec,codec
+monitors	#monitor,monitor
