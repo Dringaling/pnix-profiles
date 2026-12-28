@@ -31,7 +31,7 @@ Bonzomatic	void	Live shader coding tool		dev,image,gui,cli
 Brainfunk	void	Brainfuck optimizing interpreter and compiler	For experimenting with extremely basic programming concepts.	lang,cli,dev		
 CImg	void	Open-source C++ toolkit for image processing		image,dev,toolkit,cli		
 CKAN	void	Find, install, and manage mods for Kerbal Space Program		game,file,cli,sys		
-CLion	void	Smart cross-platform IDE for C and C++		editor,dev,gui,lsp		
+CLion	void-src	Smart cross-platform IDE for C and C++		editor,dev,gui,lsp		
 CPU-X	void	Free software that gathers information on CPU, motherboard and more		sys,monitor,cli,hw		
 CUnit	void	Unit Testing Framework for C		dev,build,cli		
 Carla	void	Audio plugin host		audio,media,toolkit		
@@ -56,7 +56,7 @@ Criterion	void	Cross-platform C and C++ unit testing framework for the 21st cent
 CubicSDR	void	Cross-Platform Software-Defined Radio (SDR) Application		hw,driver,sys,cli,gui		
 DSView	void	GUI for various instruments from DreamSourceLab, based on sigrok		hw,viewer,gui,sys		
 DarkRadiant	void	Map editor for The Dark Mod and other idTech4/Doom3-based games		dev,image,toolkit,cli		
-DataGrip	void	Cross-Platform IDE for Databases & SQL by JetBrains		db,editor,gui,lsp,dev		
+DataGrip	void-src	Cross-Platform IDE for Databases & SQL by JetBrains		db,editor,gui,lsp,dev		
 DirectX-Headers	void	Official open-source DirectX headers		devel,driver,kernel,dev		
 DirectXShaderCompiler	void	DirectX Shader Compiler based on LLVM/Clang		dev,build,kernel		
 DisplayCAL	void	Display Calibration and Characterization		science,gui,cli		
@@ -80,14 +80,14 @@ GPaste	void	Clipboard management system	Terminal-based clipboard manager for bet
 GTK-NoCSD	void	LD_PRELOAD library to disable CSD in GTK3/4 apps		toolkit		
 Gauche	void	Practical Scheme R7RS implementation	A programming language interpreter.	lang,cli		
 Ghidrathon	void	Ghidra extension for Python3 support		dev,lang,cli		
-GoLand	void	Cross-platform IDE built specially for Go developers		editor,lang,gui		
+GoLand	void-src	Cross-platform IDE built specially for Go developers		editor,lang,gui		
 Gokapi	void	Lightweight, self-hosted Firefox Send alternative		server,net,cli,sys		
 Grammalecte	void	Checks your french writing		text,gui,edu,cli		
 GraphicsMagick	void	GraphicsMagick Image Processing System		image,media,cli,toolkit,dev		
 Ice	void	Internet Communications Engine (Ice)		driver,hw,net		
 ImageMagick	void	Create, edit, compose, or convert bitmap images		image,cli,dev,toolkit		
 ImapGoose	void	Keep local Maildir directories synchronised with an IMAP server		mail,daemon,sys,net		
-JAI	void	Java Advanced Imaging Library - binary version		image,ai,dev,toolkit		
+JAI	void-src	Java Advanced Imaging Library - binary version		image,ai,dev,toolkit		
 KDSingleApplication	void	KDAB's helper class for single-instance policy applications		dev,toolkit,sys		
 KDSoap	void	Qt-based client-side and server-side SOAP component		dev,toolkit,server		
 Komikku	void	Online/offline manga reader for GNOME		viewer,media,gui,desktop		
@@ -152,7 +152,7 @@ PAmix	void	Ncurses/Curses Pulseaudio mixer in C++ similar to Pavucontrol	Termina
 PackageKit	void	D-BUS abstraction layer to package management API		sys,daemon,cli,pkg		
 PerWindowLayout	void	Per window keyboard layout under X11		x11,sys,input,cli		
 PhotoCollage	void	Graphical tool to make photo collage posters		image,gui,toolkit,cli		
-PhpStorm	void	Lightning-smart PHP IDE		editor,lang,lsp,gui,dev		
+PhpStorm	void-src	Lightning-smart PHP IDE		editor,lang,lsp,gui,dev		
 PikoPixel.app	void	GNUstep application for drawing/editing pixel-art		image,gui,editor,toolkit		
 PopCorn	void	Package statistics system		sys,cli,dev		
 PopCorn-Server	void	Package statistics system - Server		server,sys,daemon,net,dev		
@@ -169,10 +169,10 @@ Quaternion	void	Qt-based IM client for the Matrix protocol		chat,gui,toolkit,rem
 R	void	System for statistical computation and graphics		lang,science,cli,tui		
 ROCm-SMI	void	ROCm System Management Interface	CLI tool for monitoring GPU status and controlling resources in ROCm environments.	hw,sys,monitor,cli		
 RcloneBrowser	void	Simple, cross-platform GUI for rclone	Manages and synchronizes data on cloud storage services via Rclone.	file,gui,sync,cli		
-ReDoomEd.app	void	GNUstep-based port of id Software’s Doom map editor for NeXTSTEP		game,editor,dev,gui		
+ReDoomEd.app	void-src	GNUstep-based port of id Software’s Doom map editor for NeXTSTEP		game,editor,dev,gui		
 ReGreet	void	Clean and customizable greeter for greetd		sys,daemon,desktop,cli		
 ReText	void	Simple editor for Markdown and reStructuredText		doc,editor,text,gui		
-RubyMine	void	Most intelligent Ruby and Rails IDE		editor,lang,dev,lsp,gui		
+RubyMine	void-src	Most intelligent Ruby and Rails IDE		editor,lang,dev,lsp,gui		
 RyzenAdj	void	Adjust power management settings for mobile Ryzen Processors		hw,sys,monitor,cli		
 SDL2	void	Simple DirectMedia Layer (version 2)		toolkit,media,dev,driver,cli		
 SDL2-devel	void	Simple DirectMedia Layer (version 2) - development files	Required only for compilation; typically not needed by end-users.	media,toolkit,devel,dev,game		
@@ -241,7 +241,7 @@ TwitchNotifier	void	Daemon that notifies you about your followed channels on Twi
 UEFITool	void	UEFI firmware image viewer and editor	Used for deep analysis of system firmware components.	hw,sys,viewer,dev		
 UxPlay	void	AirPlay Unix mirroring server		net,server,sys,cli		
 VVVVVV	void	Platformer exploring what if you reversed gravity instead of jumping? - Make and Play edition		game,gui,player,media,dev		
-VeraCrypt	void	Disk encryption with strong security based on TrueCrypt		security,disk,cli,sys		
+VeraCrypt	void-src	Disk encryption with strong security based on TrueCrypt		security,disk,cli,sys		
 VirtualGL	void	Run remote OpenGL applications with full acceleration		driver,hw,vm,sys		
 Vulkan-Headers	void	Vulkan header files	Required when compiling applications that use Vulkan graphics.	devel,driver,kernel		
 Vulkan-Tools	void	Official Vulkan tools and utilities		hw,dev,cli,sys		
@@ -249,7 +249,7 @@ Vulkan-Utility-Libraries	void	Khronos official Vulkan utility libraries	Helps so
 Vulkan-ValidationLayers	void	Khronos official Vulkan validation layers	Crucial for debugging and finding incorrect Vulkan API usage errors.	dev,hw,sys,toolkit		
 VulkanMemoryAllocator	void	Vulkan memory allocation library		dev,toolkit,hw,sys		
 Waybar	void	Polybar-like Wayland Bar for Sway and Wlroots based compositors		wm,term,gui,toolkit,sys		
-WebStorm	void	Smartest JavaScript IDE		editor,lsp,dev,gui		
+WebStorm	void-src	Smartest JavaScript IDE		editor,lsp,dev,gui		
 WindowMaker	void	X11 window manager with a NEXTSTEP look and feel		wm,x11,gui,sys		
 WiringPi	void	GPIO Interface library for the Raspberry Pi		hw,dev,sys,cli		
 WiringPi-gpio	void	GPIO Interface library for the Raspberry Pi - gpio tool	Used only when direct hardware interaction is required.	hw,driver,dev,cli		
@@ -381,7 +381,7 @@ amsynth	void	Analogue Modeling SYNTHesizer		audio,player,gui,media,tui
 amtk	void	Actions, Menus and Toolbars Kit for GTK+ applications		toolkit,gui,dev,desktop		
 an	void	Very fast anagram generator		text,cli,sys		
 android-file-transfer-linux	void	Android File Transfer for Linux		file,hw,compat,gui,sys		
-android-studio	void	Official Android IDE		editor,dev,gui,toolkit,lsp		
+android-studio	void-src	Official Android IDE		editor,dev,gui,toolkit,lsp		
 android-tools	void	Android platform tools (adb and fastboot)		hw,sys,cli,driver		
 android-udev-rules	void	Android udev rules list aimed to be the most comprehensive on the net		sys,hw,kernel		
 angband	void	Free, single-player dungeon exploration game		game,gui,tui,cli		
@@ -399,7 +399,7 @@ antimicrox	void	Map keyboard buttons and mouse controls to a gamepad	Customizes 
 antiword	void	Converts the binary files from Word to plain text and to PostScript		doc,cli,file		
 antlr3-bin	void	Parser generator for C++, C#, Java, and Python	Tool used in software development processes.	dev,lang,build,cli		
 anubis	void	Weighs the soul of requests using proof-of-work to stop crawlers	CLI tool designed for server security/protection.	sys,server,cli,net		
-anydesk	void	Fast remote desktop application		remote,gui,sys		
+anydesk	void-src	Fast remote desktop application		remote,gui,sys		
 aoeui	void	Lightweight UNIX-friendly text editor		editor,cli,text,gui		
 apache	void	Apache http server		web,server,daemon,sys		
 apache-ant	void	Java library and command-line tool that help building software		build,dev,cli,lang		
@@ -450,7 +450,7 @@ ardor	void	Client for the Ardor Platform		audio,media,gui,record,codec
 ardour	void	Professional-grade digital audio workstation		audio,media,gui,player,record		
 arduino	void	IDE for the arduino open-source electronics prototyping platform		dev,gui,toolkit,sys		
 arduino-cli	void	Arduino command line interface		cli,dev,sys,toolkit		
-arena	void	Free GUI for chess		game,gui,viewer,desktop		
+arena	void-src	Free GUI for chess		game,gui,viewer,desktop		
 argon2	void	Password hashing function		crypto,security,cli,sys		
 argp-standalone	void	Implementation of ARGP		dev,cli,sys		
 argtable	void	ANSI C command line parser	Defines program command-line syntax within source code (CLI parsing).	cli,dev,sys		
@@ -588,8 +588,8 @@ ayatana-ido	void	Ayatana Indicator Display Objects		desktop,sys,toolkit,gui
 azote	void	Wallpaper & color manager for Sway, i3 and other WMs	Best support for wlroots compositors; does not support GNOME.	wm,theme,gui,desktop,sys		
 azpainter	void	Painting software for illustrations and image editing		image,gui,vector,editor,3d		
 b3sum	void	Compute BLAKE3 message digests	Useful for verifying data integrity using the BLAKE3 algorithm.	cli,crypto,sys,dev		
-b43-firmware	void	Firmware for Broadcom B43 wireless (latest release)	Required for drivers to work with older Broadcom hardware.	driver,hw,kernel,sys		
-b43-firmware-classic	void	Firmware for Broadcom B43 wireless (trusted release)		driver,hw,kernel,sys		
+b43-firmware	void-src	Firmware for Broadcom B43 wireless (latest release)	Required for drivers to work with older Broadcom hardware.	driver,hw,kernel,sys		
+b43-firmware-classic	void-src	Firmware for Broadcom B43 wireless (trusted release)		driver,hw,kernel,sys		
 b43-fwcutter	void	Firmware extraction tool for Broadcom wireless driver	Use via command line to extract necessary firmware files	driver,hw,cli,sys		
 bCNC	void	GRBL CNC command sender, autoleveler and g-code editor	Tool for controlling CNC machines through the terminal	cli,dev,sys,tui		
 babashka	void	Native, fast starting Clojure interpreter for scripting	Used to run scripts written in Clojure language	lang,cli,dev,shell		
@@ -717,7 +717,7 @@ bitlbee-facebook	void	Facebook protocol plugin for BitlBee		chat,net,daemon
 bitlbee-mastodon	void	Mastodon plugin for BitlBee		chat,server,daemon,net		
 bitlbee-steam	void	Steam protocol plugin for BitlBee		game,server,daemon,net		
 bitmap	void	Bitmap editor and converter utilities for X		image,gui,cli,toolkit		
-bitwig-studio	void	DAW for recording, production, mixing, and live sets		audio,media,gui,player,record		
+bitwig-studio	void-src	DAW for recording, production, mixing, and live sets		audio,media,gui,player,record		
 bitwise	void	Terminal based bit manipulator in ncurses	Terminal application with a Text User Interface (TUI).	text,tui,cli,sys		
 bk	void	BitKeeper Distributed Source Control System		vcs,dev,cli,build		
 bkt	void	Subprocess caching utility		sys,cli,dev		
@@ -1474,8 +1474,8 @@ diod	void	I/O forwarding server for 9P		sys,daemon,net
 direnv	void	Environment switcher for the shell	Manages environment variables per project directory.	shell,cli,dev,sys		
 direwolf	void	AX.25 packet modem/TNC and APRS encoder/decoder		net,sys,daemon,cli		
 dirstalk	void	Multi threaded application designed to brute force paths on web servers		web,cli,net,dev		
-discord	void	Voice, video, and text chat client		chat,net,gui,desktop,cli		
-discord-ptb	void	Chat and VoIP application (preview version)		chat,gui,desktop,cli		
+discord	void-src	Voice, video, and text chat client		chat,net,gui,desktop,cli		
+discord-ptb	void-src	Chat and VoIP application (preview version)		chat,gui,desktop,cli		
 discount	void	C implementation of John Gruber's Markdown		doc,text,cli,viewer		
 discount-devel	void	C implementation of John Gruber's Markdown - development files	Needed only when compiling or extending the software.	text,devel,dev,doc,cli		
 discover	void	KDE resources management flatpak, plasma plugins		desktop,gui,sys,toolkit,daemon		
@@ -1582,7 +1582,7 @@ drbd-utils	void	Distributed replicated storage		disk,sys,backup,cli
 dreamchess	void	3D, OpenGL chess game with a moderately strong chess engine		game,gui,3d,desktop		
 drift	void	Terminal screensaver that turns idle time into ambient art	Terminal screensaver/decoration tool.	tui,sys,cli,media		
 drive	void	Google Drive client for the commandline	Used to manage files directly from the terminal.	sync,cli,net,file		
-drivestrike	void	Machine agent for DriveStrike Fleet Management	Runs as a background daemon related to system security.	sys,daemon,security		
+drivestrike	void-src	Machine agent for DriveStrike Fleet Management	Runs as a background daemon related to system security.	sys,daemon,security		
 drm_info	void	Small utility to dump info about DRM devices	Command-line tool for checking hardware and licensing.	hw,cli,sys		
 droidcam	void	Tool for using your android device as a wireless/usb webcam	Allows using a phone as a live camera.	video,hw,net		
 droidcam-obs-plugin	void	DroidCam OBS Source	Necessary to use an Android webcam in OBS.	video,media,record,audio,gui		
@@ -1751,7 +1751,7 @@ epdfview	void	Lightweight PDF viewer using Poppler and GTK+		pdf,viewer,toolkit,
 eperiodique	void	Simple periodic table of elements viewer		science,gui,desktop,viewer		
 epiphany	void	Intuitive GNOME web browser		browser,web,gui,desktop		
 epson-inkjet-printer-escpr	void	Epson Inkjet Printer Driver (ESC/P-R)		driver,print,hw,sys		
-epson-inkjet-printer-escpr2	void	Epson Inkjet Printer Driver 2 (ESC/P-R) for Linux		driver,print,hw,sys		
+epson-inkjet-printer-escpr2	void-src	Epson Inkjet Printer Driver 2 (ESC/P-R) for Linux		driver,print,hw,sys		
 epub2txt	void	CLI utility for extracting text from EPUB documents	Runs only on the terminal; useful for raw content extraction.	ebook,text,cli,file		
 epy	void	CLI ebook reader	Supports viewing ebooks directly in the terminal.	ebook,viewer,cli,gui		
 eqonomize	void	Personal accounting software, with focus on efficiency and ease of use		finance,office,gui,cli		
@@ -2250,7 +2250,7 @@ font-fantasque-sans-ttf	void	Handwriting-like programming typeface		font,text,gu
 font-fira-otf	void	Mozilla's new typeface OTF, used in Firefox OS		font,text,gui,desktop		
 font-fira-ttf	void	Mozilla's new typeface OTF, used in Firefox OS		font,i18n,text,gui		
 font-firacode	void	FiraCode: monospaced font with programming ligatures		font,text,cli,dev		
-font-fontin	void	A font designed to be used at small sizes		font,text,gui,desktop		
+font-fontin	void-src	A font designed to be used at small sizes		font,text,gui,desktop		
 font-go-ttf	void	Typeface designed for go source code		font,lang,text,dev		
 font-hack-ttf	void	Typeface designed for source code		font,text,cli,editor		
 font-hanazono	void	Hanazono is a free kanji font		font,i18n,text,gui		
@@ -2310,7 +2310,7 @@ font-sony-misc	void	Standard X11 sony PCF fonts		font,x11,text,gui,desktop
 font-source-sans-3	void	Sans serif font family for user interface environments		font,i18n,text,gui		
 font-spleen	void	Monospaced bitmap fonts		font,text,cli,tui,gui		
 font-sun-misc	void	X.Org Sun fonts		font,x11,text,gui,desktop		
-font-symbola	void	Font with many Symbol/Emoji blocks of The Unicode Standard		font,text,icon,gui,desktop		
+font-symbola	void-src	Font with many Symbol/Emoji blocks of The Unicode Standard		font,text,icon,gui,desktop		
 font-tamsyn	void	Monospaced programming font for the console and X11		font,text,cli,tui,gui		
 font-tamzen	void	Monospaced bitmap font based on Tamsyn		font,text,cli,tui,gui		
 font-unifont-bdf	void	GNU Unifont Glyphs		font,text,gui,desktop		
@@ -2826,8 +2826,8 @@ gomuks	void	Matrix web-client written in Go		web,chat,lang,server,gui
 gonic	void	Music streaming server / subsonic server API implementation		server,audio,net,lang,daemon		
 goodvibes	void	Light and simple internet radio player		player,audio,gui,media,net		
 google-authenticator-libpam	void	PAM module for two-factor authentication		security,sys,daemon,crypto		
-google-chrome	void	Attempt at creating a safer, faster, and more stable browser		browser,gui,web,desktop		
-google-earth-pro	void	Explore the far reaches of the world		viewer,gui,media,desktop		
+google-chrome	void-src	Attempt at creating a safer, faster, and more stable browser		browser,gui,web,desktop		
+google-earth-pro	void-src	Explore the far reaches of the world		viewer,gui,media,desktop		
 google-fonts-ttf	void	Google's Collection of Fonts		font,i18n		
 goomwwm	void	Get out of my way, Window Manager!		wm,gui,desktop		
 gopass	void	Slightly more awesome standard unix password manager for teams		password,cli,sys,security		
@@ -3108,7 +3108,7 @@ heimdall	void	Tool suite used to flash firmware onto Samsung Galaxy devices	Prim
 heimdall-frontend	void	Tool suite used to flash firmware onto Samsung Galaxy devices - Qt6 GUI		hw,gui,sys,dev,toolkit		
 heirloom-sh	void	A portable variant of the traditional Unix shell		shell,cli,sys		
 heisenbridge	void	Bouncer-style Matrix IRC bridge		chat,server,net,daemon		
-helden-software	void	Character generator for the Pen&Paper RPG DSA		edu,gui,doc		
+helden-software	void-src	Character generator for the Pen&Paper RPG DSA		edu,gui,doc		
 helix	void	Post-modern modal text editor		editor,lsp,cli,tui		
 hello	void	Friendly greeting program		cli,sys		
 helm	void	Polyphonic synth with lots of modulation		audio,player,media,gui		
@@ -3157,7 +3157,7 @@ hobbits	void	Multi-platform GUI for bit-based analysis, processing and visualiza
 homebank	void	Free personal finance software		finance,gui,office,cli		
 hoogle	void	Haskell API search engine	Used via CLI for lookups/searches.	lang,cli,text,dev		
 hooktftp	void	Hook based tftp server	Runs as a daemon or network service.	server,net,daemon,cli		
-hopper	void	MacOS and Linux Disassembler	A tool for binary analysis used by developers.	dev,cli,viewer,ai		
+hopper	void-src	MacOS and Linux Disassembler	A tool for binary analysis used by developers.	dev,cli,viewer,ai		
 horizon	void	Free EDA package		3d,dev,gui,toolkit		
 horst	void	Lightweight IEEE802.11 wireless LAN analyzer with a text interface	Runs only in the terminal to check Wi-Fi signals.	net,cli,sys,hw		
 hostaliases	void	HOSTALIASES libc independent support		sys,dev,cli		
@@ -3167,7 +3167,7 @@ hostmux	void	Small wrapper for tmux to easily connect to a series of hosts via s
 hotspot	void	Linux perf GUI for performance analysis	Monitors system and CPU usage statistics.	monitor,cli,gui,sys		
 hplip	void	HP Linux Imaging and Printing		print,hw,sys		
 hplip-gui	void	HP Linux Imaging and Printing (GUI utilities)		print,gui,sys,hw		
-hplip-plugin	void	Binary plugin for HPs hplip printer driver library	Auxiliary component often required for printing functionality.	print,driver,daemon,hw		
+hplip-plugin	void-src	Binary plugin for HPs hplip printer driver library	Auxiliary component often required for printing functionality.	print,driver,daemon,hw		
 hsetroot	void	Tool which changes X server wallpapers	Manages the graphical user interface (desktop environment).	theme,gui,sys		
 hsqldb1.8.0	void	HyperSQL Database Engine - v1.8.0		db,server,cli		
 hstr	void	Easily view, navigate, search and manage your command history	Useful for reviewing and re-running previous commands.	tui,shell,cli		
@@ -3357,7 +3357,7 @@ intel-ucode	void	Microcode update files for Intel CPUs	Auto-loaded on boot. Chec
 intel-undervolt	void	Intel CPU undervolting tool	Use carefully; may impact system performance or stability.	hw,sys,cli		
 intel-video-accel	void	Intel Video Acceleration meta-pkg	Required to leverage Intel GPU video acceleration features.	driver,media,hw,sys		
 intellij-idea-community-edition	void	Java integrated development environment by JetBrains		editor,gui,dev,lsp		
-intellij-idea-ultimate-edition	void	Java integrated development environment by JetBrains		editor,gui,dev,lsp		
+intellij-idea-ultimate-edition	void-src	Java integrated development environment by JetBrains		editor,gui,dev,lsp		
 interbench	void	Emulates and measures CPU scheduling latency and jitter	Useful for OS researchers and kernel optimization tasks.	sys,cli,monitor,dev		
 interception-tools	void	Small set of utilities for operating on input events of evdev devices		input,dev,cli,sys		
 intermodal	void	User-friendly and featureful command-line BitTorrent metainfo utility	Terminal application providing a Text User Interface (TUI).	download,cli,tui,net		
@@ -3710,7 +3710,7 @@ ki18n-devel	void	KDE Gettext-based UI text internationalization - development	Ne
 kibi	void	Lightweight, configurable text editor	A terminal-based user interface (TUI) text editor.	editor,cli,lang,tui		
 kicad	void	Electronic schematic and PCB design software		3d,gui,vector,dev,cli		
 kicad-library	void	Electronic schematic and PCB design software - all libraries		3d,dev,toolkit,cli,gui		
-kickassembler	void	Combination of 6510 assembler and high level script language		dev,lang,cli		
+kickassembler	void-src	Combination of 6510 assembler and high level script language		dev,lang,cli		
 kickshaw	void	Menu editor for Openbox		sys,wm,gui,toolkit		
 kiconthemes	void	KDE Icon GUI utilities		icon,theme,gui		
 kid3	void	MP3, Ogg/Vorbis and FLAC tag editor		audio,player,media,gui,cli		
@@ -4656,13 +4656,13 @@ mariadb	void	Fast SQL database server, drop-in replacement for MySQL		db,server,
 marisa	void	Matching Algorithm with Recursively Implemented StorAge		dev,lang,cli,text,build		
 markdown-oxide	void	Markdown Language Server for Personal Knowledge Management		lsp,knowledge,dev,cli,text		
 marknote	void	Simple markdown note management app		note,gui,doc,editor,desktop		
-marvin	void	Skeletal structure drawing program by ChemAxon		science,gui		
+marvin	void-src	Skeletal structure drawing program by ChemAxon		science,gui		
 masscan	void	TCP port scanner, spews SYN packets asynchronously		net,cli,security,sys		
 massdns	void	High-performance DNS stub resolver for bulk lookups and reconnaissance		net,daemon,sys,cli		
 massif-visualizer	void	Visualizer for Valgrind Massif data files		dev,viewer,gui,sys,cli		
 massren	void	Massive renamer from command line	Terminal-only tool for file management tasks.	cli,file,text,dev		
-master-pdf-editor	void	Multifunctional PDF Editor		pdf,gui,office,cli		
-masterpassword-cli	void	CLI version of Master Password	A TUI tool best used in the terminal.	password,cli,security,tui		
+master-pdf-editor	void-src	Multifunctional PDF Editor		pdf,gui,office,cli		
+masterpassword-cli	void-src	CLI version of Master Password	A TUI tool best used in the terminal.	password,cli,security,tui		
 mat2	void	Metadata removal tool	Command-line utility for privacy protection.	privacy,text,cli		
 matcha	void	Idle Inhibitor for Yambar (Wayland)	Runs as a background daemon in Wayland environments.	wm,wayland,sys,daemon		
 mate	void	MATE meta-package for Void Linux		desktop,gui,toolkit,sys		
@@ -4980,7 +4980,7 @@ msp430-toolchain	void	Toolchain for the TI MSP430 microprocessor		dev,lang,build
 mspdebug	void	Debugger for MSP430 MCUs		dev,hw,cli,tui		
 msr-tools	void	Model-Specific Register (MSR) Tools		dev,sys,cli,kernel		
 msrc_base	void	The pundits tool-chain from the NPC Guild (xapply etc.)		dev,cli		
-msttcorefonts	void	Microsoft Typography Project - corefonts		font,i18n		
+msttcorefonts	void-src	Microsoft Typography Project - corefonts		font,i18n		
 mt-st	void	Linux SCSI tape driver aware magnetic tape control (aka mt)		sys,driver,cli		
 mtail	void	Extract monitoring data from logs for metrics collection		text,ai,cli		
 mtd-utils	void	Memory Technology Device Utilities		hw,sys,cli,kernel		
@@ -5560,7 +5560,7 @@ parole	void	Modern simple media player		video,player,media,gui,audio,cli
 parpd	void	RFC 1027 compliant Proxy ARP Daemon		sys,net,daemon,cli		
 parprouted	void	Daemon for transparent IP (Layer 3) proxy ARP bridging		sys,net,daemon,cli		
 parrot	void	Virtual machine designed for dynamic languages		vm,dev,lang,sys		
-parsec	void	Low latency proprietary game streaming application		game,remote,gui,net		
+parsec	void-src	Low latency proprietary game streaming application		game,remote,gui,net		
 partclone	void	File system clone and restore utilities		disk,backup,cli,file		
 parted	void	GNU Parted disk partition resizing program		disk,sys,cli,file		
 partfs	void	FUSE-based file system for accessing partitions on a disk		disk,sys,file,cli		
@@ -6845,7 +6845,7 @@ sklogw	void	A simple cache for dns query		net,sys,daemon,cli
 skopeo	void	Utility for operations on container images and image repositories		container,cli,dev,sys		
 skroll	void	Scroll text to stdout		cli,text,tui		
 sl	void	Correct you if you type (sl) by mistake		shell,cli,sys		
-slack-desktop	void	Messaging app for teams		chat,gui,remote		
+slack-desktop	void-src	Messaging app for teams		chat,gui,remote		
 slack-term	void	Slack client for your terminal		chat,term,cli,gui		
 slang-devel	void	S-Lang programming library - development files		lang,devel,dev,toolkit,build		
 slcp	void	Simple shell prompt written in C		shell,tui,sys,cli		
@@ -6976,7 +6976,7 @@ splint	void	Secure Programming Lint		dev,lsp,cli,security
 splix	void	CUPS driver for SPL printers (Samsung and several Xerox printers)		driver,print,sys		
 spnavcfg	void	Spacenav interactive configuration GUI		gui,sys,desktop		
 spotatui	void	Fully standalone Spotify client for the terminal		audio,tui,player,cli		
-spotify	void	Proprietary music streaming client		audio,player,gui,media		
+spotify	void-src	Proprietary music streaming client		audio,player,gui,media		
 spotify-adblock	void	Adblocker for Spotify		media,security,cli,privacy		
 spotify-player	void	Command driven spotify player		audio,player,cli,media		
 spotify-qt	void	Lightweight Spotify client using Qt		media,gui,toolkit,player		
@@ -7003,7 +7003,7 @@ squiid	void	Advanced algebraic and RPN calculator		tui,cli,science,dev
 squirrel	void	Squirrel Programming Language		lang,dev,cli		
 srain	void	Modern IRC client written in GTK		chat,gui,term,toolkit		
 sratom-devel	void	Library for serialising LV2 atoms to/from RDF (Turtle syntax) - Development files	Only needed for compiling software; users usually don't install it.	dev,devel,text,db,knowledge		
-srb2	void	3D Sonic fan game based off of Doom Legacy		game,gui,media,cli		
+srb2	void-src	3D Sonic fan game based off of Doom Legacy		game,gui,media,cli		
 sres	void	Print the current screen resolution on stdout		sys,cli,monitor		
 srm	void	A secure replacement for rm(1) that overwrites data before unlinking		sys,security,cli		
 srt	void	Secure, Reliable, Transport		net,server,dev		
@@ -7222,7 +7222,7 @@ taralli	void	Screen edge pointer wrapping for X	Designed to run within an X Wind
 targetcli-fb	void	CLI for configuring the LIO generic SCSI target		sys,net,cli,dev		
 tarlz	void	Archiver with multimember lzip compression		archive,cli,file,sys		
 tarpaulin	void	Code coverage tool for Rust/Cargo projects		dev,lang,cli,build		
-tarsnap	void	An online encrypted backup service (client)		backup,cli,sync,security		
+tarsnap	void-src	An online encrypted backup service (client)		backup,cli,sync,security		
 task	void	Task Warrior command-line todo list manager		pim,tui,cli,sys		
 taskd	void	Server for sharing tasks among different clients, primarily Taskwarrior		pim,server,daemon,sys		
 tasknc	void	Ncurses wrapper for task warrior	Terminal application featuring a Text User Interface (TUI).	pim,tui,cli,sys		
@@ -7244,7 +7244,7 @@ tdb	void	Trivial Database, similar to GDBM but allows simultaneous commits		db,c
 tdrop	void	Turn terminal emulator or any program into dropdown window		term,sys,cli		
 tea	void	Command line tool to interact with Gitea		web,cli,dev,vcs		
 tealdeer	void	Very fast implementation of tldr in Rust		text,cli,tui,dev		
-teamspeak3	void	Popular proprietary voice chat for gaming		chat,audio,gui,game		
+teamspeak3	void-src	Popular proprietary voice chat for gaming		chat,audio,gui,game		
 teckit	void	Text Encoding Conversion toolkit		text,dev,cli,sys		
 tecla	void	Libadwaita keyboard layout viewer for the Gnome Desktop		input,desktop,gui,toolkit		
 tectonic	void	Modernized, complete, self-contained TeX/LaTeX engine		doc,lang,build,cli		
@@ -7723,7 +7723,7 @@ tsocks	void	Transparent SOCKS proxying library		proxy,net,sys,dev
 ttf-bitstream-vera	void	Bitstream Vera fonts		font,i18n,text,gui		
 ttf-opensans	void	Clean and modern sans-serif typeface		font,i18n,text,gui		
 ttf-ubuntu-font-family	void	Ubuntu font family		font,i18n,text,gui		
-ttf-vista-fonts	void	Microsoft Vista and Office 2007 True Type Fonts		font,i18n,text,gui		
+ttf-vista-fonts	void-src	Microsoft Vista and Office 2007 True Type Fonts		font,i18n,text,gui		
 ttfautohint	void	Tools for automated hinting process and finely hand-hinting	Mainly used during font compilation or configuration.	font,sys,cli		
 tty-clock	void	Digital clock in ncurses	A simple TUI application for displaying the time.	tui,sys,cli,term		
 tty-solitaire	void	Play solitaire in your terminal	Operates exclusively within a terminal environment.	tui,game,cli,term		
@@ -7998,8 +7998,8 @@ vmap	void	Vulnerability-Exploit desktop finder		security,dev,gui,cli
 vmdfmt	void	Markdown autoformatter similar to gofmt		text,editor,cli,build		
 vmpk	void	MIDI events generator and receiver		audio,media,dev,gui		
 vmtouch	void	The Virtual Memory Toucher		sys,monitor,cli		
-vmware-horizon-client	void	VMware Horizon virtual desktop client		remote,compat,gui,sys		
-vmware-horizon-client-smartcard	void	VMware Horizon virtual desktop client - pkcs11 support		remote,compat,gui,security		
+vmware-horizon-client	void-src	VMware Horizon virtual desktop client		remote,compat,gui,sys		
+vmware-horizon-client-smartcard	void-src	VMware Horizon virtual desktop client - pkcs11 support		remote,compat,gui,security		
 vndr	void	Stupid vendoring tool	Primarily used during development and building processes.	dev,cli,build		
 vnstat	void	Terminal based network traffic monitor	Displays real-time network traffic statistics.	sys,cli,monitor,net,tui		
 void-artwork	void	Void Linux artwork		theme,icon,desktop,sys		
@@ -8215,7 +8215,7 @@ wpa_supplicant	void	WPA/WPA2/IEEE 802.1X Supplicant		net,sys,driver,security
 wpaperd	void	Modern wallpaper daemon for wayland		daemon,sys,wayland		
 wpebackend-fdo	void	FreeDesktop.org backend for WPE		web,toolkit,sys,dev		
 wpgtk	void	Colorscheme, wallpaper and template manager for *nix		theme,gui,cli		
-wps-office	void	Linux office suite with similar appearance to MS Office		office,gui,doc		
+wps-office	void-src	Linux office suite with similar appearance to MS Office		office,gui,doc		
 wqy-microhei	void	Sans-Serif style high quality CJK outline font		font,i18n		
 wren-cli	void	Small, class-based, concurrent scripting language - CLI	Run using the command line.	lang,cli,sys		
 writerperfect	void	Tools for exporting various file formats to ODF or EPUB		doc,office,gui		
@@ -8523,7 +8523,7 @@ xreader	void	Document viewer capable of displaying formats like PDF and Postscri
 xrectsel	void	Print the geometry of a rectangular screen region		sys,cli,x11		
 xrefresh	void	Refresh all or part of an X screen		cli,sys,x11		
 xrestop	void	Top-like X Server resource usage monitor that uses the XRes extension		monitor,sys,x11,tui		
-xrick	void	Clone of Rick Dangerous		game,gui		
+xrick	void-src	Clone of Rick Dangerous		game,gui		
 xrootconsole	void	Fancy X console display		sys,cli,x11		
 xrootd	void	Low latency, scalable and fault tolerant access to data		server,net,sys		
 xsane	void	GTK-based X11 frontend for SANE		image,gui,x11,driver,cli		
@@ -8590,7 +8590,7 @@ yaml-cpp	void	YAML parser and emitter in C++	Essential for projects requiring YA
 yaml-cpp-devel	void	YAML parser and emitter in C++ - Development files	Only used when compiling software that requires yaml-cpp.	text,devel,dev,build,toolkit		
 yaml-language-server	void	Language server for YAML files	Improves programming experience when working with YAML config files.	lsp,dev,cli,editor		
 yamlfmt	void	Extensible command line tool to format yaml files		text,cli,build,dev		
-yandex-disk	void	Console client for Yandex.Disk		sync,cli,file,remote		
+yandex-disk	void-src	Console client for Yandex.Disk		sync,cli,file,remote		
 yank	void	Yank terminal output to clipboard		clipboard,cli,sys		
 yara	void	Pattern matching swiss knife for malware researchers		security,dev,cli,text		
 yarn	void	Fast, reliable, and secure dependency management		build,dev,cli,pkg		
@@ -8700,7 +8700,7 @@ znc-perl	void	Advanced IRC Bouncer - perl plugin		chat,lang,daemon,sys,cli
 znc-python3	void	Advanced IRC Bouncer - python3 plugin		chat,lang,daemon,sys,cli		
 znc-tcl	void	Advanced IRC Bouncer - tcl plugin		chat,lang,daemon,sys,cli		
 zola	void	Fast opinionated static site generator		web,build,cli,doc		
-zoom	void	Video Conferencing and Web Conferencing Service		video,audio,gui,chat,cli		
+zoom	void-src	Video Conferencing and Web Conferencing Service		video,audio,gui,chat,cli		
 zopfli	void	Very good, but slow, deflate or zlib compression	Useful when prioritizing high compression ratio over speed.	archive,build,cli		
 zoxide	void	Faster way to navigate your filesystem	Shell support to accelerate directory switching.	file,cli,shell,tui		
 zpaq	void	Incremental Journaling Backup Utility and Archiver	Ideal for creating versioned backups of large files.	backup,archive,cli,sys		

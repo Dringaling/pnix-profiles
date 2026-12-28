@@ -158,11 +158,17 @@ post_remove() {
   if [ -f "$profile_file" ]; then
     sed -i '/^# >>> fcitx5-ngosen configuration >>>$/,/^# <<< fcitx5-ngosen configuration <<</d' "$profile_file"
     clean_empty_lines "$profile_file"
+    if ! grep -q '[^[:space:]]' "$profile_file"; then
+      rm -f "$profile_file"
+    fi
   fi
 
   if [ -f "$xinit_file" ]; then
     sed -i '/^# >>> fcitx5-ngosen configuration >>>$/,/^# <<< fcitx5-ngosen configuration <<</d' "$xinit_file"
     clean_empty_lines "$xinit_file"
+    if ! grep -q '[^[:space:]]' "$xinit_file"; then
+      rm -f "$xinit_file"
+    fi
   fi
 }
 
