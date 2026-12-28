@@ -7,6 +7,7 @@ VERIFY_ENV=""
 QA_NEEDS_REBOOT=0
 QA_NEEDS_GUI=0
 QA_SCENARIOS="default"
+QA_LAUNCH_CMD="tmux -L pnix-qa new-session -d -s qa 'sleep 1' && tmux -L pnix-qa list-sessions >/dev/null && tmux -L pnix-qa kill-server"
 
 verify() {
   if tmux -V > /dev/null 2>&1; then
